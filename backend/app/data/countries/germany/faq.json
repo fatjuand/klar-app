@@ -153,6 +153,160 @@
         "Recomendación: llegar con A1-A2 y seguir estudiando en Alemania (cursos gratuitos disponibles)"
       ],
       "common_error": "Pensar que sin alemán perfecto no puedes ir. A1 es suficiente para la visa — el idioma se mejora viviendo allá."
+    },
+    {
+      "id": "faq_011",
+      "question": "¿Qué es la EU Blue Card y cómo la consigo?",
+      "answer": "La EU Blue Card es la visa de trabajo más ventajosa para profesionales cualificados. Necesitas: título universitario reconocido + oferta de trabajo con salario mínimo de ~€45.300/año (o ~€41.000 en profesiones con escasez). Te da residencia permanente en 21 meses si tienes alemán B1.",
+      "category": "documentos",
+      "visa_type": "eu_blue_card",
+      "related_step_id": null,
+      "tips": [
+        "Salario mínimo 2026: ~€45.300 brutos/año (regla general)",
+        "En IT, ingeniería, y salud: umbral reducido ~€41.000",
+        "Da residencia permanente en 21 meses (con B1 alemán) o 33 meses (sin alemán)",
+        "Puedes cambiar de empleador después de 12 meses sin permiso extra"
+      ],
+      "common_error": "Pensar que es inalcanzable. Si tienes título + experiencia en IT/ingeniería, muchas empresas alemanas ofrecen salarios por encima del umbral."
+    },
+    {
+      "id": "faq_012",
+      "question": "¿Puedo ir como freelancer a Alemania?",
+      "answer": "Sí, con la visa de freelance/autónomos. Necesitas: plan de negocios, contratos o cartas de intención de clientes alemanes, prueba de sostenibilidad financiera, y seguro médico. Es más difícil de obtener que la Chancenkarte pero viable para consultores IT, diseñadores, y creativos.",
+      "category": "documentos",
+      "visa_type": "freelance_visa",
+      "related_step_id": null,
+      "tips": [
+        "Necesitas demostrar que tu servicio beneficia a la economía alemana",
+        "Tener 2-3 cartas de intención de empresas alemanas ayuda MUCHO",
+        "Seguro médico privado es más fácil que público para freelancers",
+        "Los programadores/consultores IT tienen alta tasa de aprobación"
+      ],
+      "common_error": "Ir sin ningún cliente o contacto en Alemania. La embajada quiere ver que ya tienes demanda real."
+    },
+    {
+      "id": "faq_013",
+      "question": "¿Cuánto cuesta vivir en Alemania al mes?",
+      "answer": "Depende de la ciudad. Promedio para una persona sola: €1.500-2.200/mes. Berlín: ~€1.600. Múnich: ~€2.200. Ciudades medianas (Leipzig, Dresden): ~€1.300. Incluye renta, comida, transporte, seguro, y extras.",
+      "category": "finanzas",
+      "visa_type": null,
+      "related_step_id": 12,
+      "tips": [
+        "Renta: 40-50% de tu gasto mensual (€600-1.200 según ciudad)",
+        "Comida: €250-400/mes (cocinar en casa vs. comer fuera)",
+        "Transporte: €49/mes (Deutschlandticket — todo el transporte público del país)",
+        "Seguro médico: ~€100-200/mes (obligatorio)",
+        "WG (piso compartido) reduce la renta significativamente"
+      ],
+      "common_error": "Comparar solo renta de Múnich y pensar que toda Alemania es carísima. Ciudades como Leipzig o Dresde son muy accesibles."
+    },
+    {
+      "id": "faq_014",
+      "question": "¿Cómo encuentro vivienda desde mi país?",
+      "answer": "Para los primeros 1-3 meses usa alojamiento temporal: Wunderflats (amueblado), HousingAnywhere, o Airbnb (confirmar que den papel para Anmeldung). Ya estando en Alemania busca permanente en WG-Gesucht (pisos compartidos) o ImmoScout24 (apartamentos).",
+      "category": "vivienda",
+      "visa_type": null,
+      "related_step_id": 11,
+      "tips": [
+        "NUNCA pagues depósito sin ver el lugar o sin contrato (scams comunes)",
+        "Confirma que el alojamiento da Wohnungsgeberbestätigung ANTES de reservar",
+        "Wunderflats es seguro y da el papel — ideal para primeros meses",
+        "Buscar vivienda permanente es más fácil estando en Alemania",
+        "Presupuesto temporal: €800-1.500/mes por amueblado (más caro pero flexible)"
+      ],
+      "common_error": "Pagar por adelantado a anuncios en Facebook o grupos de WhatsApp — alto riesgo de estafa."
+    },
+    {
+      "id": "faq_015",
+      "question": "¿Qué pasa después de que me aprueban la visa?",
+      "answer": "Tienes típicamente 3 meses para entrar a Alemania. Al llegar: (1) hacer Anmeldung en 14 días, (2) abrir cuenta bancaria, (3) activar seguro médico regular, (4) esperar Tax ID. Con la Chancenkarte tienes 12 meses para encontrar trabajo cualificado.",
+      "category": "vida_diaria",
+      "visa_type": null,
+      "related_step_id": 11,
+      "tips": [
+        "No compres vuelo hasta tener la visa pegada en el pasaporte",
+        "Lleva €500-1.000 en efectivo para los primeros días",
+        "N26 o Wise permiten abrir cuenta sin Anmeldung (solución temporal)",
+        "El Tax ID llega 2-3 semanas después del Anmeldung (por correo)",
+        "Sin Tax ID tu empleador te cobra impuesto máximo — se regulariza después"
+      ],
+      "common_error": "Comprar tiquetes antes de tener la visa aprobada. Si se retrasa o te la niegan, pierdes el dinero."
+    },
+    {
+      "id": "faq_016",
+      "question": "¿Necesito seguro médico privado o público?",
+      "answer": "Para la VISA: un seguro de viaje temporal es suficiente (DR-Walter, MAWISTA). Al llegar a Alemania: si eres empleado ganas <€69.300/año → seguro público obligatorio (TK, AOK, Barmer). Si ganas más o eres freelancer → puedes elegir privado.",
+      "category": "finanzas",
+      "visa_type": null,
+      "related_step_id": 7,
+      "tips": [
+        "Para la cita en la embajada: seguro de viaje es suficiente (~€40-100)",
+        "Público en Alemania: ~14.6% de tu salario (mitad paga el empleador)",
+        "TK (Techniker Krankenkasse) es la más popular entre expats",
+        "Privado: más barato cuando eres joven y sano, más caro con la edad"
+      ],
+      "common_error": "Contratar seguro médico alemán permanente antes de llegar. Solo necesitas seguro de viaje para la visa."
+    },
+    {
+      "id": "faq_017",
+      "question": "¿Cómo busco trabajo en Alemania?",
+      "answer": "Las plataformas principales: LinkedIn (internacional), StepStone (mayor portal alemán), Indeed.de, Xing (LinkedIn alemán). Para IT: Stack Overflow Jobs, Berlin Startup Jobs. Para inglés: Relocate.me, Landing.Jobs. También hay ferias de empleo virtuales.",
+      "category": "empleo",
+      "visa_type": null,
+      "related_step_id": 12,
+      "tips": [
+        "CV en formato alemán (tabellarisch): máx 2 páginas, con foto, cronología inversa",
+        "Carta de motivación: personalizada para CADA empresa (no genérica)",
+        "LinkedIn: pon 'Open to Work' + location 'Germany' + 'willing to relocate'",
+        "Sectores con más demanda: IT, ingeniería, salud, energías renovables",
+        "Empresas que patrocinan visa: SAP, Siemens, BMW, startups de Berlín"
+      ],
+      "common_error": "Enviar el mismo CV y carta a 50 empresas. En Alemania se valora la personalización — mejor 10 aplicaciones de calidad."
+    },
+    {
+      "id": "faq_018",
+      "question": "¿Cuánto tiempo tarda todo el proceso desde cero?",
+      "answer": "Timeline realista para Chancenkarte: 4-8 meses. Desglose: estudiar alemán A1 (2-3 meses), reunir documentos (2-3 semanas), agendar cita (4-8 semanas espera), preparar carpeta (2 semanas), cita + esperar resolución (6-12 semanas).",
+      "category": "documentos",
+      "visa_type": "chancenkarte",
+      "related_step_id": null,
+      "tips": [
+        "Muchos pasos se pueden hacer en PARALELO (idioma + documentos + agendar cita)",
+        "El cuello de botella suele ser la cita en la embajada (4-8 semanas de espera)",
+        "Si ya tienes A1 y documentos, el proceso real son 3-4 meses",
+        "Usa el timeline de Klar para planificar cada paso con fechas"
+      ],
+      "common_error": "Pensar que es 'un trámite de 2 semanas'. Es un proceso de meses. Empieza ANTES de estar listo emocionalmente."
+    },
+    {
+      "id": "faq_019",
+      "question": "¿La Chancenkarte me garantiza trabajo?",
+      "answer": "No. La Chancenkarte te da 12 meses para buscar trabajo cualificado en Alemania. Si no lo encuentras en ese tiempo, debes salir del país. Es una oportunidad, no una garantía. La tasa de éxito es alta para perfiles técnicos (IT, ingeniería).",
+      "category": "empleo",
+      "visa_type": "chancenkarte",
+      "related_step_id": null,
+      "tips": [
+        "Empieza a buscar trabajo ANTES de llegar — desde tu país con LinkedIn",
+        "Networking: comunidades de expats latinos, meetups tech, eventos de empresas",
+        "Acepta un trabajo 'puente' part-time mientras buscas el ideal",
+        "Si estás en IT: alta demanda, inglés suele ser suficiente para empezar"
+      ],
+      "common_error": "Irse sin plan de empleo y esperar que 'algo saldrá'. Prepara tu búsqueda antes de llegar."
+    },
+    {
+      "id": "faq_020",
+      "question": "¿Puedo llevar a mi familia con la Chancenkarte?",
+      "answer": "No directamente. La Chancenkarte no permite reagrupación familiar automática. Sin embargo, una vez que consigas trabajo y conviertas a visa de trabajo (o EU Blue Card), tu pareja e hijos pueden aplicar a visa de reunificación familiar.",
+      "category": "documentos",
+      "visa_type": "chancenkarte",
+      "related_step_id": null,
+      "tips": [
+        "Primero tú → consigues trabajo → conviertes visa → luego traes familia",
+        "Con EU Blue Card la reagrupación es más rápida y sin requisitos de idioma para la pareja",
+        "Tu pareja puede trabajar sin restricciones con la visa de reagrupación",
+        "Los hijos tienen derecho a educación pública gratuita"
+      ],
+      "common_error": "Asumir que toda la familia puede viajar junta desde el inicio con la Chancenkarte."
     }
   ]
 }
