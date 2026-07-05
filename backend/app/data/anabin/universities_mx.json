@@ -1,0 +1,114 @@
+{
+  "country": "MX",
+  "country_name": "México",
+  "last_verified": "2026-07-06",
+  "source": "anabin.kmk.org — verificación manual",
+  "disclaimer": "Información de referencia. Verifica siempre en anabin.kmk.org antes de tomar decisiones.",
+  "universities": [
+    {
+      "name": "Universidad Nacional Autónoma de México (UNAM)",
+      "city": "Ciudad de México",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Una de las más reconocidas de Latinoamérica."
+    },
+    {
+      "name": "Instituto Tecnológico y de Estudios Superiores de Monterrey (ITESM/Tec de Monterrey)",
+      "city": "Monterrey / múltiples campus",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Todos los campus reconocidos."
+    },
+    {
+      "name": "Instituto Politécnico Nacional (IPN)",
+      "city": "Ciudad de México",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad de Guadalajara",
+      "city": "Guadalajara",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Autónoma de Nuevo León (UANL)",
+      "city": "Monterrey",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Autónoma Metropolitana (UAM)",
+      "city": "Ciudad de México",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Iberoamericana",
+      "city": "Ciudad de México / Puebla",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Autónoma de México Estado (UAEMEX)",
+      "city": "Toluca",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Benemérita Universidad Autónoma de Puebla (BUAP)",
+      "city": "Puebla",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Autónoma de San Luis Potosí",
+      "city": "San Luis Potosí",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad de las Américas Puebla (UDLAP)",
+      "city": "Puebla",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Panamericana",
+      "city": "Ciudad de México / Guadalajara",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Anáhuac",
+      "city": "Ciudad de México / múltiples campus",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Veracruzana",
+      "city": "Xalapa / Veracruz",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Autónoma de Querétaro",
+      "city": "Querétaro",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    }
+  ]
+}
