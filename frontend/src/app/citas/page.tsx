@@ -16,14 +16,6 @@ const EMBAJADAS = [
   { id: 'madrid', name: 'Madrid, España', country: '🇪🇸', url: 'https://spanien.diplo.de' },
 ]
 
-interface CitaReport {
-  id: string
-  embajada: string
-  message: string
-  author: string
-  created_at: string
-}
-
 export default function CitasPage() {
   const [selectedEmbajada, setSelectedEmbajada] = useLocalStorage<string>('klar_embajada', '')
   const [reports, setReports] = useState<CitaReport[]>([])
