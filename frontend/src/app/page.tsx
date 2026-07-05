@@ -4,23 +4,27 @@ export default function LandingPage() {
   return (
     <main className="min-h-screen">
       {/* Hero Section */}
-      <section className="flex flex-col items-center justify-center min-h-[80vh] px-6 text-center">
-        <h1 className="text-5xl font-bold text-klar-blue mb-4">
+      <section className="flex flex-col items-center justify-center min-h-[70vh] md:min-h-[80vh] px-6 text-center">
+        <h1 className="text-4xl md:text-5xl font-bold text-klar-blue mb-4">
           Klar
         </h1>
-        <p className="text-2xl text-klar-blue/80 mb-2">
+        <p className="text-xl md:text-2xl text-klar-blue/80 mb-2">
           Migra a Alemania sin sorpresas.
         </p>
-        <p className="text-lg text-klar-gray-text mb-12">
+        <p className="text-base md:text-lg text-klar-gray-text mb-10 md:mb-12">
           Cada paso, bien hecho.
         </p>
 
         <Link
           href="/visa-selector"
-          className="bg-klar-orange text-white font-semibold px-8 py-4 rounded-lg text-lg hover:bg-orange-600 transition-colors"
+          className="bg-klar-orange text-white font-semibold px-6 md:px-8 py-3 md:py-4 rounded-lg text-base md:text-lg hover:bg-orange-600 transition-colors shadow-lg shadow-orange-200"
         >
           Descubrir mi visa ideal — Gratis
         </Link>
+
+        <p className="mt-6 text-xs text-klar-gray-text">
+          Basado en fuentes oficiales del gobierno alemán. Sin costo.
+        </p>
       </section>
 
       {/* Pain Points Section */}
