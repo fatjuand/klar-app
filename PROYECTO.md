@@ -13,15 +13,15 @@
 - **Estándar:** Producto de alta calidad, no un side project — debe ser profesional y escalable
 
 ## Estado Actual
-- **Fase:** Desarrollo activo — v0.4.0 (develop branch)
-- **Última sesión:** 2026-07-05 — Persistencia, PWA, Auth, Deploy config, Cloud sync
+- **Fase:** MVP funcional en producción — v0.5.0
+- **Última sesión:** 2026-07-06 — Deploy completo (Vercel + Railway) + Empleo + Motivación
 - **Tests:** 34 pasando ✅ (backend)
-- **Progreso:** ~70% del MVP
-- **Servidor backend:** localhost:8000 (FastAPI + Swagger docs)
-- **App frontend:** localhost:3000 (Next.js 14 App Router + Tailwind)
-- **Auth:** Supabase (email + Google OAuth)
+- **Progreso:** ~90% del MVP
+- **Frontend:** klar-app-tawny.vercel.app (Vercel, auto-deploy desde main)
+- **Backend:** klar-app-production-f43c.up.railway.app (Railway, auto-deploy desde main)
+- **Auth:** Supabase (email, Google pendiente)
 - **DB:** Supabase PostgreSQL (Frankfurt, eu-central-1)
-- **Branch:** develop
+- **Repo:** github.com/fatjuand/klar-app (private)
 
 ---
 
