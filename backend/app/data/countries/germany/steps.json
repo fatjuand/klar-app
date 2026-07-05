@@ -100,7 +100,9 @@
         "Transferir €100-200 extra por encima del mínimo (fees bancarios pueden reducir el saldo)",
         "Expatrio: proceso 100% digital, 3-5 días hábiles",
         "Fintiba: ligeramente más barato, también digital",
-        "Si el dinero es prestado, calcula intereses durante el tiempo de espera"
+        "Si el dinero es prestado, calcula intereses durante el tiempo de espera",
+        "⚠️ COLOMBIA: La transferencia internacional a Expatrio/Fintiba NO se puede hacer online desde la mayoría de bancos colombianos. Debes ir FÍSICAMENTE al banco a hacer la transferencia SWIFT. Lleva: número de cuenta destino, código SWIFT, monto exacto en euros, y tu cédula. Pregunta en tu banco cuánto tarda (puede ser 2-5 días hábiles adicionales).",
+        "Algunos bancos colombianos cobran comisión extra por transferencia internacional (€30-50). Inclúyelo en tu presupuesto."
       ],
       "common_mistakes": [
         "Abrir la cuenta antes de tener cita (dinero congelado sin necesidad)",
