@@ -109,12 +109,20 @@ export default function LandingPage() {
         <p className="text-white/80 text-lg mb-4">
           Información verificada. Fuentes oficiales. Sin letra chiquita.
         </p>
-        <Link
-          href="/visa-selector"
-          className="inline-block bg-klar-orange text-white font-semibold px-8 py-4 rounded-lg text-lg hover:bg-orange-600 transition-colors"
-        >
-          Empezar gratis
-        </Link>
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Link
+            href="/visa-selector"
+            className="inline-block bg-klar-orange text-white font-semibold px-8 py-4 rounded-lg text-lg hover:bg-orange-600 transition-colors"
+          >
+            Empezar gratis
+          </Link>
+          <Link
+            href="/pricing"
+            className="inline-block border border-white/30 text-white font-medium px-8 py-4 rounded-lg text-lg hover:bg-white/10 transition-colors"
+          >
+            Ver planes
+          </Link>
+        </div>
       </section>
 
       {/* Footer */}

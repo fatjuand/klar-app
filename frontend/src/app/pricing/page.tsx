@@ -1,0 +1,231 @@
+'use client'
+
+import Link from 'next/link'
+
+const PLANS = [
+  {
+    id: 'free',
+    name: 'Gratis',
+    price: '0€',
+    period: 'siempre',
+    description: 'Para explorar y entender tu situación.',
+    cta: 'Empezar gratis',
+    ctaHref: '/visa-selector',
+    highlighted: false,
+    features: [
+      { text: 'Selector de visa inteligente', included: true },
+      { text: 'Roadmap básico (12 pasos)', included: true },
+      { text: 'FAQ (20 preguntas)', included: true },
+      { text: 'Guía de búsqueda de empleo', included: true },
+      { text: 'Checklists completas con validación', included: false },
+      { text: 'Timeline personalizado con alertas', included: false },
+      { text: 'Plan financiero detallado', included: false },
+      { text: 'Sincronización en la nube', included: false },
+    ],
+  },
+  {
+    id: 'explorer',
+    name: 'Explorer',
+    price: '14.99€',
+    period: '/mes',
+    description: 'Para quienes ya decidieron migrar. Todo lo que necesitas.',
+    cta: 'Comenzar Explorer',
+    ctaHref: '/auth',
+    highlighted: true,
+    features: [
+      { text: 'Todo lo del plan Gratis', included: true },
+      { text: 'Checklists completas con criterios de validación', included: true },
+      { text: 'Timeline personalizado con alertas', included: true },
+      { text: 'Plan financiero detallado con timing', included: true },
+      { text: 'Sincronización en la nube (multi-dispositivo)', included: true },
+      { text: 'Mensajes de acompañamiento', included: true },
+      { text: 'Guía de documentos con ejemplos reales', included: false },
+      { text: 'Validador de documentos (v2.0)', included: false },
+    ],
+  },
+  {
+    id: 'premium',
+    name: 'Premium',
+    price: '29.99€',
+    period: 'pago único',
+    description: 'Acceso de por vida. Para ir con total seguridad.',
+    cta: 'Obtener Premium',
+    ctaHref: '/auth',
+    highlighted: false,
+    features: [
+      { text: 'Todo lo del plan Explorer', included: true },
+      { text: 'Guía de documentos con ejemplos reales', included: true },
+      { text: 'Comparador "lo que pide la embajada vs lo que tienes"', included: true },
+      { text: 'Acceso de por vida (sin suscripción)', included: true },
+      { text: 'Actualizaciones futuras incluidas', included: true },
+      { text: 'Validador de documentos con IA (próximamente)', included: true },
+      { text: 'Soporte prioritario', included: true },
+      { text: 'Acceso anticipado a nuevas features', included: true },
+    ],
+  },
+]
+
+export default function PricingPage() {
+  return (
+    <main className="min-h-screen px-6 py-12">
+      <div className="max-w-5xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <h1 className="text-3xl md:text-4xl font-bold text-klar-blue mb-4">
+            Transparencia total. Sin sorpresas.
+          </h1>
+          <p className="text-klar-gray-text text-lg max-w-2xl mx-auto">
+            A diferencia de asesores que cobran €600 por un brochure, aquí ves exactamente 
+            qué recibes. Información verificada de fuentes oficiales.
+          </p>
+        </div>
+
+        {/* Plans */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          {PLANS.map((plan) => (
+            <PlanCard key={plan.id} plan={plan} />
+          ))}
+        </div>
+
+        {/* Comparison with traditional */}
+        <div className="bg-klar-gray-bg rounded-klar p-8 mb-12">
+          <h2 className="text-xl font-semibold text-klar-blue text-center mb-6">
+            Klar vs. Asesor tradicional
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white rounded-lg p-5 border border-gray-200">
+              <p className="font-semibold text-critical mb-3">❌ Asesor tradicional</p>
+              <ul className="space-y-2 text-sm text-klar-gray-text">
+                <li>• €300-600 por una consulta</li>
+                <li>• Responde cuando quiere (WhatsApp)</li>
+                <li>• No sabes qué incluye hasta que pagas</li>
+                <li>• Sin garantía de resultado</li>
+                <li>• Una persona, un punto de vista</li>
+                <li>• Información puede estar desactualizada</li>
+              </ul>
+            </div>
+            <div className="bg-white rounded-lg p-5 border-2 border-success/30">
+              <p className="font-semibold text-success mb-3">✓ Klar</p>
+              <ul className="space-y-2 text-sm text-klar-gray-text">
+                <li>• Desde €0 — selector de visa gratis</li>
+                <li>• Disponible 24/7, sin esperas</li>
+                <li>• Ves exactamente qué recibes ANTES de pagar</li>
+                <li>• Basado en fuentes oficiales verificables</li>
+                <li>• Sistema completo, no una opinión personal</li>
+                <li>• Se actualiza constantemente</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* FAQ mini */}
+        <div className="max-w-2xl mx-auto">
+          <h2 className="text-xl font-semibold text-klar-blue text-center mb-6">
+            Preguntas sobre el precio
+          </h2>
+          <div className="space-y-4">
+            <FaqItem
+              question="¿Puedo usar todo gratis?"
+              answer="Sí. El selector de visa, roadmap básico, FAQ, y guía de empleo son gratis para siempre. Los planes de pago agregan herramientas avanzadas como checklists con validación, timeline con alertas, y plan financiero detallado."
+            />
+            <FaqItem
+              question="¿El plan Premium es pago único de verdad?"
+              answer="Sí. Pagas €29.99 una vez y tienes acceso de por vida. Sin renovaciones, sin suscripción. Incluye todas las actualizaciones futuras."
+            />
+            <FaqItem
+              question="¿Puedo cambiar de plan?"
+              answer="Sí. Puedes empezar gratis, subir a Explorer cuando lo necesites, y convertir a Premium cuando quieras acceso permanente. Sin penalizaciones."
+            />
+            <FaqItem
+              question="¿Ofrecen reembolso?"
+              answer="Sí. Si no estás satisfecho en los primeros 7 días, te devolvemos el dinero sin preguntas."
+            />
+          </div>
+        </div>
+
+        {/* CTA */}
+        <div className="text-center mt-12">
+          <Link
+            href="/visa-selector"
+            className="inline-block bg-klar-orange text-white font-semibold px-8 py-4 rounded-lg text-lg hover:bg-orange-600 transition-colors"
+          >
+            Empezar gratis — sin tarjeta
+          </Link>
+          <p className="text-xs text-klar-gray-text mt-3">
+            No necesitas tarjeta de crédito para el plan gratis.
+          </p>
+        </div>
+      </div>
+    </main>
+  )
+}
+
+function PlanCard({ plan }: { plan: typeof PLANS[0] }) {
+  return (
+    <div className={`rounded-klar p-6 flex flex-col ${
+      plan.highlighted
+        ? 'border-2 border-klar-orange shadow-lg shadow-orange-100 relative'
+        : 'border border-gray-200'
+    }`}>
+      {plan.highlighted && (
+        <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-klar-orange text-white text-xs font-medium px-3 py-1 rounded-full">
+          Más popular
+        </span>
+      )}
+
+      <div className="mb-6">
+        <h3 className="text-lg font-semibold text-klar-blue">{plan.name}</h3>
+        <div className="mt-2 flex items-baseline gap-1">
+          <span className="text-3xl font-bold text-klar-blue">{plan.price}</span>
+          <span className="text-sm text-klar-gray-text">{plan.period}</span>
+        </div>
+        <p className="text-sm text-klar-gray-text mt-2">{plan.description}</p>
+      </div>
+
+      <ul className="space-y-3 flex-1 mb-6">
+        {plan.features.map((feature) => (
+          <li key={feature.text} className="flex items-start gap-2 text-sm">
+            {feature.included ? (
+              <span className="text-success flex-shrink-0">✓</span>
+            ) : (
+              <span className="text-gray-300 flex-shrink-0">—</span>
+            )}
+            <span className={feature.included ? 'text-klar-gray-text' : 'text-gray-300'}>
+              {feature.text}
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <Link
+        href={plan.ctaHref}
+        className={`block w-full text-center font-medium py-3 rounded-lg transition-colors ${
+          plan.highlighted
+            ? 'bg-klar-orange text-white hover:bg-orange-600'
+            : 'bg-klar-gray-bg text-klar-blue hover:bg-gray-200'
+        }`}
+      >
+        {plan.cta}
+      </Link>
+    </div>
+  )
+}
+
+function FaqItem({ question, answer }: { question: string; answer: string }) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <div className="border border-gray-200 rounded-klar">
+      <button
+        onClick={() => setOpen(!open)}
+        className="w-full text-left p-4 flex justify-between items-center hover:bg-gray-50"
+      >
+        <p className="font-medium text-sm text-klar-blue">{question}</p>
+        <span className="text-klar-gray-text">{open ? '−' : '+'}</span>
+      </button>
+      {open && (
+        <p className="px-4 pb-4 text-sm text-klar-gray-text">{answer}</p>
+      )}
+    </div>
+  )
+}
