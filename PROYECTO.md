@@ -268,6 +268,65 @@ Flujo: SB2 → QAS → PRD (con aprobación del CEO en cada paso).
 - [ ] Push a GitHub + deploy real (Vercel + Render)
 - [ ] Validar auth flow completo (registro → confirmar email → login)
 - [ ] Tests de frontend (vitest + testing-library)
-- [ ] Mejorar UX de carga (skeleton loaders en vez de "Cargando...")
-- [ ] Timeline con alertas (feature 5 del MVP)
-- [ ] Contenido adicional (más FAQs, otros tipos de visa)
+- [x] ~~Mejorar UX de carga (skeleton loaders)~~ ✅
+- [x] ~~Timeline con alertas (feature 5 del MVP)~~ ✅
+- [x] ~~Contenido adicional (más FAQs, otros tipos de visa)~~ ✅
+
+### Sesión 3b (2026-07-05 — continuación nocturna)
+**Objetivo:** Skeleton loaders, Timeline, FAQs ampliadas, GitHub + intento de deploy
+
+**7. Skeleton loaders (UX profesional)**
+- Creado `src/components/Skeleton.tsx` con variantes: SkeletonRoadmap, SkeletonChecklist, SkeletonFinance, SkeletonFaq
+- Aplicados a todas las páginas que cargan datos del API
+- Eliminados los "Cargando..." genéricos
+
+**8. Timeline con alertas (Feature 5 del MVP)**
+- Backend: `services/timeline_engine.py` — motor inteligente que genera milestones y alertas según fecha de cita
+  - 4 fases: Preparación (>60d), Activa (30-60d), Recta final (7-30d), Countdown (<7d)
+  - 7 milestones con fechas calculadas automáticamente
+  - Alertas contextuales que cambian según urgencia
+  - "Próxima acción" recomendada
+- Backend: `routers/timeline.py` — GET /api/timeline/?appointment_date=YYYY-MM-DD
+- Frontend: `/timeline` page con input de fecha, countdown visual, alertas, milestones
+- Timeline agregado al Navbar
+
+**9. FAQs expandidas (10 → 20)**
+- Agregadas 10 FAQs nuevas cubriendo: EU Blue Card, visa freelance, costo de vida, vivienda, búsqueda de empleo, duración del proceso, reagrupación familiar, seguro médico
+- Tests siguen pasando (34/34 ✅)
+
+**10. Push a GitHub**
+- Repo creado: github.com/fatjuand/klar-app (private)
+- Branches pusheadas: main + develop
+- 7 commits totales en develop (4 nuevos esta sesión)
+
+**11. Deploy (parcial)**
+- Render: cuenta creada (judabemo3@hotmail.com), configuración lista, pero pide tarjeta de crédito para verificar ($1 temporal, no cobra)
+- Vercel: pendiente (siguiente paso, no pide tarjeta)
+- Supabase: ya operativo (Frankfurt, tabla user_progress creada, RLS activa)
+
+**Estado al final de la sesión:**
+- **Progreso: ~80% del MVP**
+- 9 páginas frontend: Landing, Visa Selector, Roadmap, Timeline, Checklist, Finance, FAQ, Profile, Auth
+- 20 FAQs de contenido real
+- Auth + cloud sync operativos
+- Código en GitHub listo para deploy
+- 34 tests backend pasando
+
+**Resumen de commits en develop:**
+```
+4916b27 feat: expand FAQ to 20 questions
+cd44b71 feat: timeline with personalized countdown, milestones, and proactive alerts
+1ff70a0 feat: skeleton loaders for all data pages
+9b9b784 feat: localStorage persistence, PWA icons, deploy config, Supabase auth + cloud sync
+07c7f7d feat: responsive navbar, improved hero section, better mobile UX
+63f23cb feat: profile page, 404 page, SEO meta tags, PWA manifest
+36bd329 feat: Klar v0.2.0 — Selector de Visa + Roadmap + Checklists + Finance + FAQ
+```
+
+**Pendientes para próxima sesión:**
+- [ ] Deploy: meter tarjeta en Render (no cobra) o usar Railway como alternativa
+- [ ] Deploy frontend en Vercel (no pide tarjeta)
+- [ ] Validar auth flow completo (registro → confirmar email → login)
+- [ ] Google OAuth: habilitar en Supabase Dashboard → Authentication → Providers
+- [ ] Tests de frontend
+- [ ] Merge develop → main cuando esté desplegado
