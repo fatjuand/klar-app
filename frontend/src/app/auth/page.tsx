@@ -25,7 +25,13 @@ export default function AuthPage() {
     } else {
       const { error } = await signUpWithEmail(email, password)
       if (!error) {
-        setMessage('Revisa tu email para confirmar tu cuenta.')
+        // Try to log in immediately (works when email confirmation is disabled)
+        const loginResult = await signInWithEmail(email, password)
+        if (!loginResult.error) {
+          router.push('/profile')
+        } else {
+          setMessage('Cuenta creada. Revisa tu email para confirmar, luego inicia sesión.')
+        }
       }
     }
   }
@@ -101,7 +107,15 @@ export default function AuthPage() {
 
           {/* Error message */}
           {error && (
-            <p className="text-sm text-critical">{error.message}</p>
+            <p className="text-sm text-critical">
+              {error.message === 'Invalid login credentials'
+                ? 'Email o contraseña incorrectos. ¿Ya te registraste?'
+                : error.message === 'User already registered'
+                  ? 'Este email ya está registrado. Intenta iniciar sesión.'
+                  : error.message === 'Email not confirmed'
+                    ? 'Tu email no está confirmado. Revisa tu bandeja de entrada.'
+                    : error.message}
+            </p>
           )}
 
           {/* Success message */}
