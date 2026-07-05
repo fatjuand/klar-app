@@ -71,10 +71,10 @@ export default function TimelinePage() {
         </Link>
 
         <h1 className="text-3xl font-bold text-klar-blue mb-2">
-          Tu Timeline
+          Tu Cuenta Regresiva
         </h1>
         <p className="text-klar-gray-text mb-8">
-          Countdown personalizado hasta tu cita. Te avisamos qué hacer y cuándo.
+          Ingresa la fecha de tu cita y te mostramos exactamente qué debes hacer en cada momento. Sin sorpresas el día de la cita.
         </p>
 
         {/* Date input */}
@@ -96,7 +96,7 @@ export default function TimelinePage() {
               disabled={!inputDate || loading}
               className="bg-klar-orange text-white font-medium px-6 py-3 rounded-klar hover:bg-orange-600 transition-colors disabled:opacity-50"
             >
-              {loading ? '...' : 'Ver timeline'}
+              {loading ? '...' : 'Ver mi plan'}
             </button>
           </div>
           <p className="text-xs text-klar-gray-text mt-2">
