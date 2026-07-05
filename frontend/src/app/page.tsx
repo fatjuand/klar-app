@@ -154,7 +154,12 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="py-8 px-6 text-center text-klar-gray-text text-sm">
         <p>Klar — Cada paso, bien hecho.</p>
-        <p className="mt-2">
+        <div className="mt-3 flex justify-center gap-4">
+          <Link href="/sobre" className="hover:text-klar-blue transition-colors">Sobre Klar</Link>
+          <Link href="/pricing" className="hover:text-klar-blue transition-colors">Planes</Link>
+          <Link href="/faq" className="hover:text-klar-blue transition-colors">FAQ</Link>
+        </div>
+        <p className="mt-3">
           Klar es una herramienta informativa. No es asesoría legal.
           <br />
           Toda información basada en fuentes oficiales del gobierno alemán.
