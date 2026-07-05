@@ -332,3 +332,70 @@ cd44b71 feat: timeline with personalized countdown, milestones, and proactive al
 - [ ] Google OAuth: habilitar en Supabase Dashboard → Authentication → Providers
 - [ ] Tests de frontend
 - [ ] Merge develop → main cuando esté desplegado
+
+### Sesión 4 (2026-07-06)
+**Objetivo:** Deploy completo + features nuevas + feedback de primera tester real
+
+**12. Deploy completo a producción**
+- Frontend: Vercel → `klar-app-tawny.vercel.app` ✅
+- Backend: Railway → `klar-app-production-f43c.up.railway.app` ✅
+- Merge develop → main (todo en main ahora)
+- Variables de entorno configuradas (Supabase + API URL)
+- CORS fix para producción
+- Auto-deploy habilitado (push = live en 2 min)
+
+**13. Sección de empleo (Feature 9 del MVP)**
+- `/empleo` — 6 sectores con plataformas, salarios, tips
+- Guía de CV alemán (6 reglas + herramientas)
+- Tabla de salarios por ciudad con ratio calidad de vida
+
+**14. Mensajes motivacionales (Feature 11)**
+- Componente `MotivationCard` con 8 mensajes contextuales
+- Integrado en roadmap y finance
+- Dismissable, mensaje aleatorio cada visita
+
+**15. Pricing page**
+- `/pricing` — 3 planes (Gratis/Explorer/Premium)
+- Comparación Klar vs. Asesor tradicional
+- FAQ de pricing
+
+**16. Página "Sobre Klar"**
+- `/sobre` — Historia personal de Juan David
+
+**17. SEO + Analytics**
+- `sitemap.ts` + `robots.txt` para Google
+- Vercel Analytics habilitado
+
+**18. Tests frontend (30 tests)**
+- Total proyecto: 64 tests (34 backend + 30 frontend)
+
+**19. Alertas de citas (crowdsourced)**
+- `/citas` — reportar disponibilidad, conectado a Supabase
+- 8 embajadas LATAM + España
+
+**20. Buscador de Anabin**
+- `/anabin` — 25 universidades colombianas con status H+/H+/-/H-
+
+**21. Feedback de primera tester real (la novia — rol UX)**
+- ✅ Fila completa del roadmap clickeable (no solo la flecha)
+- ✅ Step 1 más claro (explica sistema de puntos sin asustar)
+- ✅ Step 3 explica qué son los niveles A1, B1, etc.
+- ✅ Removido "ponerte nervioso" como error → mensaje empático
+- ✅ Tip Colombia: transferencia a Expatrio requiere ir al banco físicamente
+- ✅ Menú traducido a español completo
+- ✅ Página de fechas: "Tu Cuenta Regresiva" (no "Timeline")
+
+**Estado al final de Sesión 4:**
+- **Progreso: ~95% del MVP**
+- 13 páginas en producción
+- 64 tests pasando
+- App 100% en español (en proceso de revisar textos internos)
+
+**Pendientes para próxima sesión:**
+- [ ] Arreglar auth (borrar usuario viejo, crear nuevo)
+- [ ] Notificaciones push (cuando se acerque fecha de cita/milestone)
+- [ ] Google OAuth (requiere tarjeta en Google Cloud)
+- [ ] Stripe para monetizar
+- [ ] Más universidades en Anabin (México, Perú, Chile)
+- [ ] Revisar TODOS los textos para eliminar inglés residual
+- [ ] Validador de documentos con IA (v2.0)
