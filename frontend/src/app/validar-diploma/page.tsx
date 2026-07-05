@@ -52,10 +52,14 @@ export default function ValidarDiplomaPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ image_base64: base64 }),
       })
-      const data = await res.json()
-      setResult(data)
+      if (res.ok) {
+        const data = await res.json()
+        setResult(data)
+      } else {
+        setResult({ success: false, error: 'El servicio no está disponible en este momento. Intenta de nuevo en unos minutos.' })
+      }
     } catch {
-      setResult({ success: false, error: 'Error de conexión. Intenta de nuevo.' })
+      setResult({ success: false, error: 'No se pudo conectar con el servidor. El servicio de validación está iniciando — intenta de nuevo en 30 segundos.' })
     } finally {
       setLoading(false)
     }
