@@ -1,4 +1,4 @@
-# Klar Backend - Production Dependencies (no DB/Redis yet)
+# Klar Backend - Production Dependencies
 # Python 3.11+
 
 # Web Framework
@@ -9,7 +9,7 @@ uvicorn[standard]==0.34.0
 pydantic==2.10.3
 pydantic-settings==2.7.1
 
-# HTTP Client
+# HTTP Client (for OpenAI API calls)
 httpx==0.28.1
 
 # Environment variables
