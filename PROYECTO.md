@@ -314,6 +314,8 @@ Flujo: SB2 → QAS → PRD (con aprobación del CEO en cada paso).
 
 **Resumen de commits en develop:**
 ```
+34d2fe7 fix: show clear 'not eligible' message when user doesn't meet minimum points
+919ece3 docs: update PROYECTO.md with session 3b progress (80% MVP)
 4916b27 feat: expand FAQ to 20 questions
 cd44b71 feat: timeline with personalized countdown, milestones, and proactive alerts
 1ff70a0 feat: skeleton loaders for all data pages
