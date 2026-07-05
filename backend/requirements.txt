@@ -1,0 +1,42 @@
+# Klar Backend - Dependencies
+# Python 3.11+
+
+# Web Framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+
+# Database
+sqlalchemy==2.0.36
+alembic==1.14.1
+asyncpg==0.30.0
+psycopg2-binary==2.9.10
+
+# Validation & Serialization
+pydantic==2.10.3
+pydantic-settings==2.7.1
+
+# Authentication
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# HTTP Client (for external integrations)
+httpx==0.28.1
+
+# Cache
+redis==5.2.1
+
+# Email
+resend==2.7.0
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.24.0
+httpx==0.28.1
+coverage==7.6.9
+
+# Linting & Formatting
+ruff==0.8.6
+mypy==1.14.1
+
+# Environment variables
+python-dotenv==1.0.1

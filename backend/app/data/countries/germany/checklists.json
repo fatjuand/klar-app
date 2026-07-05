@@ -1,0 +1,194 @@
+{
+  "country": "DE",
+  "visa_type": "chancenkarte",
+  "last_verified": "2026-07-04",
+  "checklists": {
+    "step_8_embassy_appointment": {
+      "critical_warning": "HAY DOS LISTAS DIFERENTES. Revisa AMBAS. Si te falta algo de Lista A, te devuelven sin importar que Lista B esté perfecta.",
+      "list_a_appointment_portal": {
+        "title": "Lista A — Portal de CITAS (lo que llevas el día de la cita)",
+        "source": "Portal de citas de la embajada alemana",
+        "items": [
+          {
+            "id": "a1",
+            "title": "Pasaporte original",
+            "description": "Vigente mínimo 6 meses después de la fecha de viaje prevista. Con al menos 2 páginas vacías.",
+            "is_critical": true,
+            "warning": "Si tu pasaporte vence en menos de 6 meses, RENUÉVALO antes de la cita.",
+            "validation_criteria": [
+              "Vigencia mínima 6 meses post-viaje",
+              "Al menos 2 páginas vacías",
+              "Sin daños visibles ni páginas arrancadas",
+              "Tu nombre coincide exactamente con todos los demás documentos"
+            ]
+          },
+          {
+            "id": "a2",
+            "title": "Foto biométrica 3.5 x 4.5 cm",
+            "description": "Fondo blanco, sin lentes, rostro centrado, reciente (menos de 6 meses).",
+            "is_critical": true,
+            "warning": "SIN ESTO TE DEVUELVEN. No sirve foto tamaño pasaporte colombiano (3x4). Debe ser 3.5x4.5.",
+            "validation_criteria": [
+              "Tamaño exacto: 3.5 x 4.5 cm",
+              "Fondo blanco (no gris, no azul)",
+              "Sin lentes (ni de sol ni formulados)",
+              "Rostro centrado, expresión neutral",
+              "Tomada hace menos de 6 meses",
+              "Impresa en papel fotográfico"
+            ],
+            "correct_example": "Fondo blanco, rostro recto, sin accesorios",
+            "incorrect_examples": [
+              "Fondo azul → RECHAZADA",
+              "Con lentes → RECHAZADA",
+              "Selfie recortada → RECHAZADA",
+              "Tamaño 3x4 (pasaporte colombiano) → RECHAZADA",
+              "Foto de hace más de 6 meses → RECHAZADA"
+            ]
+          },
+          {
+            "id": "a3",
+            "title": "Formulario de solicitud firmado",
+            "description": "Formulario nacional de visa (Antrag auf Erteilung eines nationalen Visums) descargado del sitio oficial, completado y firmado a mano.",
+            "is_critical": true,
+            "warning": "Descargar SIEMPRE la versión más reciente del sitio de la embajada. Versiones viejas pueden ser rechazadas.",
+            "validation_criteria": [
+              "Versión actualizada del formulario (del sitio oficial de la embajada)",
+              "Todos los campos completados (no dejar vacíos)",
+              "Firmado a mano con bolígrafo azul o negro",
+              "Datos coinciden exactamente con el pasaporte",
+              "Fecha de firma: día de la cita o un día antes"
+            ]
+          },
+          {
+            "id": "a4",
+            "title": "Comprobante de cita",
+            "description": "Email o PDF de confirmación de tu cita en la embajada.",
+            "is_critical": false,
+            "warning": "Recomendado llevar impreso. Algunas embajadas lo piden al entrar.",
+            "validation_criteria": [
+              "Impreso en papel",
+              "Muestra fecha, hora y tipo de visa"
+            ]
+          },
+          {
+            "id": "a5",
+            "title": "Copia del pasaporte (página de datos)",
+            "description": "Una fotocopia clara de la página principal del pasaporte (donde está tu foto y datos).",
+            "is_critical": true,
+            "warning": "Algunas embajadas piden 2 copias. Lleva 2 por seguridad.",
+            "validation_criteria": [
+              "Copia clara y legible",
+              "Página completa visible (no cortada)",
+              "Llevar 2 copias por seguridad"
+            ]
+          }
+        ]
+      },
+      "list_b_migration_dossier": {
+        "title": "Lista B — Expediente MIGRATORIO (respalda tu solicitud de visa)",
+        "source": "Requisitos de visa Chancenkarte — Embajada alemana",
+        "items": [
+          {
+            "id": "b1",
+            "title": "Título universitario apostillado",
+            "description": "Diploma original con Apostilla de La Haya + traducción jurada al alemán.",
+            "is_critical": true,
+            "warning": "Debe ser el DIPLOMA, no el certificado de notas. Con apostilla Y traducción jurada.",
+            "validation_criteria": [
+              "Es el diploma (no acta de grado ni certificado de notas)",
+              "Tiene Apostilla de La Haya (sello/sticker oficial)",
+              "Traducción jurada al alemán (con sello y firma del traductor certificado)",
+              "Nombre en el diploma coincide EXACTAMENTE con el pasaporte",
+              "Sin tachones ni correcciones visibles"
+            ]
+          },
+          {
+            "id": "b2",
+            "title": "Certificado de idioma (alemán o inglés)",
+            "description": "Certificado oficial de alemán (mín. A1) o inglés (mín. B2). Instituciones: Goethe, TestDaF, telc, IELTS, TOEFL, Cambridge.",
+            "is_critical": true,
+            "warning": "ORIGINAL — no sirve copia. Algunos certificados tienen validez de 2 años.",
+            "validation_criteria": [
+              "Certificado ORIGINAL (no copia)",
+              "De institución reconocida (Goethe, telc, TestDaF, IELTS, TOEFL, Cambridge)",
+              "Nivel mínimo: Alemán A1 o Inglés B2",
+              "Vigente (verificar fecha de validez si aplica)",
+              "Nombre coincide con pasaporte"
+            ]
+          },
+          {
+            "id": "b3",
+            "title": "Comprobante de cuenta bloqueada",
+            "description": "PDF de Expatrio o Fintiba mostrando que la cuenta está activa con el saldo requerido (€11.904 mín. 2026).",
+            "is_critical": true,
+            "warning": "El saldo debe ser igual o MAYOR al mínimo. Si fees bancarios lo redujeron, puede ser rechazado.",
+            "validation_criteria": [
+              "PDF oficial de Expatrio o Fintiba",
+              "Muestra nombre del titular (coincide con pasaporte)",
+              "Saldo >= €11.904 (2026)",
+              "Cuenta en estado ACTIVO",
+              "Documento reciente (no de hace meses)"
+            ]
+          },
+          {
+            "id": "b4",
+            "title": "Seguro médico de viaje",
+            "description": "Certificado de seguro médico con cobertura mínima requerida, válido desde la fecha de llegada.",
+            "is_critical": true,
+            "warning": "Cobertura debe incluir Alemania específicamente. Verificar fechas.",
+            "validation_criteria": [
+              "Certificado oficial del proveedor de seguros",
+              "Cobertura mínima: €30.000 (o según embajada)",
+              "Válido desde la fecha prevista de llegada",
+              "Cubre Alemania/Schengen específicamente",
+              "Nombre del asegurado coincide con pasaporte"
+            ]
+          },
+          {
+            "id": "b5",
+            "title": "CV en formato alemán",
+            "description": "Curriculum Vitae en formato Europass o formato alemán. Máximo 2 páginas, con foto profesional.",
+            "is_critical": false,
+            "warning": "Recomendado en alemán o inglés. Con foto profesional (estándar en Alemania).",
+            "validation_criteria": [
+              "Formato Europass o formato alemán tabellarisch",
+              "Máximo 2 páginas",
+              "Con foto profesional (estándar en Alemania)",
+              "Cronología clara (más reciente primero)",
+              "En alemán o inglés",
+              "Datos de contacto actualizados"
+            ]
+          },
+          {
+            "id": "b6",
+            "title": "Carta de motivación",
+            "description": "Carta explicando por qué quieres ir a Alemania y tu plan profesional. 1 página máximo.",
+            "is_critical": false,
+            "warning": "Depende de la embajada. Algunas la piden, otras no. Llévala por seguridad.",
+            "validation_criteria": [
+              "Máximo 1 página",
+              "En alemán o inglés",
+              "Explica: por qué Alemania, qué plan profesional tienes",
+              "Firmada y con fecha",
+              "Sin errores de ortografía"
+            ]
+          },
+          {
+            "id": "b7",
+            "title": "Certificados laborales",
+            "description": "Cartas de tus empleadores anteriores confirmando tu experiencia y cargo.",
+            "is_critical": false,
+            "warning": "Para sumar puntos por experiencia. Idealmente con traducción al inglés o alemán.",
+            "validation_criteria": [
+              "En papel membretado de la empresa",
+              "Indica: cargo, periodo, funciones principales",
+              "Firmada por jefe/RRHH",
+              "Idealmente con traducción (al menos inglés)",
+              "Fechas coinciden con lo que dice tu CV"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

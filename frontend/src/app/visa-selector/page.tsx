@@ -1,0 +1,332 @@
+'use client'
+
+import { useState } from 'react'
+import { evaluateVisa, type VisaQuestionAnswer, type VisaEvaluationResponse } from '@/services/api'
+
+function evaluateLocally(answers: VisaQuestionAnswer[]): VisaEvaluationResponse {
+  const getAnswer = (id: string) => answers.find(a => a.question_id === id)?.answer
+
+  let points = 0
+  const reasoning: string[] = []
+
+  const degree = getAnswer('has_degree')
+  if (degree === 'university_recognized') { points += 4; reasoning.push('+4 pts: Título reconocido') }
+  else if (degree === 'university_unrecognized') { points += 3; reasoning.push('+3 pts: Título (pendiente reconocimiento)') }
+  else if (degree === 'vocational') { points += 3; reasoning.push('+3 pts: Formación profesional') }
+  else { reasoning.push('+0 pts: Sin formación formal') }
+
+  const exp = getAnswer('years_experience')
+  if (exp === '6') { points += 3; reasoning.push('+3 pts: 5+ años experiencia') }
+  else if (exp === '3') { points += 2; reasoning.push('+2 pts: 2-5 años experiencia') }
+  else { reasoning.push('+0 pts: Menos de 2 años') }
+
+  const german = getAnswer('german_level')
+  if (german === 'C1' || german === 'C2') { points += 3; reasoning.push(`+3 pts: Alemán ${german}`) }
+  else if (german === 'B1' || german === 'B2') { points += 2; reasoning.push(`+2 pts: Alemán ${german}`) }
+  else if (german === 'A1' || german === 'A2') { points += 1; reasoning.push(`+1 pt: Alemán ${german}`) }
+  else { reasoning.push('+0 pts: Sin certificado de alemán') }
+
+  const english = getAnswer('english_level')
+  if (english === 'B2' || english === 'C1' || english === 'C2') { points += 1; reasoning.push(`+1 pt: Inglés ${english}`) }
+
+  const age = getAnswer('age')
+  if (age === '28') { points += 2; reasoning.push('+2 pts: Menor de 35') }
+  else if (age === '37') { points += 1; reasoning.push('+1 pt: 35-40 años') }
+  else { reasoning.push('+0 pts: Mayor de 40') }
+
+  const prevStay = getAnswer('previous_stay_germany')
+  if (prevStay === true) { points += 1; reasoning.push('+1 pt: Estadía previa en Alemania') }
+
+  return {
+    primary: {
+      visa_type: 'chancenkarte',
+      visa_name: 'Chancenkarte (Opportunity Card)',
+      score: points,
+      min_score_required: 6,
+      is_eligible: points >= 6,
+      reasoning,
+      estimated_processing_weeks: 12,
+      estimated_cost_eur: 14500,
+    },
+    alternatives: [],
+    total_points: points,
+    country_target: 'DE',
+  }
+}
+
+// Questions defined inline for now (will come from API later)
+const QUESTIONS = [
+  {
+    id: 'has_degree',
+    text: '¿Tienes título universitario o formación profesional?',
+    description: 'Selecciona la opción que mejor describe tu situación académica.',
+    options: [
+      { value: 'university_recognized', label: 'Título universitario reconocido en Alemania' },
+      { value: 'university_unrecognized', label: 'Título universitario (no verificado en Anabin)' },
+      { value: 'vocational', label: 'Formación profesional / técnica (2+ años)' },
+      { value: 'none', label: 'Sin título ni formación formal' },
+    ],
+  },
+  {
+    id: 'years_experience',
+    text: '¿Cuántos años de experiencia laboral tienes en tu campo?',
+    description: 'Experiencia comprobable con certificados o cartas laborales.',
+    options: [
+      { value: '0', label: 'Menos de 2 años' },
+      { value: '3', label: '2 a 5 años' },
+      { value: '6', label: 'Más de 5 años' },
+    ],
+  },
+  {
+    id: 'german_level',
+    text: '¿Qué nivel de alemán tienes certificado?',
+    description: 'Nivel con certificado oficial (Goethe, TestDaF, telc).',
+    options: [
+      { value: 'none', label: 'No tengo certificado' },
+      { value: 'A1', label: 'A1 (básico)' },
+      { value: 'A2', label: 'A2' },
+      { value: 'B1', label: 'B1 (intermedio)' },
+      { value: 'B2', label: 'B2' },
+      { value: 'C1', label: 'C1 (avanzado)' },
+    ],
+  },
+  {
+    id: 'english_level',
+    text: '¿Qué nivel de inglés tienes?',
+    description: 'Nivel certificado o estimado.',
+    options: [
+      { value: 'none', label: 'Básico o ninguno' },
+      { value: 'B1', label: 'B1 (intermedio)' },
+      { value: 'B2', label: 'B2 (intermedio-alto)' },
+      { value: 'C1', label: 'C1 (avanzado)' },
+    ],
+  },
+  {
+    id: 'age',
+    text: '¿Cuántos años tienes?',
+    description: 'Tu edad actual.',
+    options: [
+      { value: '28', label: 'Menor de 35' },
+      { value: '37', label: 'Entre 35 y 40' },
+      { value: '45', label: 'Mayor de 40' },
+    ],
+  },
+  {
+    id: 'has_job_offer',
+    text: '¿Tienes oferta de trabajo de una empresa en Alemania?',
+    description: 'Contrato o carta de intención firmada.',
+    options: [
+      { value: true, label: 'Sí, tengo oferta' },
+      { value: false, label: 'No, todavía no' },
+    ],
+  },
+  {
+    id: 'is_freelance',
+    text: '¿Trabajas como freelancer con clientes internacionales?',
+    description: 'Tienes clientes o podrías conseguir clientes en Alemania.',
+    options: [
+      { value: true, label: 'Sí, soy freelancer' },
+      { value: false, label: 'No' },
+    ],
+  },
+  {
+    id: 'previous_stay_germany',
+    text: '¿Has vivido o trabajado antes en Alemania?',
+    description: 'Estancia de al menos 6 meses.',
+    options: [
+      { value: true, label: 'Sí' },
+      { value: false, label: 'No' },
+    ],
+  },
+]
+
+export default function VisaSelectorPage() {
+  const [currentStep, setCurrentStep] = useState(0)
+  const [answers, setAnswers] = useState<VisaQuestionAnswer[]>([])
+  const [result, setResult] = useState<VisaEvaluationResponse | null>(null)
+  const [loading, setLoading] = useState(false)
+
+  const question = QUESTIONS[currentStep]
+  const progress = ((currentStep) / QUESTIONS.length) * 100
+
+  const handleAnswer = async (value: string | number | boolean) => {
+    const newAnswers = [
+      ...answers.filter(a => a.question_id !== question.id),
+      { question_id: question.id, answer: value },
+    ]
+    setAnswers(newAnswers)
+
+    if (currentStep < QUESTIONS.length - 1) {
+      setCurrentStep(currentStep + 1)
+    } else {
+      // Last question — evaluate
+      setLoading(true)
+      try {
+        const evaluation = await evaluateVisa(newAnswers)
+        setResult(evaluation)
+      } catch {
+        // Fallback: evaluate locally if backend is down
+        const localResult = evaluateLocally(newAnswers)
+        setResult(localResult)
+      } finally {
+        setLoading(false)
+      }
+    }
+  }
+
+  const handleBack = () => {
+    if (currentStep > 0) {
+      setCurrentStep(currentStep - 1)
+    }
+  }
+
+  // Show result
+  if (result) {
+    return <ResultView result={result} onRestart={() => { setResult(null); setCurrentStep(0); setAnswers([]) }} />
+  }
+
+  // Show loading
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-klar-gray-text text-lg">Evaluando tu perfil...</p>
+      </div>
+    )
+  }
+
+  // Show question
+  return (
+    <main className="min-h-screen flex flex-col items-center justify-center px-6 py-12">
+      <div className="w-full max-w-lg">
+        {/* Header */}
+        <h1 className="text-2xl font-bold text-klar-blue mb-2">
+          Encontremos tu visa ideal
+        </h1>
+        <p className="text-klar-gray-text text-sm mb-6">
+          Pregunta {currentStep + 1} de {QUESTIONS.length}
+        </p>
+
+        {/* Progress bar */}
+        <div className="w-full h-2 bg-gray-200 rounded-full mb-8">
+          <div
+            className="h-2 bg-klar-orange rounded-full transition-all duration-300"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+
+        {/* Question */}
+        <h2 className="text-xl font-semibold text-klar-blue mb-2">
+          {question.text}
+        </h2>
+        {question.description && (
+          <p className="text-klar-gray-text text-sm mb-6">{question.description}</p>
+        )}
+
+        {/* Options */}
+        <div className="space-y-3">
+          {question.options.map((option) => (
+            <button
+              key={String(option.value)}
+              onClick={() => handleAnswer(option.value)}
+              className="w-full text-left p-4 border border-gray-200 rounded-klar hover:border-klar-orange hover:bg-orange-50 transition-colors"
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Back button */}
+        {currentStep > 0 && (
+          <button
+            onClick={handleBack}
+            className="mt-6 text-klar-gray-text hover:text-klar-blue text-sm"
+          >
+            ← Anterior
+          </button>
+        )}
+      </div>
+    </main>
+  )
+}
+
+function ResultView({ result, onRestart }: { result: VisaEvaluationResponse; onRestart: () => void }) {
+  const { primary, alternatives, total_points } = result
+
+  return (
+    <main className="min-h-screen px-6 py-12">
+      <div className="max-w-lg mx-auto">
+        {/* Primary recommendation */}
+        <div className="border-2 border-klar-orange rounded-klar p-6 mb-8">
+          <p className="text-sm font-medium text-klar-orange mb-2">Tu visa recomendada:</p>
+          <h2 className="text-2xl font-bold text-klar-blue mb-4">{primary.visa_name}</h2>
+
+          <div className="flex items-center gap-2 mb-4">
+            <span className={`text-lg font-bold ${primary.is_eligible ? 'text-success' : 'text-critical'}`}>
+              {total_points} puntos
+            </span>
+            <span className="text-klar-gray-text text-sm">
+              (mínimo requerido: {primary.min_score_required})
+            </span>
+            {primary.is_eligible && (
+              <span className="bg-success/10 text-success text-xs font-medium px-2 py-1 rounded-full">
+                ✓ Elegible
+              </span>
+            )}
+          </div>
+
+          {/* Reasoning */}
+          <div className="space-y-1 mb-6">
+            {primary.reasoning.map((reason, i) => (
+              <p key={i} className="text-sm text-klar-gray-text">{reason}</p>
+            ))}
+          </div>
+
+          {/* Estimates */}
+          <div className="grid grid-cols-2 gap-4 text-sm">
+            <div>
+              <p className="text-klar-gray-text">Procesamiento</p>
+              <p className="font-medium">{primary.estimated_processing_weeks} semanas</p>
+            </div>
+            <div>
+              <p className="text-klar-gray-text">Costo total estimado</p>
+              <p className="font-medium">~€{primary.estimated_cost_eur.toLocaleString()}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Alternatives */}
+        {alternatives.length > 0 && (
+          <div className="mb-8">
+            <h3 className="text-lg font-semibold text-klar-blue mb-4">
+              Otras opciones que podrías considerar:
+            </h3>
+            <div className="space-y-3">
+              {alternatives.map((alt) => (
+                <div key={alt.visa_type} className="border border-gray-200 rounded-klar p-4">
+                  <p className="font-medium text-klar-blue">{alt.visa_name}</p>
+                  <p className="text-sm text-klar-gray-text mt-1">{alt.reasoning[0]}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Actions */}
+        <div className="space-y-3">
+          <a
+            href="/roadmap"
+            className="block w-full bg-klar-orange text-white font-semibold px-6 py-4 rounded-lg text-center hover:bg-orange-600 transition-colors"
+          >
+            Ver mi roadmap completo →
+          </a>
+          <button
+            onClick={onRestart}
+            className="block w-full text-klar-gray-text hover:text-klar-blue text-sm text-center py-2"
+          >
+            Volver a empezar
+          </button>
+        </div>
+      </div>
+    </main>
+  )
+}

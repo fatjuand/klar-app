@@ -1,0 +1,137 @@
+import Link from 'next/link'
+
+export default function LandingPage() {
+  return (
+    <main className="min-h-screen">
+      {/* Hero Section */}
+      <section className="flex flex-col items-center justify-center min-h-[80vh] px-6 text-center">
+        <h1 className="text-5xl font-bold text-klar-blue mb-4">
+          Klar
+        </h1>
+        <p className="text-2xl text-klar-blue/80 mb-2">
+          Migra a Alemania sin sorpresas.
+        </p>
+        <p className="text-lg text-klar-gray-text mb-12">
+          Cada paso, bien hecho.
+        </p>
+
+        <Link
+          href="/visa-selector"
+          className="bg-klar-orange text-white font-semibold px-8 py-4 rounded-lg text-lg hover:bg-orange-600 transition-colors"
+        >
+          Descubrir mi visa ideal — Gratis
+        </Link>
+      </section>
+
+      {/* Pain Points Section */}
+      <section className="bg-klar-gray-bg py-16 px-6">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="text-2xl font-semibold text-center mb-10">
+            Lo que te evitas con Klar:
+          </h2>
+
+          <div className="space-y-6">
+            <div className="flex items-start gap-4">
+              <span className="text-critical text-xl">✗</span>
+              <div>
+                <p className="text-klar-gray-text line-through">&quot;Llegué sin la foto y me devolvieron&quot;</p>
+                <p className="text-klar-blue font-medium">→ Checklist que no olvida nada</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <span className="text-critical text-xl">✗</span>
+              <div>
+                <p className="text-klar-gray-text line-through">&quot;Bloqueé €11.000 antes de tener cita — meses muertos&quot;</p>
+                <p className="text-klar-blue font-medium">→ Timeline financiero inteligente</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4">
+              <span className="text-critical text-xl">✗</span>
+              <div>
+                <p className="text-klar-gray-text line-through">&quot;Pagué €600 a un asesor que no me dijo todo&quot;</p>
+                <p className="text-klar-blue font-medium">→ Todo verificado por €14.99/mes</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-16 px-6">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-2xl font-semibold text-center mb-10">
+            ¿Qué hace Klar?
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <FeatureCard
+              icon="🧭"
+              title="Selector de Visa"
+              description="Responde 8 preguntas y descubre exactamente qué visa te corresponde."
+            />
+            <FeatureCard
+              icon="🗺️"
+              title="Roadmap paso a paso"
+              description="12 pasos en orden, con dependencias y tiempos estimados."
+            />
+            <FeatureCard
+              icon="✅"
+              title="Checklists verificadas"
+              description="Cada documento con criterios de validación. No llegas sin nada."
+            />
+            <FeatureCard
+              icon="💰"
+              title="Plan financiero"
+              description="Cuánto necesitas, cuándo, y cómo no quedarte sin liquidez."
+            />
+            <FeatureCard
+              icon="❓"
+              title="FAQ inteligente"
+              description="Respuestas claras a las preguntas que todos tienen."
+            />
+            <FeatureCard
+              icon="🔔"
+              title="Alertas de timing"
+              description="Te avisa qué hacer y cuándo. Sin sorpresas."
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Final */}
+      <section className="bg-klar-blue py-16 px-6 text-center">
+        <p className="text-white/80 text-lg mb-4">
+          Información verificada. Fuentes oficiales. Sin letra chiquita.
+        </p>
+        <Link
+          href="/visa-selector"
+          className="inline-block bg-klar-orange text-white font-semibold px-8 py-4 rounded-lg text-lg hover:bg-orange-600 transition-colors"
+        >
+          Empezar gratis
+        </Link>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 px-6 text-center text-klar-gray-text text-sm">
+        <p>Klar — Cada paso, bien hecho.</p>
+        <p className="mt-2">
+          Klar es una herramienta informativa. No es asesoría legal.
+          <br />
+          Toda información basada en fuentes oficiales del gobierno alemán.
+        </p>
+      </footer>
+    </main>
+  )
+}
+
+function FeatureCard({ icon, title, description }: { icon: string; title: string; description: string }) {
+  return (
+    <div className="border border-gray-200 rounded-klar p-6 hover:shadow-md transition-shadow">
+      <span className="text-3xl">{icon}</span>
+      <h3 className="text-lg font-semibold mt-3 mb-2">{title}</h3>
+      <p className="text-klar-gray-text text-sm">{description}</p>
+    </div>
+  )
+}

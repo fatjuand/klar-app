@@ -1,0 +1,163 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { getFinancePlan, type FinancePlan } from '@/services/api'
+import Link from 'next/link'
+
+export default function FinancePage() {
+  const [plan, setPlan] = useState<FinancePlan | null>(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    async function loadPlan() {
+      try {
+        const data = await getFinancePlan('chancenkarte')
+        setPlan(data)
+      } catch {
+        console.error('Error loading finance plan')
+      } finally {
+        setLoading(false)
+      }
+    }
+    loadPlan()
+  }, [])
+
+  if (loading || !plan) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-klar-gray-text">Cargando plan financiero...</p>
+      </div>
+    )
+  }
+
+  const mandatoryItems = plan.items.filter(i => i.is_mandatory)
+  const optionalItems = plan.items.filter(i => !i.is_mandatory)
+  const mandatoryTotal = mandatoryItems.reduce((sum, i) => sum + i.amount_eur, 0)
+
+  return (
+    <main className="min-h-screen px-6 py-12">
+      <div className="max-w-2xl mx-auto">
+        {/* Header */}
+        <Link href="/" className="text-klar-gray-text text-sm hover:text-klar-blue mb-6 block">
+          ← Inicio
+        </Link>
+
+        <h1 className="text-3xl font-bold text-klar-blue mb-2">
+          Plan Financiero — Chancenkarte
+        </h1>
+        <p className="text-klar-gray-text mb-8">
+          Cuánto necesitas, cuándo, y cómo no quedarte sin liquidez.
+        </p>
+
+        {/* Total Summary */}
+        <div className="bg-klar-blue rounded-klar p-6 text-white mb-8">
+          <p className="text-sm opacity-80 mb-1">Inversión total estimada</p>
+          <p className="text-3xl font-bold">
+            €{plan.total_estimated_min.toLocaleString()} — €{plan.total_estimated_max.toLocaleString()}
+          </p>
+          <div className="mt-4 flex items-center gap-3">
+            <div className="flex-1 h-2 bg-white/20 rounded-full">
+              <div
+                className="h-2 bg-klar-orange rounded-full"
+                style={{ width: `${(mandatoryTotal / plan.total_estimated_max) * 100}%` }}
+              />
+            </div>
+            <span className="text-xs opacity-80">
+              {Math.round((mandatoryTotal / plan.total_estimated_max) * 100)}% obligatorio
+            </span>
+          </div>
+        </div>
+
+        {/* Mandatory Items */}
+        <div className="mb-8">
+          <h2 className="text-lg font-semibold text-klar-blue mb-4">
+            Gastos obligatorios
+          </h2>
+          <div className="space-y-3">
+            {mandatoryItems.map((item) => (
+              <FinanceItemCard key={item.concept} item={item} />
+            ))}
+          </div>
+        </div>
+
+        {/* Optional Items */}
+        {optionalItems.length > 0 && (
+          <div className="mb-8">
+            <h2 className="text-lg font-semibold text-klar-blue mb-4">
+              Gastos recomendados
+            </h2>
+            <div className="space-y-3">
+              {optionalItems.map((item) => (
+                <FinanceItemCard key={item.concept} item={item} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Timeline */}
+        <div className="mb-8">
+          <h2 className="text-lg font-semibold text-klar-blue mb-4">
+            ¿Cuándo necesitas cada monto?
+          </h2>
+          <div className="border border-gray-200 rounded-klar overflow-hidden">
+            {plan.timeline.map((step, i) => (
+              <div
+                key={i}
+                className={`flex items-start gap-4 p-4 ${
+                  i < plan.timeline.length - 1 ? 'border-b border-gray-100' : ''
+                }`}
+              >
+                <div className="w-2 h-2 rounded-full bg-klar-orange mt-2 flex-shrink-0" />
+                <div>
+                  <p className="text-xs font-semibold text-klar-orange uppercase">{step.month}</p>
+                  <p className="text-sm text-klar-gray-text mt-0.5">{step.action}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Key warning */}
+        <div className="bg-warning/10 border-l-4 border-warning p-4 rounded-klar">
+          <p className="text-sm font-medium text-klar-blue">
+            💡 No necesitas todo el dinero de golpe. Cada gasto tiene su momento.
+            La cuenta bloqueada (€11.904) es el 75% del total — y ese dinero NO se pierde,
+            se libera a €992/mes al llegar a Alemania.
+          </p>
+        </div>
+      </div>
+    </main>
+  )
+}
+
+function FinanceItemCard({ item }: { item: { concept: string; name: string; amount_eur: number; is_mandatory: boolean; timing_advice: string; tips: string[] } }) {
+  const [expanded, setExpanded] = useState(false)
+
+  return (
+    <div className="border border-gray-200 rounded-klar p-4">
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="font-medium text-sm text-klar-blue">{item.name}</p>
+          <p className="text-xs text-klar-gray-text mt-0.5">{item.timing_advice}</p>
+        </div>
+        <p className="font-bold text-klar-blue">€{item.amount_eur.toLocaleString()}</p>
+      </div>
+
+      {/* Expand for tips */}
+      <button
+        onClick={() => setExpanded(!expanded)}
+        className="text-xs text-klar-orange mt-2 hover:underline"
+      >
+        {expanded ? 'Ocultar tips ▲' : 'Ver tips ▼'}
+      </button>
+
+      {expanded && item.tips.length > 0 && (
+        <ul className="mt-2 space-y-1">
+          {item.tips.map((tip, i) => (
+            <li key={i} className="text-xs text-klar-gray-text">• {tip}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}

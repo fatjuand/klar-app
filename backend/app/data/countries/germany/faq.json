@@ -1,0 +1,158 @@
+{
+  "country": "DE",
+  "last_verified": "2026-07-04",
+  "categories": ["documentos", "finanzas", "embajada", "vivienda", "empleo", "idioma", "vida_diaria"],
+  "faqs": [
+    {
+      "id": "faq_001",
+      "question": "¿Cuándo debería abrir la cuenta bloqueada?",
+      "answer": "Cuando tengas cita confirmada en la embajada. No antes. La cuenta congela tu dinero (~€11.904) y si tu cita se retrasa, tienes ese dinero inaccesible. Si lo pediste prestado, pagas intereses sin necesidad.",
+      "category": "finanzas",
+      "visa_type": "chancenkarte",
+      "related_step_id": 6,
+      "tips": [
+        "Timeline: consigue cita → abre cuenta (3-5 días) → lleva comprobante a la cita",
+        "Expatrio y Fintiba son las dos opciones principales. Ambas aceptadas.",
+        "Transfiere €100-200 extra para cubrir fees bancarios"
+      ],
+      "common_error": "Abrir la cuenta primero 'para tener todo listo' y luego descubrir que la cita más cercana es en 2 meses."
+    },
+    {
+      "id": "faq_002",
+      "question": "¿Qué pasa si mi cita se retrasa y ya tengo el dinero bloqueado?",
+      "answer": "El dinero queda congelado hasta que llegues a Alemania y actives la cuenta. No puedes retirarlo antes. Si el dinero es prestado, estarás pagando intereses por un dinero que no puedes usar.",
+      "category": "finanzas",
+      "visa_type": null,
+      "related_step_id": 6,
+      "tips": [
+        "Por esto recomendamos NO abrir la cuenta hasta tener cita confirmada",
+        "Si ya la abriste: no hay forma de sacar el dinero antes de llegar a Alemania",
+        "La cuenta libera €992/mes al llegar — no el total de golpe"
+      ],
+      "common_error": "Asumir que puedes cancelar la cuenta bloqueada y recuperar el dinero."
+    },
+    {
+      "id": "faq_003",
+      "question": "¿La plataforma de citas de la embajada se cae mucho?",
+      "answer": "Sí. Es un problema conocido. La plataforma tiene alta demanda y se satura frecuentemente. Las citas disponibles suelen estar a 4-8 semanas de distancia.",
+      "category": "embajada",
+      "visa_type": null,
+      "related_step_id": 5,
+      "tips": [
+        "Intenta en horarios de madrugada (hora CET/Alemania) — menos tráfico",
+        "Ten toda la info lista en un bloc de notas para copiar y pegar rápido",
+        "No cierres el navegador si lograste entrar",
+        "Revisa varias veces al día — a veces se liberan cancelaciones",
+        "Usa conexión estable (no WiFi público)"
+      ],
+      "common_error": "Esperar a tener todos los documentos para intentar agendar. La espera es larga — agenda lo antes posible."
+    },
+    {
+      "id": "faq_004",
+      "question": "¿Qué foto necesito para la embajada?",
+      "answer": "Foto biométrica de 3.5 x 4.5 cm con fondo blanco, sin lentes, rostro centrado, expresión neutral. Debe ser reciente (menos de 6 meses). NO es el mismo tamaño que la foto de pasaporte colombiano (3x4).",
+      "category": "documentos",
+      "visa_type": null,
+      "related_step_id": 8,
+      "tips": [
+        "Tamaño exacto: 3.5 x 4.5 cm (NO 3x4 que es pasaporte colombiano)",
+        "Fondo: blanco puro (no gris, no azul)",
+        "Sin lentes de ningún tipo",
+        "Impresa en papel fotográfico",
+        "Lleva 2 por si acaso"
+      ],
+      "common_error": "Llevar foto tamaño pasaporte colombiano (3x4) en vez de 3.5x4.5. Son diferentes."
+    },
+    {
+      "id": "faq_005",
+      "question": "¿Chancenkarte o Job Seeker Visa? ¿Cuál es la diferencia?",
+      "answer": "La Chancenkarte (Tarjeta de Oportunidades) reemplazó al Job Seeker Visa desde junio 2024. Si buscas ir a Alemania a buscar trabajo sin oferta previa, la Chancenkarte es tu visa. Funciona con sistema de puntos (mínimo 6).",
+      "category": "documentos",
+      "visa_type": "chancenkarte",
+      "related_step_id": 1,
+      "tips": [
+        "El Job Seeker Visa ya no existe como tal — fue reemplazado por la Chancenkarte",
+        "La Chancenkarte permite trabajar part-time (20h/semana) mientras buscas empleo",
+        "Tiene validez de 12 meses",
+        "Usa el selector de visa de Klar para calcular tus puntos"
+      ],
+      "common_error": "Buscar información del 'Job Seeker Visa' que está desactualizada. Ahora es Chancenkarte."
+    },
+    {
+      "id": "faq_006",
+      "question": "¿Cómo sé si mi título está reconocido en Alemania?",
+      "answer": "Busca tu universidad en anabin.kmk.org. Si aparece con calificación H+ significa que está reconocida. Si no aparece o tiene otra calificación, necesitas evaluación formal por KMK (toma 2-4 semanas, tiene costo).",
+      "category": "documentos",
+      "visa_type": null,
+      "related_step_id": 2,
+      "tips": [
+        "Anabin es la base de datos oficial: anabin.kmk.org",
+        "Busca por nombre de tu universidad, no por carrera",
+        "H+ = reconocida | H+/- = parcialmente | H- = no reconocida",
+        "Si no está en Anabin, no significa que esté rechazada — solo que necesita evaluación"
+      ],
+      "common_error": "Asumir que porque tu título es válido en tu país, automáticamente es válido en Alemania."
+    },
+    {
+      "id": "faq_007",
+      "question": "¿Cuánto cuesta TODO el proceso de la Chancenkarte?",
+      "answer": "Estimación total: €13.500-16.000. Incluye cuenta bloqueada (€11.904), traducciones (€300), apostillas (€150), visa (€75), seguro (€120), vuelo (€700), primer mes renta (€900) y reserva de emergencia (€1.000).",
+      "category": "finanzas",
+      "visa_type": "chancenkarte",
+      "related_step_id": null,
+      "tips": [
+        "La cuenta bloqueada es el 75% del costo total",
+        "Ese dinero NO se pierde — se libera a €992/mes al llegar a Alemania",
+        "Los costos variables (vuelo, renta) dependen de la ciudad y temporada",
+        "Ver el plan financiero detallado en Klar para timeline de cuándo necesitas cada monto"
+      ],
+      "common_error": "Pensar que necesitas €14.000 de golpe. El dinero se necesita en diferentes momentos del proceso."
+    },
+    {
+      "id": "faq_008",
+      "question": "¿Qué es el Anmeldung y por qué es tan importante?",
+      "answer": "Es el registro obligatorio de tu dirección en Alemania. Debes hacerlo en los primeros 14 días después de llegar. Sin Anmeldung no puedes: abrir cuenta bancaria alemana, recibir tu Tax ID, firmar contrato de celular, ni tramitar tu permiso de residencia.",
+      "category": "vida_diaria",
+      "visa_type": null,
+      "related_step_id": 12,
+      "tips": [
+        "Necesitas: pasaporte + contrato de alquiler o Wohnungsgeberbestätigung (papel del casero)",
+        "Agendar cita en el Bürgeramt lo antes posible (algunos tienen semanas de espera)",
+        "Algunos Airbnb NO dan el papel necesario — confirmar ANTES de reservar",
+        "Después del Anmeldung, tu Tax ID llega automáticamente por correo en 2-3 semanas"
+      ],
+      "common_error": "Reservar alojamiento que no da Wohnungsgeberbestätigung y no poder hacer el Anmeldung a tiempo."
+    },
+    {
+      "id": "faq_009",
+      "question": "¿Puedo trabajar con la Chancenkarte?",
+      "answer": "Sí, puedes trabajar part-time hasta 20 horas por semana. También puedes hacer 'Probearbeit' (trabajo de prueba) de hasta 2 semanas con un empleador. El objetivo es que encuentres empleo cualificado a tiempo completo.",
+      "category": "empleo",
+      "visa_type": "chancenkarte",
+      "related_step_id": 12,
+      "tips": [
+        "20 horas/semana máximo — no puedes exceder esto con la Chancenkarte",
+        "Cuando consigas empleo a tiempo completo, conviertes a visa de trabajo",
+        "Puedes hacer Probearbeit (2 semanas de prueba) sin contrato formal",
+        "Buscar empleo desde el día 1 — tienes 12 meses máximo"
+      ],
+      "common_error": "Trabajar más de 20 horas — esto viola las condiciones de la visa y puede tener consecuencias legales."
+    },
+    {
+      "id": "faq_010",
+      "question": "¿Qué nivel de alemán necesito realmente?",
+      "answer": "Para la Chancenkarte: mínimo A1 de alemán O B2 de inglés. Técnicamente A1 es suficiente para la visa. Pero para VIVIR y TRABAJAR en Alemania, B1-B2 de alemán te abre muchas más puertas.",
+      "category": "idioma",
+      "visa_type": "chancenkarte",
+      "related_step_id": 3,
+      "tips": [
+        "Para la VISA: A1 alemán es suficiente (o B2 inglés como alternativa)",
+        "Para TRABAJO en IT/tech: inglés suele ser suficiente",
+        "Para TRABAJO en otros sectores: alemán B1+ es casi obligatorio",
+        "Para INTEGRARTE: alemán B1 es el punto donde la vida diaria se vuelve fluida",
+        "Recomendación: llegar con A1-A2 y seguir estudiando en Alemania (cursos gratuitos disponibles)"
+      ],
+      "common_error": "Pensar que sin alemán perfecto no puedes ir. A1 es suficiente para la visa — el idioma se mejora viviendo allá."
+    }
+  ]
+}

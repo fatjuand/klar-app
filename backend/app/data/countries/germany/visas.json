@@ -1,0 +1,82 @@
+{
+  "country": "DE",
+  "country_name": "Germany",
+  "last_verified": "2026-07-04",
+  "visas": [
+    {
+      "type": "chancenkarte",
+      "name": "Chancenkarte (Opportunity Card)",
+      "description": "Residence permit for up to 12 months to seek employment in Germany. Based on a points system (minimum 6 points required).",
+      "min_points": 6,
+      "processing_weeks_min": 8,
+      "processing_weeks_max": 16,
+      "cost_visa_fee_eur": 75,
+      "allows_part_time_work": true,
+      "max_part_time_hours": 20,
+      "validity_months": 12,
+      "requirements_summary": [
+        "Recognized degree OR vocational qualification (2+ years)",
+        "Minimum 6 points in the points system",
+        "German A1 OR English B2",
+        "Proof of financial means (blocked account or equivalent)",
+        "Health insurance coverage"
+      ],
+      "source_url": "https://www.make-it-in-germany.com/en/visa-residence/self-check-opportunity-card"
+    },
+    {
+      "type": "eu_blue_card",
+      "name": "EU Blue Card",
+      "description": "Residence permit for highly qualified professionals with a job offer meeting salary thresholds.",
+      "processing_weeks_min": 4,
+      "processing_weeks_max": 12,
+      "cost_visa_fee_eur": 75,
+      "requires_job_offer": true,
+      "salary_threshold_eur": 45300,
+      "salary_threshold_bottleneck_eur": 41042,
+      "validity_months": 48,
+      "requirements_summary": [
+        "Recognized university degree",
+        "Job offer with minimum salary threshold",
+        "Health insurance",
+        "No criminal record"
+      ],
+      "source_url": "https://www.make-it-in-germany.com/en/visa-residence/types/eu-blue-card"
+    },
+    {
+      "type": "work_visa",
+      "name": "Work Visa (Employment Visa)",
+      "description": "General residence permit for employment with a concrete job offer from a German employer.",
+      "processing_weeks_min": 6,
+      "processing_weeks_max": 12,
+      "cost_visa_fee_eur": 75,
+      "requires_job_offer": true,
+      "validity_months": 24,
+      "requirements_summary": [
+        "Job offer from German employer",
+        "Qualification recognized or equivalent experience",
+        "Federal Employment Agency approval (in some cases)",
+        "Health insurance",
+        "Proof of accommodation"
+      ],
+      "source_url": "https://www.make-it-in-germany.com/en/visa-residence/types/work"
+    },
+    {
+      "type": "freelance_visa",
+      "name": "Freelance / Self-Employment Visa",
+      "description": "Residence permit for self-employed professionals or freelancers with German clients.",
+      "processing_weeks_min": 8,
+      "processing_weeks_max": 16,
+      "cost_visa_fee_eur": 75,
+      "requires_job_offer": false,
+      "validity_months": 36,
+      "requirements_summary": [
+        "Business plan or proof of freelance activity",
+        "Proof of clients/contracts (preferably in Germany)",
+        "Sufficient financial means",
+        "Health insurance",
+        "Professional qualification or experience"
+      ],
+      "source_url": "https://www.make-it-in-germany.com/en/visa-residence/types/self-employment"
+    }
+  ]
+}

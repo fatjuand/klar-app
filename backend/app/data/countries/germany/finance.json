@@ -1,0 +1,119 @@
+{
+  "country": "DE",
+  "visa_type": "chancenkarte",
+  "last_verified": "2026-07-04",
+  "currency": "EUR",
+  "total_estimated_min": 13500,
+  "total_estimated_max": 16000,
+  "items": [
+    {
+      "concept": "blocked_account",
+      "name": "Cuenta bloqueada (Sperrkonto)",
+      "amount_eur": 11904,
+      "is_mandatory": true,
+      "timing_advice": "Abrir SOLO cuando tengas cita confirmada en la embajada. No antes.",
+      "monthly_release": 992,
+      "providers": ["Expatrio", "Fintiba", "Coracle"],
+      "tips": [
+        "Transferir €100-200 extra por encima del mínimo (fees bancarios)",
+        "Si dinero es prestado, calcula intereses durante el tiempo de espera",
+        "El dinero se libera a €992/mes al llegar a Alemania — NO es accesible de golpe"
+      ],
+      "source_url": "https://www.make-it-in-germany.com/en/visa-residence/living-in-germany/financing"
+    },
+    {
+      "concept": "visa_fee",
+      "name": "Tasa de visa (embajada)",
+      "amount_eur": 75,
+      "is_mandatory": true,
+      "timing_advice": "Se paga el día de la cita en la embajada. Generalmente en efectivo (moneda local).",
+      "tips": [
+        "Verificar con tu embajada si aceptan tarjeta o solo efectivo",
+        "El monto puede variar ligeramente por tasa de cambio"
+      ]
+    },
+    {
+      "concept": "translations",
+      "name": "Traducciones juradas",
+      "amount_eur": 300,
+      "is_mandatory": true,
+      "timing_advice": "Hacer durante la preparación de documentos (paso 4). Pueden tomar 1-2 semanas.",
+      "tips": [
+        "Precio promedio: €50-100 por documento",
+        "Buscar traductor jurado en tu país (certificado por el gobierno)",
+        "Pide el documento en formato que incluya sello y firma del traductor"
+      ]
+    },
+    {
+      "concept": "apostille",
+      "name": "Apostillas",
+      "amount_eur": 150,
+      "is_mandatory": true,
+      "timing_advice": "Antes de la traducción. Apostilla va sobre el documento original, luego se traduce el conjunto.",
+      "tips": [
+        "En Colombia: Cancillería. En México: SRE",
+        "Puede tomar 1-3 semanas dependiendo del país",
+        "Algunos países permiten apostilla digital (verificar)"
+      ]
+    },
+    {
+      "concept": "health_insurance_travel",
+      "name": "Seguro médico de viaje",
+      "amount_eur": 120,
+      "is_mandatory": true,
+      "timing_advice": "Contratar cuando tengas cita confirmada. Activar desde tu fecha de viaje.",
+      "tips": [
+        "Opciones: DR-Walter, MAWISTA, Care Concept",
+        "Cobertura mínima €30.000",
+        "Este es temporal — al llegar a Alemania contratas uno local"
+      ]
+    },
+    {
+      "concept": "flight",
+      "name": "Vuelo",
+      "amount_eur": 700,
+      "is_mandatory": true,
+      "timing_advice": "Comprar SOLO después de tener la visa aprobada y pegada en el pasaporte. Nunca antes.",
+      "tips": [
+        "No comprar antes de tener visa — si la rechazan o retrasan, pierdes el tiquete",
+        "Buscar vuelos con escala (más baratos): Bogotá → Madrid → Frankfurt",
+        "Temporada baja (enero-marzo, septiembre-noviembre) es más barato",
+        "Lleva equipaje con lo esencial — el resto se compra allá"
+      ]
+    },
+    {
+      "concept": "first_rent",
+      "name": "Primer mes de alojamiento temporal",
+      "amount_eur": 900,
+      "is_mandatory": true,
+      "timing_advice": "Reservar alojamiento temporal (1-3 meses) antes de volar. Confirmar que dan Wohnungsgeberbestätigung.",
+      "tips": [
+        "Airbnb, Wunderflats, HousingAnywhere, WG-Gesucht",
+        "CONFIRMAR que el casero firma Wohnungsgeberbestätigung (necesario para Anmeldung)",
+        "Algunos Airbnb NO dan ese papel — preguntar antes de reservar",
+        "Presupuesto varía mucho por ciudad: Berlín ~€800, Munich ~€1200"
+      ]
+    },
+    {
+      "concept": "emergency_reserve",
+      "name": "Reserva de emergencia (primeros días)",
+      "amount_eur": 1000,
+      "is_mandatory": false,
+      "timing_advice": "Llevar en efectivo + tarjeta internacional. Para gastos antes de que la cuenta bloqueada libere dinero.",
+      "tips": [
+        "La cuenta bloqueada libera €992/mes — pero el primer desembolso puede tardar",
+        "Necesitas dinero para: transporte, comida, SIM card, cosas del hogar",
+        "Tarjeta Wise o Revolut funciona bien para los primeros días",
+        "Llevar €500-1000 en efectivo como backup"
+      ]
+    }
+  ],
+  "timeline": [
+    {"month": "Mes 1-2", "action": "Ahorrar / reunir dinero para cuenta bloqueada"},
+    {"month": "Mes 3", "action": "Abrir cuenta bloqueada (SOLO si ya tienes cita)"},
+    {"month": "Mes 3", "action": "Pagar traducciones y apostillas (€300-450)"},
+    {"month": "Semana de cita", "action": "Pagar tasa de visa (€75)"},
+    {"month": "Visa aprobada", "action": "Comprar vuelo (€500-900)"},
+    {"month": "1 semana antes", "action": "Reservar alojamiento temporal + tener reserva de emergencia"}
+  ]
+}
