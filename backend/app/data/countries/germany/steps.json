@@ -159,13 +159,14 @@
         "Viste profesional pero cómodo",
         "Puedes responder en español o inglés (depende de la embajada)",
         "Si te piden algo adicional, pregunta con calma qué exactamente y cómo obtenerlo",
-        "Mantén la calma — si tu documentación está completa, el proceso es directo"
+        "Mantén la calma — si tu documentación está completa, el proceso es directo",
+        "Es normal sentir nervios. Todos los sentimos. Tu preparación es tu mejor aliada: confía en que tus documentos hablan por ti"
       ],
       "common_mistakes": [
         "Llegar tarde (te cancelan sin reprogramar)",
-        "Ponerte nervioso y contradecir información de tus documentos",
         "No saber explicar tu motivación para ir a Alemania"
-      ]
+      ],
+      "tips_extra": "Es normal estar nervioso — le pasa a todo el mundo. Lo importante es que tus respuestas coincidan con lo que dicen tus documentos. Si sientes que los nervios te bloquean, respira y apóyate en tus papeles: toda tu información correcta está ahí."
     },
     {
       "id": 10,
