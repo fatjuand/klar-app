@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { getFinancePlan, type FinancePlan } from '@/services/api'
 import { SkeletonFinance } from '@/components/Skeleton'
+import MotivationCard from '@/components/MotivationCard'
 import Link from 'next/link'
 
 export default function FinancePage() {
@@ -124,6 +125,8 @@ export default function FinancePage() {
         </div>
 
         {/* Key warning */}
+        <MotivationCard context="finance" className="mb-6" />
+
         <div className="bg-warning/10 border-l-4 border-warning p-4 rounded-klar">
           <p className="text-sm font-medium text-klar-blue">
             💡 No necesitas todo el dinero de golpe. Cada gasto tiene su momento.

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { getRoadmapSteps, type Step } from '@/services/api'
 import { useRoadmapProgress } from '@/hooks/useProgress'
 import { SkeletonRoadmap } from '@/components/Skeleton'
+import MotivationCard from '@/components/MotivationCard'
 import Link from 'next/link'
 
 export default function RoadmapPage() {
@@ -75,6 +76,9 @@ export default function RoadmapPage() {
             />
           </div>
         </div>
+
+        {/* Motivation */}
+        <MotivationCard context="roadmap" className="mb-6" />
 
         {/* Steps */}
         <div className="space-y-3">
