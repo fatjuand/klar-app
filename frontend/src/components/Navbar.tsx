@@ -8,6 +8,7 @@ import { useAuth } from '@/hooks/useAuth'
 const NAV_ITEMS = [
   { href: '/visa-selector', label: 'Visa' },
   { href: '/roadmap', label: 'Roadmap' },
+  { href: '/timeline', label: 'Timeline' },
   { href: '/checklist', label: 'Checklist' },
   { href: '/finance', label: 'Finanzas' },
   { href: '/faq', label: 'FAQ' },

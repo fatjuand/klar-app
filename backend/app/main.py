@@ -8,7 +8,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routers import faq, health, roadmap, visa_selector
+from app.routers import faq, health, roadmap, timeline, visa_selector
 
 app = FastAPI(
     title=settings.app_name,
@@ -30,3 +30,4 @@ app.include_router(health.router, tags=["Health"])
 app.include_router(visa_selector.router, prefix="/api/visa", tags=["Visa Selector"])
 app.include_router(roadmap.router, prefix="/api/roadmap", tags=["Roadmap"])
 app.include_router(faq.router, prefix="/api/faq", tags=["FAQ"])
+app.include_router(timeline.router, prefix="/api/timeline", tags=["Timeline"])
