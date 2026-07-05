@@ -1,7 +1,7 @@
 {
   "country": "DE",
   "last_verified": "2026-07-04",
-  "categories": ["documentos", "finanzas", "embajada", "vivienda", "empleo", "idioma", "vida_diaria"],
+  "categories": ["documentos", "finanzas", "embajada", "vivienda", "empleo", "idioma", "vida_diaria", "mascotas", "pareja"],
   "faqs": [
     {
       "id": "faq_001",
@@ -307,6 +307,70 @@
         "Los hijos tienen derecho a educación pública gratuita"
       ],
       "common_error": "Asumir que toda la familia puede viajar junta desde el inicio con la Chancenkarte."
+    },
+    {
+      "id": "faq_021",
+      "question": "¿Puedo llevar a mi perro o mascota a Alemania?",
+      "answer": "Sí, pero necesitas cumplir requisitos sanitarios de la Unión Europea. Tu mascota necesita: microchip, vacuna antirrábica (mínimo 21 días antes del vuelo), certificado veterinario internacional (máximo 10 días antes), y desparasitación contra Echinococcus (obligatoria para perros). Máximo 5 mascotas por persona.",
+      "category": "mascotas",
+      "visa_type": null,
+      "related_step_id": 11,
+      "tips": [
+        "El proceso de la mascota es INDEPENDIENTE de tu visa — no lo mencionas en la embajada",
+        "Microchip: debe ser ISO 11784/11785 (el estándar en Colombia/LATAM suele ser compatible)",
+        "Vacuna antirrábica: mínimo 21 días antes del vuelo, máximo 12 meses",
+        "Certificado veterinario internacional: pídelo en la autoridad sanitaria de tu país (ICA en Colombia)",
+        "Reserva con anticipación en la aerolínea — los cupos para mascotas en cabina son limitados",
+        "Perros de menos de 8kg pueden ir en cabina (depende de la aerolínea). Más grandes van en bodega."
+      ],
+      "common_error": "Asumir que todos los animales se pueden llevar. Primates (monos), animales silvestres, y especies exóticas están PROHIBIDOS como mascotas en Alemania."
+    },
+    {
+      "id": "faq_022",
+      "question": "¿Qué animales están prohibidos como mascota en Alemania?",
+      "answer": "Alemania tiene leyes estrictas. Están prohibidos como mascotas: primates (monos, micos), animales silvestres sin permiso, razas de perros consideradas peligrosas (varía por estado federal — Pitbull, Staffordshire en algunos estados). Reptiles y aves exóticas requieren permisos CITES si son especie protegida.",
+      "category": "mascotas",
+      "visa_type": null,
+      "related_step_id": null,
+      "tips": [
+        "Mascotas legales: perros, gatos, hurones, aves (con permisos), peces, reptiles pequeños",
+        "PROHIBIDO: monos/primates, animales silvestres sin permiso especial",
+        "Perros: verificar si tu raza está en la lista de 'peligrosas' del estado donde vivirás",
+        "Si tienes un animal exótico, consulta ANTES con la autoridad veterinaria alemana"
+      ],
+      "common_error": "Creer que porque en tu país es legal tener cierto animal, también es legal en Alemania. Las leyes son diferentes."
+    },
+    {
+      "id": "faq_023",
+      "question": "¿Mi pareja puede viajar conmigo si tengo Chancenkarte?",
+      "answer": "Tu pareja puede viajar contigo como TURISTA (visa Schengen de 90 días) pero NO puede quedarse legalmente más allá de esos 90 días ni trabajar. Para que se quede legalmente necesitas: conseguir trabajo → convertir tu visa → solicitar reunificación familiar (Familienzusammenführung). No necesitas mencionar a tu pareja en tu cita de la embajada.",
+      "category": "pareja",
+      "visa_type": "chancenkarte",
+      "related_step_id": null,
+      "tips": [
+        "La Chancenkarte es INDIVIDUAL — tu pareja no puede estar incluida en ella",
+        "Plan correcto: tú obtienes visa → llegas → consigues trabajo → solicitas reunificación para tu pareja",
+        "Casarse ANTES simplifica la reunificación (menos documentos que como 'pareja de hecho')",
+        "Para reunificación como pareja no casada: algunos consulados piden prueba de convivencia 2+ años",
+        "Tu pareja puede visitarte como turista (90 días) mientras haces el proceso — pero no puede trabajar",
+        "Viajar juntos el mismo día no afecta tu solicitud de visa positiva ni negativamente"
+      ],
+      "common_error": "Pensar que la pareja puede quedarse con visa de turista y buscar trabajo. Es ilegal y puede tener consecuencias para ambos."
+    },
+    {
+      "id": "faq_024",
+      "question": "¿Cuánto cuesta llevar un perro a Alemania?",
+      "answer": "Estimación total: €300-800 dependiendo del tamaño del perro y la aerolínea. Incluye: microchip (€20-50), vacunas (€30-80), certificado veterinario internacional (€50-100), transportín aprobado (€50-200), tarifa de aerolínea para mascota (€100-300).",
+      "category": "mascotas",
+      "visa_type": null,
+      "related_step_id": null,
+      "tips": [
+        "Perro pequeño (<8kg con transportín): puede ir en cabina — tarifa ~€50-100",
+        "Perro grande: va en bodega climatizada — tarifa ~€150-300 según aerolínea",
+        "Transportín: debe cumplir normas IATA (tamaño correcto, ventilación, cierre seguro)",
+        "Timeline: empieza el proceso veterinario 2 meses antes del vuelo para no ir con afán"
+      ],
+      "common_error": "No reservar el cupo de mascota con anticipación. Las aerolíneas tienen límite por vuelo y se llenan rápido."
     }
   ]
 }

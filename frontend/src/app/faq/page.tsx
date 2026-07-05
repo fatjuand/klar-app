@@ -13,6 +13,8 @@ const CATEGORIES = [
   { id: 'empleo', label: 'Empleo', icon: '💼' },
   { id: 'idioma', label: 'Idioma', icon: '🗣️' },
   { id: 'vida_diaria', label: 'Vida diaria', icon: '🏠' },
+  { id: 'mascotas', label: 'Mascotas', icon: '🐕' },
+  { id: 'pareja', label: 'Pareja', icon: '💑' },
 ]
 
 export default function FaqPage() {
