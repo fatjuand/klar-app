@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { getFinancePlan, type FinancePlan } from '@/services/api'
+import { SkeletonFinance } from '@/components/Skeleton'
 import Link from 'next/link'
 
 export default function FinancePage() {
@@ -24,9 +25,14 @@ export default function FinancePage() {
 
   if (loading || !plan) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-klar-gray-text">Cargando plan financiero...</p>
-      </div>
+      <main className="min-h-screen px-6 py-12">
+        <div className="max-w-2xl mx-auto">
+          <div className="h-4 w-16 bg-gray-200 rounded animate-pulse mb-6" />
+          <div className="h-8 w-72 bg-gray-200 rounded animate-pulse mb-2" />
+          <div className="h-4 w-80 bg-gray-200 rounded animate-pulse mb-8" />
+          <SkeletonFinance />
+        </div>
+      </main>
     )
   }
 

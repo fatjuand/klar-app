@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { getChecklist, type Checklist, type ChecklistItem } from '@/services/api'
 import { useChecklistProgress } from '@/hooks/useProgress'
+import { SkeletonChecklist } from '@/components/Skeleton'
 import Link from 'next/link'
 
 export default function ChecklistPage() {
@@ -27,9 +28,14 @@ export default function ChecklistPage() {
 
   if (loading || !checklist) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p className="text-klar-gray-text">Cargando checklist...</p>
-      </div>
+      <main className="min-h-screen px-6 py-12">
+        <div className="max-w-2xl mx-auto">
+          <div className="h-4 w-20 bg-gray-200 rounded animate-pulse mb-6" />
+          <div className="h-7 w-72 bg-gray-200 rounded animate-pulse mb-6" />
+          <div className="h-16 w-full bg-yellow-50 rounded-klar animate-pulse mb-6" />
+          <SkeletonChecklist />
+        </div>
+      </main>
     )
   }
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { getFaqs, searchFaqs, type Faq } from '@/services/api'
+import { SkeletonFaq } from '@/components/Skeleton'
 import Link from 'next/link'
 
 const CATEGORIES = [
@@ -97,7 +98,7 @@ export default function FaqPage() {
 
         {/* FAQ List */}
         {loading ? (
-          <p className="text-klar-gray-text text-center py-8">Cargando...</p>
+          <SkeletonFaq />
         ) : faqs.length === 0 ? (
           <p className="text-klar-gray-text text-center py-8">
             No se encontraron resultados para &quot;{searchQuery}&quot;
