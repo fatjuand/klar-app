@@ -99,7 +99,7 @@ export default function RoadmapPage() {
                 <div className="flex items-center gap-3 p-4">
                   {/* Checkbox */}
                   <button
-                    onClick={() => toggleComplete(step.id)}
+                    onClick={(e) => { e.stopPropagation(); toggleComplete(step.id) }}
                     className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${
                       isCompleted
                         ? 'border-success bg-success text-white'
@@ -109,23 +109,25 @@ export default function RoadmapPage() {
                     {isCompleted && <span className="text-xs">✓</span>}
                   </button>
 
-                  {/* Title */}
+                  {/* Title — entire row is clickable to expand */}
                   <button
                     onClick={() => setExpandedStep(isExpanded ? null : step.id)}
-                    className="flex-1 text-left"
+                    className="flex-1 text-left flex items-center justify-between"
                   >
-                    <p className={`font-medium ${isCompleted ? 'text-success line-through opacity-70' : 'text-klar-blue'}`}>
-                      {step.id}. {step.title}
-                    </p>
-                    <p className="text-xs text-klar-gray-text mt-0.5">
-                      ~{step.estimated_days} días
-                    </p>
-                  </button>
+                    <div>
+                      <p className={`font-medium ${isCompleted ? 'text-success line-through opacity-70' : 'text-klar-blue'}`}>
+                        {step.id}. {step.title}
+                      </p>
+                      <p className="text-xs text-klar-gray-text mt-0.5">
+                        ~{step.estimated_days} días
+                      </p>
+                    </div>
 
-                  {/* Expand arrow */}
-                  <span className="text-klar-gray-text text-sm">
-                    {isExpanded ? '▼' : '▶'}
-                  </span>
+                    {/* Expand arrow */}
+                    <span className="text-klar-gray-text text-sm ml-2">
+                      {isExpanded ? '▼' : '▶'}
+                    </span>
+                  </button>
                 </div>
 
                 {/* Expanded content */}
