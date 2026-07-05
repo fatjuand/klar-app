@@ -23,8 +23,11 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 15
     refresh_token_expire_days: int = 7
 
-    # CORS
-    allowed_origins: list[str] = ["http://localhost:3000"]
+    # CORS — accepts comma-separated list from env var
+    allowed_origins: list[str] = [
+        "http://localhost:3000",
+        "https://klar-app-tawny.vercel.app",
+    ]
 
     class Config:
         env_file = ".env"
