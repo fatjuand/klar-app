@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
+import { loadReports, submitReport, type CitaReport } from '@/services/citas'
 import Link from 'next/link'
 
 const EMBAJADAS = [
@@ -16,35 +17,48 @@ const EMBAJADAS = [
 ]
 
 interface CitaReport {
+  id: string
   embajada: string
-  reportedAt: string
   message: string
   author: string
+  created_at: string
 }
 
 export default function CitasPage() {
   const [selectedEmbajada, setSelectedEmbajada] = useLocalStorage<string>('klar_embajada', '')
-  const [reports, setReports] = useLocalStorage<CitaReport[]>('klar_cita_reports', [])
+  const [reports, setReports] = useState<CitaReport[]>([])
   const [newReport, setNewReport] = useState('')
   const [showForm, setShowForm] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
 
-  const handleReport = () => {
-    if (!newReport.trim() || !selectedEmbajada) return
-
-    const report: CitaReport = {
-      embajada: selectedEmbajada,
-      reportedAt: new Date().toISOString(),
-      message: newReport.trim(),
-      author: 'Anónimo',
+  // Load reports when embassy changes
+  useEffect(() => {
+    if (selectedEmbajada) {
+      setLoading(true)
+      loadReports(selectedEmbajada).then((data) => {
+        setReports(data)
+        setLoading(false)
+      })
     }
+  }, [selectedEmbajada])
 
-    setReports((prev) => [report, ...prev].slice(0, 50))
-    setNewReport('')
-    setShowForm(false)
+  const handleReport = async () => {
+    if (!newReport.trim() || !selectedEmbajada) return
+    setSubmitting(true)
+
+    const success = await submitReport(selectedEmbajada, newReport.trim())
+    if (success) {
+      // Reload reports
+      const updated = await loadReports(selectedEmbajada)
+      setReports(updated)
+      setNewReport('')
+      setShowForm(false)
+    }
+    setSubmitting(false)
   }
 
   const embajadaInfo = EMBAJADAS.find(e => e.id === selectedEmbajada)
-  const filteredReports = reports.filter(r => !selectedEmbajada || r.embajada === selectedEmbajada)
 
   return (
     <main className="min-h-screen px-6 py-12">
@@ -135,10 +149,10 @@ export default function CitasPage() {
                 <div className="flex gap-2 mt-3">
                   <button
                     onClick={handleReport}
-                    disabled={!newReport.trim()}
+                    disabled={!newReport.trim() || submitting}
                     className="bg-klar-orange text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-orange-600 disabled:opacity-50 transition-colors"
                   >
-                    Publicar reporte
+                    {submitting ? 'Publicando...' : 'Publicar reporte'}
                   </button>
                   <button
                     onClick={() => setShowForm(false)}
@@ -159,22 +173,26 @@ export default function CitasPage() {
               Reportes recientes {embajadaInfo && `— ${embajadaInfo.name}`}
             </h2>
 
-            {filteredReports.length === 0 ? (
+            {reports.length === 0 ? (
               <div className="text-center py-8 border border-gray-200 rounded-klar">
-                <p className="text-klar-gray-text text-sm mb-2">No hay reportes aún para esta embajada.</p>
-                <p className="text-xs text-klar-gray-text">
-                  Sé el primero en reportar cuando veas citas disponibles.
-                  <br />La comunidad te lo agradecerá. 💛
+                <p className="text-klar-gray-text text-sm mb-2">
+                  {loading ? 'Cargando reportes...' : 'No hay reportes aún para esta embajada.'}
                 </p>
+                {!loading && (
+                  <p className="text-xs text-klar-gray-text">
+                    Sé el primero en reportar cuando veas citas disponibles.
+                    <br />La comunidad te lo agradecerá. 💛
+                  </p>
+                )}
               </div>
             ) : (
               <div className="space-y-3">
-                {filteredReports.map((report, i) => (
-                  <div key={i} className="border border-gray-200 rounded-klar p-4">
+                {reports.map((report) => (
+                  <div key={report.id} className="border border-gray-200 rounded-klar p-4">
                     <p className="text-sm text-klar-blue">{report.message}</p>
                     <div className="flex items-center gap-2 mt-2">
                       <span className="text-xs text-klar-gray-text">
-                        {new Date(report.reportedAt).toLocaleDateString('es', {
+                        {new Date(report.created_at).toLocaleDateString('es', {
                           day: 'numeric',
                           month: 'short',
                           hour: '2-digit',
