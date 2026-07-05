@@ -82,6 +82,7 @@ export default function ValidarDiplomaPage() {
           className="border-2 border-dashed border-gray-300 rounded-klar p-8 text-center cursor-pointer hover:border-klar-orange hover:bg-klar-orange/5 transition-colors mb-6"
         >
           {preview ? (
+            // eslint-disable-next-line @next/next/no-img-element
             <img src={preview} alt="Preview del diploma" className="max-h-48 mx-auto rounded-lg mb-3" />
           ) : (
             <div className="space-y-2">
