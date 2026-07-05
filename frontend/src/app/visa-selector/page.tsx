@@ -255,54 +255,94 @@ export default function VisaSelectorPage() {
 
 function ResultView({ result, onRestart }: { result: VisaEvaluationResponse; onRestart: () => void }) {
   const { primary, alternatives, total_points } = result
+  const isEligible = primary.is_eligible
+  const pointsNeeded = primary.min_score_required - total_points
 
   return (
     <main className="min-h-screen px-6 py-12">
       <div className="max-w-lg mx-auto">
-        {/* Primary recommendation */}
-        <div className="border-2 border-klar-orange rounded-klar p-6 mb-8">
-          <p className="text-sm font-medium text-klar-orange mb-2">Tu visa recomendada:</p>
-          <h2 className="text-2xl font-bold text-klar-blue mb-4">{primary.visa_name}</h2>
 
-          <div className="flex items-center gap-2 mb-4">
-            <span className={`text-lg font-bold ${primary.is_eligible ? 'text-success' : 'text-critical'}`}>
-              {total_points} puntos
-            </span>
-            <span className="text-klar-gray-text text-sm">
-              (mínimo requerido: {primary.min_score_required})
-            </span>
-            {primary.is_eligible && (
+        {/* NOT ELIGIBLE — different UI */}
+        {!isEligible && (
+          <div className="bg-critical/5 border-2 border-critical/30 rounded-klar p-6 mb-8">
+            <p className="text-sm font-medium text-critical mb-2">Aún no cumples los requisitos</p>
+            <h2 className="text-2xl font-bold text-klar-blue mb-2">
+              Te faltan {pointsNeeded} puntos para la {primary.visa_name}
+            </h2>
+            <p className="text-klar-gray-text text-sm mb-4">
+              Necesitas mínimo {primary.min_score_required} puntos. Tienes {total_points}. Pero no te desanimes — hay formas concretas de sumar puntos.
+            </p>
+
+            <div className="flex items-center gap-2 mb-4">
+              <span className="text-lg font-bold text-critical">
+                {total_points} / {primary.min_score_required} puntos
+              </span>
+            </div>
+
+            {/* Reasoning */}
+            <div className="space-y-1 mb-6">
+              {primary.reasoning.map((reason, i) => (
+                <p key={i} className="text-sm text-klar-gray-text">{reason}</p>
+              ))}
+            </div>
+
+            {/* Tips to improve */}
+            <div className="bg-white border border-gray-200 rounded-lg p-4">
+              <p className="text-sm font-semibold text-klar-blue mb-3">¿Cómo sumar puntos?</p>
+              <ul className="space-y-2 text-sm text-klar-gray-text">
+                <li>📚 Certificado de alemán A1 → <span className="font-medium text-klar-blue">+1 punto</span> (2-3 meses estudio)</li>
+                <li>🇬🇧 Certificado de inglés B2+ → <span className="font-medium text-klar-blue">+1 punto</span></li>
+                <li>💼 Más experiencia laboral (2+ años) → <span className="font-medium text-klar-blue">+2 puntos</span></li>
+                <li>🎓 Reconocer tu título en Anabin → <span className="font-medium text-klar-blue">+1 punto extra</span></li>
+              </ul>
+            </div>
+          </div>
+        )}
+
+        {/* ELIGIBLE — normal recommendation */}
+        {isEligible && (
+          <div className="border-2 border-klar-orange rounded-klar p-6 mb-8">
+            <p className="text-sm font-medium text-klar-orange mb-2">Tu visa recomendada:</p>
+            <h2 className="text-2xl font-bold text-klar-blue mb-4">{primary.visa_name}</h2>
+
+            <div className="flex items-center gap-2 mb-4">
+              <span className="text-lg font-bold text-success">
+                {total_points} puntos
+              </span>
+              <span className="text-klar-gray-text text-sm">
+                (mínimo requerido: {primary.min_score_required})
+              </span>
               <span className="bg-success/10 text-success text-xs font-medium px-2 py-1 rounded-full">
                 ✓ Elegible
               </span>
-            )}
-          </div>
-
-          {/* Reasoning */}
-          <div className="space-y-1 mb-6">
-            {primary.reasoning.map((reason, i) => (
-              <p key={i} className="text-sm text-klar-gray-text">{reason}</p>
-            ))}
-          </div>
-
-          {/* Estimates */}
-          <div className="grid grid-cols-2 gap-4 text-sm">
-            <div>
-              <p className="text-klar-gray-text">Procesamiento</p>
-              <p className="font-medium">{primary.estimated_processing_weeks} semanas</p>
             </div>
-            <div>
-              <p className="text-klar-gray-text">Costo total estimado</p>
-              <p className="font-medium">~€{primary.estimated_cost_eur.toLocaleString()}</p>
+
+            {/* Reasoning */}
+            <div className="space-y-1 mb-6">
+              {primary.reasoning.map((reason, i) => (
+                <p key={i} className="text-sm text-klar-gray-text">{reason}</p>
+              ))}
+            </div>
+
+            {/* Estimates */}
+            <div className="grid grid-cols-2 gap-4 text-sm">
+              <div>
+                <p className="text-klar-gray-text">Procesamiento</p>
+                <p className="font-medium">{primary.estimated_processing_weeks} semanas</p>
+              </div>
+              <div>
+                <p className="text-klar-gray-text">Costo total estimado</p>
+                <p className="font-medium">~€{primary.estimated_cost_eur.toLocaleString()}</p>
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
-        {/* Alternatives */}
+        {/* Alternatives (only show eligible ones) */}
         {alternatives.length > 0 && (
           <div className="mb-8">
             <h3 className="text-lg font-semibold text-klar-blue mb-4">
-              Otras opciones que podrías considerar:
+              {isEligible ? 'Otras opciones que podrías considerar:' : 'Alternativas si cambias tu situación:'}
             </h3>
             <div className="space-y-3">
               {alternatives.map((alt) => (
@@ -317,12 +357,21 @@ function ResultView({ result, onRestart }: { result: VisaEvaluationResponse; onR
 
         {/* Actions */}
         <div className="space-y-3">
-          <a
-            href="/roadmap"
-            className="block w-full bg-klar-orange text-white font-semibold px-6 py-4 rounded-lg text-center hover:bg-orange-600 transition-colors"
-          >
-            Ver mi roadmap completo →
-          </a>
+          {isEligible ? (
+            <a
+              href="/roadmap"
+              className="block w-full bg-klar-orange text-white font-semibold px-6 py-4 rounded-lg text-center hover:bg-orange-600 transition-colors"
+            >
+              Ver mi roadmap completo →
+            </a>
+          ) : (
+            <a
+              href="/faq"
+              className="block w-full bg-klar-blue text-white font-semibold px-6 py-4 rounded-lg text-center hover:bg-blue-900 transition-colors"
+            >
+              Explorar preguntas frecuentes →
+            </a>
+          )}
           <button
             onClick={onRestart}
             className="block w-full text-klar-gray-text hover:text-klar-blue text-sm text-center py-2"
