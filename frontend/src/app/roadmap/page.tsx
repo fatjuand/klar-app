@@ -52,10 +52,6 @@ export default function RoadmapPage() {
     <main className="min-h-screen px-6 py-12">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
-        <Link href="/" className="text-klar-gray-text text-sm hover:text-klar-blue mb-6 block">
-          ← Inicio
-        </Link>
-
         <h1 className="text-3xl font-bold text-klar-blue mb-2">
           Tu Roadmap — Chancenkarte
         </h1>
