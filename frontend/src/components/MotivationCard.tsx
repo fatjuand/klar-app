@@ -51,17 +51,19 @@ interface MotivationCardProps {
 }
 
 export default function MotivationCard({ context = 'general', className = '' }: MotivationCardProps) {
-  const [message, setMessage] = useState<typeof MOTIVATION_MESSAGES[0] | null>(null)
+  const [messageIndex, setMessageIndex] = useState(0)
   const [dismissed, setDismissed] = useState(false)
 
+  // Pick a message based on context
+  const matching = MOTIVATION_MESSAGES.filter(
+    m => m.context === context || m.context === 'general'
+  )
+
   useEffect(() => {
-    // Pick a random message matching the context
-    const matching = MOTIVATION_MESSAGES.filter(
-      m => m.context === context || m.context === 'general'
-    )
-    const random = matching[Math.floor(Math.random() * matching.length)]
-    setMessage(random)
-  }, [context])
+    setMessageIndex(Math.floor(Math.random() * matching.length))
+  }, [matching.length])
+
+  const message = matching[messageIndex]
 
   if (!message || dismissed) return null
 
