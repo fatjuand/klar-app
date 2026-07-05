@@ -4,7 +4,20 @@ import Navbar from '@/components/Navbar'
 
 export const metadata: Metadata = {
   title: 'Klar — Cada paso, bien hecho.',
-  description: 'Guía migratoria paso a paso para Alemania. Clara, verificada, sin sorpresas.',
+  description: 'Guía migratoria paso a paso para Alemania. Clara, verificada, sin sorpresas. Selector de visa, roadmap, checklists, plan financiero.',
+  keywords: ['migrar Alemania', 'Chancenkarte', 'visa Alemania', 'cuenta bloqueada', 'migración', 'expat'],
+  openGraph: {
+    title: 'Klar — Cada paso, bien hecho.',
+    description: 'Migra a Alemania sin sorpresas. La guía que tu asesor debió darte.',
+    type: 'website',
+    locale: 'es_ES',
+    siteName: 'Klar',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Klar — Cada paso, bien hecho.',
+    description: 'Migra a Alemania sin sorpresas. Selector de visa gratis.',
+  },
 }
 
 export default function RootLayout({

@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: '/checklist', label: 'Checklist' },
   { href: '/finance', label: 'Finanzas' },
   { href: '/faq', label: 'FAQ' },
+  { href: '/profile', label: 'Mi Proceso' },
 ]
 
 export default function Navbar() {
