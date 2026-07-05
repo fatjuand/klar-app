@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { href: '/checklist', label: 'Checklist' },
   { href: '/finance', label: 'Finanzas' },
   { href: '/empleo', label: 'Empleo' },
+  { href: '/citas', label: 'Citas' },
   { href: '/faq', label: 'FAQ' },
 ]
 
