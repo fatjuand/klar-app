@@ -7,13 +7,13 @@ import { useAuth } from '@/hooks/useAuth'
 
 const NAV_ITEMS = [
   { href: '/visa-selector', label: 'Visa' },
-  { href: '/roadmap', label: 'Roadmap' },
-  { href: '/timeline', label: 'Timeline' },
-  { href: '/checklist', label: 'Checklist' },
+  { href: '/roadmap', label: 'Mi Ruta' },
+  { href: '/timeline', label: 'Fechas' },
+  { href: '/checklist', label: 'Documentos' },
   { href: '/finance', label: 'Finanzas' },
   { href: '/empleo', label: 'Empleo' },
   { href: '/citas', label: 'Citas' },
-  { href: '/faq', label: 'FAQ' },
+  { href: '/faq', label: 'Preguntas' },
 ]
 
 export default function Navbar() {
