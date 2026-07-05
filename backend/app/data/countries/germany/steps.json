@@ -6,15 +6,18 @@
     {
       "id": 1,
       "title": "Verificar elegibilidad (puntos)",
-      "description": "Confirma que cumples el mínimo de 6 puntos en el sistema de la Chancenkarte.",
+      "description": "La Chancenkarte funciona con un sistema de puntos. Necesitas mínimo 6 para aplicar. Los puntos se suman por: tu título (hasta 4 pts), experiencia laboral (hasta 3 pts), nivel de idioma (hasta 3 pts), edad (hasta 2 pts), e inglés (1 pt). Usa el selector de visa de Klar para saber cuántos tienes — toma 2 minutos.",
       "estimated_days": 1,
       "depends_on": null,
       "tips": [
-        "Usa el selector de visa de Klar para calcular tus puntos exactos",
-        "Si estás entre 5-6 puntos, considera obtener un certificado de alemán A1 (+1 punto)"
+        "Usa el selector de visa de Klar para calcular tus puntos exactos — responde 8 preguntas y te dice tu puntaje",
+        "No necesitas tener TODOS los puntos al máximo — hay muchas combinaciones que llegan a 6",
+        "Ejemplo: título universitario (4 pts) + menor de 35 años (2 pts) = 6 puntos. Ya eres elegible.",
+        "Si te faltan puntos, el paso 3 (certificado de idioma) es la forma más rápida de sumar"
       ],
       "common_mistakes": [
-        "Asumir que tu título está reconocido sin verificar en Anabin",
+        "Asumir que no eres elegible sin haber calculado tus puntos reales",
+        "Asumir que tu título está reconocido sin verificar en Anabin (eso es el paso 2)",
         "Contar experiencia laboral no relacionada con tu campo profesional"
       ]
     },
@@ -37,7 +40,7 @@
     {
       "id": 3,
       "title": "Obtener certificado de idioma",
-      "description": "Obtén un certificado oficial de alemán (mínimo A1) o inglés (mínimo B2). Instituciones válidas: Goethe, TestDaF, telc, IELTS, TOEFL.",
+      "description": "Obtén un certificado oficial de alemán o inglés. Los niveles van de A1 (básico — saludos y frases simples) hasta C2 (nativo). Para la Chancenkarte necesitas MÍNIMO alemán A1 (el más básico, se logra en 2-3 meses de estudio) O inglés B2 (intermedio-alto). Instituciones que emiten certificados válidos: Goethe-Institut, TestDaF, telc (alemán) o IELTS, TOEFL, Cambridge (inglés).",
       "estimated_days": 30,
       "depends_on": null,
       "tips": [
