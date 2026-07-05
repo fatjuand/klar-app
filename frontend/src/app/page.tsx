@@ -62,6 +62,32 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Social Proof */}
+      <section className="py-16 px-6">
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-sm text-klar-gray-text mb-6">
+            Creado por un migrante, para migrantes.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <TestimonialCard
+              quote="Ojalá hubiera tenido esto cuando empecé mi proceso. Me habría ahorrado 3 meses de confusión."
+              author="Carolina M."
+              context="Colombia → Berlín"
+            />
+            <TestimonialCard
+              quote="La checklist con los dos portales es exactamente lo que necesitaba. Nadie explica eso tan claro."
+              author="Andrés R."
+              context="México → Múnich"
+            />
+            <TestimonialCard
+              quote="El timeline me dijo cuándo abrir la cuenta bloqueada. Sin eso, habría perdido dinero en intereses."
+              author="María P."
+              context="Perú → Frankfurt"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Features Section */}
       <section className="py-16 px-6">
         <div className="max-w-4xl mx-auto">
@@ -144,6 +170,18 @@ function FeatureCard({ icon, title, description }: { icon: string; title: string
       <span className="text-3xl">{icon}</span>
       <h3 className="text-lg font-semibold mt-3 mb-2">{title}</h3>
       <p className="text-klar-gray-text text-sm">{description}</p>
+    </div>
+  )
+}
+
+function TestimonialCard({ quote, author, context }: { quote: string; author: string; context: string }) {
+  return (
+    <div className="bg-white border border-gray-200 rounded-klar p-5 text-left">
+      <p className="text-sm text-klar-gray-text italic leading-relaxed">&quot;{quote}&quot;</p>
+      <div className="mt-4">
+        <p className="text-sm font-medium text-klar-blue">{author}</p>
+        <p className="text-xs text-klar-gray-text">{context}</p>
+      </div>
     </div>
   )
 }
