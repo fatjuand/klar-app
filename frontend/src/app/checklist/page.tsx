@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from 'react'
 import { getChecklist, type Checklist, type ChecklistItem } from '@/services/api'
+import { useChecklistProgress } from '@/hooks/useProgress'
 import Link from 'next/link'
 
 export default function ChecklistPage() {
   const [checklist, setChecklist] = useState<Checklist | null>(null)
-  const [checkedItems, setCheckedItems] = useState<Set<string>>(new Set())
+  const { checkedItems, toggleItem } = useChecklistProgress()
   const [activeTab, setActiveTab] = useState<'list_a' | 'list_b'>('list_a')
   const [loading, setLoading] = useState(true)
 
@@ -23,16 +24,6 @@ export default function ChecklistPage() {
     }
     loadChecklist()
   }, [])
-
-  const toggleItem = (itemId: string) => {
-    const newChecked = new Set(checkedItems)
-    if (newChecked.has(itemId)) {
-      newChecked.delete(itemId)
-    } else {
-      newChecked.add(itemId)
-    }
-    setCheckedItems(newChecked)
-  }
 
   if (loading || !checklist) {
     return (

@@ -20,13 +20,27 @@ async function fetchApi<T>(endpoint: string, options?: RequestInit): Promise<T> 
   return response.json()
 }
 
+/**
+ * Fetch with retry — handles Render free tier cold starts (~30s).
+ * Retries once after 3s if the first request fails.
+ */
+async function fetchWithRetry<T>(endpoint: string, options?: RequestInit): Promise<T> {
+  try {
+    return await fetchApi<T>(endpoint, options)
+  } catch (error) {
+    // Wait 3s and retry once (cold start recovery)
+    await new Promise(resolve => setTimeout(resolve, 3000))
+    return await fetchApi<T>(endpoint, options)
+  }
+}
+
 // Visa Selector
 export async function getVisaQuestions() {
-  return fetchApi<VisaQuestion[]>('/visa/questions')
+  return fetchWithRetry<VisaQuestion[]>('/visa/questions')
 }
 
 export async function evaluateVisa(answers: VisaQuestionAnswer[]) {
-  return fetchApi<VisaEvaluationResponse>('/visa/evaluate', {
+  return fetchWithRetry<VisaEvaluationResponse>('/visa/evaluate', {
     method: 'POST',
     body: JSON.stringify({
       country_target: 'DE',
@@ -37,19 +51,19 @@ export async function evaluateVisa(answers: VisaQuestionAnswer[]) {
 
 // Roadmap
 export async function getRoadmapSteps(visaType: string = 'chancenkarte') {
-  return fetchApi<RoadmapResponse>(`/roadmap/steps/${visaType}`)
+  return fetchWithRetry<RoadmapResponse>(`/roadmap/steps/${visaType}`)
 }
 
 export async function getStepDetail(visaType: string, stepId: number) {
-  return fetchApi<Step>(`/roadmap/steps/${visaType}/${stepId}`)
+  return fetchWithRetry<Step>(`/roadmap/steps/${visaType}/${stepId}`)
 }
 
 export async function getChecklist(stepId: number) {
-  return fetchApi<Checklist>(`/roadmap/checklist/${stepId}`)
+  return fetchWithRetry<Checklist>(`/roadmap/checklist/${stepId}`)
 }
 
 export async function getFinancePlan(visaType: string = 'chancenkarte') {
-  return fetchApi<FinancePlan>(`/roadmap/finance/${visaType}`)
+  return fetchWithRetry<FinancePlan>(`/roadmap/finance/${visaType}`)
 }
 
 // FAQ
@@ -58,11 +72,11 @@ export async function getFaqs(category?: string, visaType?: string) {
   if (category) params.set('category', category)
   if (visaType) params.set('visa_type', visaType)
   const query = params.toString() ? `?${params.toString()}` : ''
-  return fetchApi<FaqResponse>(`/faq/${query}`)
+  return fetchWithRetry<FaqResponse>(`/faq/${query}`)
 }
 
 export async function searchFaqs(query: string) {
-  return fetchApi<FaqSearchResponse>(`/faq/search?q=${encodeURIComponent(query)}`)
+  return fetchWithRetry<FaqSearchResponse>(`/faq/search?q=${encodeURIComponent(query)}`)
 }
 
 // Types

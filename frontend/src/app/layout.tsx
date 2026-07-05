@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   title: 'Klar — Cada paso, bien hecho.',
   description: 'Guía migratoria paso a paso para Alemania. Clara, verificada, sin sorpresas. Selector de visa, roadmap, checklists, plan financiero.',
   keywords: ['migrar Alemania', 'Chancenkarte', 'visa Alemania', 'cuenta bloqueada', 'migración', 'expat'],
+  icons: {
+    icon: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
+  manifest: '/manifest.json',
   openGraph: {
     title: 'Klar — Cada paso, bien hecho.',
     description: 'Migra a Alemania sin sorpresas. La guía que tu asesor debió darte.',

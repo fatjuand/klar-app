@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
+import { useAuth } from '@/hooks/useAuth'
 
 const NAV_ITEMS = [
   { href: '/visa-selector', label: 'Visa' },
@@ -10,12 +11,12 @@ const NAV_ITEMS = [
   { href: '/checklist', label: 'Checklist' },
   { href: '/finance', label: 'Finanzas' },
   { href: '/faq', label: 'FAQ' },
-  { href: '/profile', label: 'Mi Proceso' },
 ]
 
 export default function Navbar() {
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const { user, signOut, loading, isConfigured } = useAuth()
 
   return (
     <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
@@ -42,12 +43,57 @@ export default function Navbar() {
               </Link>
             )
           })}
+
+          {/* Auth button */}
+          {!loading && isConfigured && (
+            user ? (
+              <div className="flex items-center gap-2 ml-2">
+                <Link
+                  href="/profile"
+                  className={`px-3 py-1.5 rounded-lg text-sm transition-colors ${
+                    pathname === '/profile'
+                      ? 'bg-klar-orange/10 text-klar-orange font-medium'
+                      : 'text-klar-gray-text hover:text-klar-blue hover:bg-gray-50'
+                  }`}
+                >
+                  Mi Proceso
+                </Link>
+                <button
+                  onClick={() => signOut()}
+                  className="text-xs text-klar-gray-text hover:text-critical px-2 py-1"
+                >
+                  Salir
+                </button>
+              </div>
+            ) : (
+              <Link
+                href="/auth"
+                className="ml-2 px-4 py-1.5 bg-klar-orange text-white text-sm font-medium rounded-lg hover:bg-orange-600 transition-colors"
+              >
+                Entrar
+              </Link>
+            )
+          )}
+          {/* Fallback: show Mi Proceso link when auth is not configured */}
+          {!isConfigured && (
+            <Link
+              href="/profile"
+              className={`ml-2 px-3 py-1.5 rounded-lg text-sm transition-colors ${
+                pathname === '/profile'
+                  ? 'bg-klar-orange/10 text-klar-orange font-medium'
+                  : 'text-klar-gray-text hover:text-klar-blue hover:bg-gray-50'
+              }`}
+            >
+              Mi Proceso
+            </Link>
+          )}
         </div>
 
         {/* Mobile hamburger */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           className="md:hidden p-2 text-klar-blue"
+          aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
         >
           {mobileOpen ? '✕' : '☰'}
         </button>
@@ -73,6 +119,35 @@ export default function Navbar() {
               </Link>
             )
           })}
+
+          {/* Mobile auth */}
+          {!loading && isConfigured && (
+            user ? (
+              <>
+                <Link
+                  href="/profile"
+                  onClick={() => setMobileOpen(false)}
+                  className="block px-4 py-2 rounded-lg text-sm text-klar-blue font-medium hover:bg-gray-50"
+                >
+                  Mi Proceso
+                </Link>
+                <button
+                  onClick={() => { signOut(); setMobileOpen(false) }}
+                  className="block w-full text-left px-4 py-2 rounded-lg text-sm text-critical hover:bg-red-50"
+                >
+                  Cerrar sesión
+                </button>
+              </>
+            ) : (
+              <Link
+                href="/auth"
+                onClick={() => setMobileOpen(false)}
+                className="block px-4 py-2 rounded-lg text-sm bg-klar-orange text-white font-medium text-center"
+              >
+                Entrar / Registrarse
+              </Link>
+            )
+          )}
         </div>
       )}
     </nav>

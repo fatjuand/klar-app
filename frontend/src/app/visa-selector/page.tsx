@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { evaluateVisa, type VisaQuestionAnswer, type VisaEvaluationResponse } from '@/services/api'
+import { useVisaProgress } from '@/hooks/useProgress'
 
 function evaluateLocally(answers: VisaQuestionAnswer[]): VisaEvaluationResponse {
   const getAnswer = (id: string) => answers.find(a => a.question_id === id)?.answer
@@ -144,6 +145,7 @@ export default function VisaSelectorPage() {
   const [currentStep, setCurrentStep] = useState(0)
   const [answers, setAnswers] = useState<VisaQuestionAnswer[]>([])
   const [result, setResult] = useState<VisaEvaluationResponse | null>(null)
+  const { saveResult } = useVisaProgress()
   const [loading, setLoading] = useState(false)
 
   const question = QUESTIONS[currentStep]
@@ -164,10 +166,12 @@ export default function VisaSelectorPage() {
       try {
         const evaluation = await evaluateVisa(newAnswers)
         setResult(evaluation)
+        saveResult(evaluation)
       } catch {
         // Fallback: evaluate locally if backend is down
         const localResult = evaluateLocally(newAnswers)
         setResult(localResult)
+        saveResult(localResult)
       } finally {
         setLoading(false)
       }

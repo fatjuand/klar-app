@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from 'react'
 import { getRoadmapSteps, type Step } from '@/services/api'
+import { useRoadmapProgress } from '@/hooks/useProgress'
 import Link from 'next/link'
 
 export default function RoadmapPage() {
   const [steps, setSteps] = useState<Step[]>([])
-  const [completedSteps, setCompletedSteps] = useState<Set<number>>(new Set())
+  const { completedSteps, toggleStep } = useRoadmapProgress()
   const [expandedStep, setExpandedStep] = useState<number | null>(null)
   const [loading, setLoading] = useState(true)
 
@@ -25,13 +26,7 @@ export default function RoadmapPage() {
   }, [])
 
   const toggleComplete = (stepId: number) => {
-    const newCompleted = new Set(completedSteps)
-    if (newCompleted.has(stepId)) {
-      newCompleted.delete(stepId)
-    } else {
-      newCompleted.add(stepId)
-    }
-    setCompletedSteps(newCompleted)
+    toggleStep(stepId)
   }
 
   const progress = steps.length > 0

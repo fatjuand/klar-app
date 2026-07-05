@@ -1,10 +1,16 @@
 'use client'
 
 import Link from 'next/link'
+import { useVisaProgress, useRoadmapProgress, useChecklistProgress } from '@/hooks/useProgress'
 
-// This will eventually come from the database after auth is implemented
-// For now, it shows a demo state
 export default function ProfilePage() {
+  const { result: visaResult } = useVisaProgress()
+  const { completedSteps } = useRoadmapProgress()
+  const { checkedItems } = useChecklistProgress()
+
+  const roadmapProgress = Math.round((completedSteps.size / 12) * 100)
+  const checklistProgress = Math.round((checkedItems.size / 12) * 100)
+
   return (
     <main className="min-h-screen px-6 py-12">
       <div className="max-w-2xl mx-auto">
@@ -20,13 +26,33 @@ export default function ProfilePage() {
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold text-klar-blue">Mi Visa</h2>
             <Link href="/visa-selector" className="text-xs text-klar-orange hover:underline">
-              Cambiar
+              {visaResult ? 'Volver a evaluar' : 'Descubrir mi visa'}
             </Link>
           </div>
-          <div className="bg-klar-gray-bg rounded-lg p-4">
-            <p className="font-bold text-klar-blue">Chancenkarte (Opportunity Card)</p>
-            <p className="text-sm text-klar-gray-text mt-1">11 puntos — Elegible ✓</p>
-          </div>
+          {visaResult ? (
+            <div className="bg-klar-gray-bg rounded-lg p-4">
+              <p className="font-bold text-klar-blue">{visaResult.primary.visa_name}</p>
+              <p className="text-sm text-klar-gray-text mt-1">
+                {visaResult.total_points} puntos — {visaResult.primary.is_eligible ? 'Elegible ✓' : `Necesitas ${visaResult.primary.min_score_required} puntos`}
+              </p>
+              {!visaResult.primary.is_eligible && (
+                <p className="text-xs text-warning mt-2">
+                  Te faltan {visaResult.primary.min_score_required - visaResult.total_points} puntos.
+                  Revisa las opciones para sumar puntos en el roadmap.
+                </p>
+              )}
+            </div>
+          ) : (
+            <div className="bg-klar-gray-bg rounded-lg p-4 text-center">
+              <p className="text-klar-gray-text text-sm">Aún no has evaluado tu visa</p>
+              <Link
+                href="/visa-selector"
+                className="inline-block mt-2 text-sm text-klar-orange font-medium hover:underline"
+              >
+                Empezar evaluación →
+              </Link>
+            </div>
+          )}
         </div>
 
         {/* Quick access cards */}
@@ -35,15 +61,15 @@ export default function ProfilePage() {
             href="/roadmap"
             icon="🗺️"
             title="Mi Roadmap"
-            subtitle="12 pasos — 0 completados"
-            progress={0}
+            subtitle={`12 pasos — ${completedSteps.size} completados`}
+            progress={roadmapProgress}
           />
           <QuickCard
             href="/checklist"
             icon="✅"
             title="Documentos"
-            subtitle="0 de 12 listos"
-            progress={0}
+            subtitle={`${checkedItems.size} de 12 listos`}
+            progress={checklistProgress}
           />
           <QuickCard
             href="/finance"
@@ -64,18 +90,52 @@ export default function ProfilePage() {
         {/* Next action */}
         <div className="bg-klar-orange/5 border border-klar-orange/20 rounded-klar p-6">
           <p className="text-sm font-medium text-klar-orange mb-1">Siguiente acción recomendada:</p>
-          <p className="text-klar-blue font-semibold">
-            Verificar si tu título está reconocido en Anabin
-          </p>
-          <p className="text-xs text-klar-gray-text mt-1">
-            Paso 2 de tu roadmap — esto determina tus puntos reales.
-          </p>
-          <Link
-            href="/roadmap"
-            className="inline-block mt-3 text-sm text-klar-orange font-medium hover:underline"
-          >
-            Ir al roadmap →
-          </Link>
+          {!visaResult ? (
+            <>
+              <p className="text-klar-blue font-semibold">
+                Evalúa qué visa te corresponde
+              </p>
+              <p className="text-xs text-klar-gray-text mt-1">
+                Es el primer paso — toma 2 minutos.
+              </p>
+              <Link
+                href="/visa-selector"
+                className="inline-block mt-3 text-sm text-klar-orange font-medium hover:underline"
+              >
+                Ir al selector de visa →
+              </Link>
+            </>
+          ) : completedSteps.size === 0 ? (
+            <>
+              <p className="text-klar-blue font-semibold">
+                Comienza tu roadmap — marca tu primer paso
+              </p>
+              <p className="text-xs text-klar-gray-text mt-1">
+                Ya sabes tu visa. Ahora sigue el camino paso a paso.
+              </p>
+              <Link
+                href="/roadmap"
+                className="inline-block mt-3 text-sm text-klar-orange font-medium hover:underline"
+              >
+                Ir al roadmap →
+              </Link>
+            </>
+          ) : (
+            <>
+              <p className="text-klar-blue font-semibold">
+                Sigue con el paso {completedSteps.size + 1} de tu roadmap
+              </p>
+              <p className="text-xs text-klar-gray-text mt-1">
+                Llevas {completedSteps.size} de 12 — {roadmapProgress}% completado.
+              </p>
+              <Link
+                href="/roadmap"
+                className="inline-block mt-3 text-sm text-klar-orange font-medium hover:underline"
+              >
+                Continuar roadmap →
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </main>
@@ -114,6 +174,9 @@ function QuickCard({
             style={{ width: `${progress}%` }}
           />
         </div>
+      )}
+      {progress === 100 && (
+        <p className="text-xs text-success font-medium">✓ Completo</p>
       )}
     </Link>
   )

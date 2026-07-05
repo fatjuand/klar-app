@@ -13,12 +13,15 @@
 - **Estándar:** Producto de alta calidad, no un side project — debe ser profesional y escalable
 
 ## Estado Actual
-- **Fase:** Desarrollo activo — v0.2.0 completado
-- **Última sesión:** 2026-07-05 — Backend + Frontend MVP funcional
-- **Tests:** 34 pasando ✅
-- **Progreso:** ~35% del MVP
+- **Fase:** Desarrollo activo — v0.4.0 (develop branch)
+- **Última sesión:** 2026-07-05 — Persistencia, PWA, Auth, Deploy config, Cloud sync
+- **Tests:** 34 pasando ✅ (backend)
+- **Progreso:** ~70% del MVP
 - **Servidor backend:** localhost:8000 (FastAPI + Swagger docs)
-- **App frontend:** localhost:3000 (Next.js + Tailwind)
+- **App frontend:** localhost:3000 (Next.js 14 App Router + Tailwind)
+- **Auth:** Supabase (email + Google OAuth)
+- **DB:** Supabase PostgreSQL (Frankfurt, eu-central-1)
+- **Branch:** develop
 
 ---
 
@@ -175,3 +178,96 @@ Flujo: SB2 → QAS → PRD (con aprobación del CEO en cada paso).
 - Se implementó FAQ con búsqueda (10 preguntas iniciales)
 - **34 tests unitarios pasando ✅**
 - Progreso al cierre de sesión: ~20% del MVP
+
+### Sesión 2 (2026-07-05 — continuación)
+**Commit:** feat: add profile page, 404 page, SEO meta tags, PWA manifest, navbar improvements
+- Se creó Profile page (/profile) — dashboard "Mi proceso" con resumen de visa, quick cards, y acción recomendada
+- Se creó 404 page (not-found.tsx) con mensaje on-brand ("Esta ruta no existe. Pero tu camino a Alemania sí.")
+- Se agregó SEO completo en layout.tsx — OpenGraph, Twitter Cards, keywords
+- Se creó PWA manifest (manifest.json) — standalone mode, theme color, iconos 192/512
+- Se mejoró Navbar — links a todas las secciones del MVP
+- Se creó ProgressBanner component (flow indicator de 5 pasos)
+- Se creó API client completo (services/api.ts) con TypeScript types para todos los endpoints
+
+**Commit:** feat: responsive navbar (mobile hamburger menu), improved hero section, better mobile UX
+- Navbar responsive — menú hamburguesa para mobile, backdrop-blur sticky
+- Hero section mejorada — responsive typography (md: breakpoints), mejor spacing mobile
+- CTA con shadow-lg para destacar en mobile
+
+**Estado al final de Sesión 2:**
+- 7 páginas frontend funcionales: Landing, Visa Selector, Roadmap, Checklist, Finance, FAQ, Profile
+- 2 componentes reutilizables: Navbar (responsive), ProgressBanner
+- API client con fallback local (visa selector funciona sin backend)
+- PWA-ready (manifest configurado)
+- SEO configurado (OG, Twitter, keywords)
+- Mobile-first responsive design
+- Progreso: ~50% del MVP
+
+**Pendientes identificados:**
+- [ ] Conectar frontend con backend real (actualmente usa /api proxy — necesita next.config.js rewrites)
+- [ ] Autenticación (profile page es demo/hardcoded)
+- [ ] Persistencia de progreso (checklist y roadmap se resetean al recargar)
+- [ ] Iconos PWA reales (192px y 512px)
+- [ ] Tests de frontend
+- [ ] Deploy a Vercel/Railway
+
+### Sesión 3 (2026-07-05 — continuación)
+**Objetivo:** Completar infraestructura de producción (persistencia → deploy → auth → cloud sync)
+
+**1. Proxy frontend ↔ backend (verificado)**
+- Confirmado que `next.config.js` rewrites ya funciona
+- Todos los endpoints probados end-to-end: visa, roadmap, checklist, finance, FAQ
+
+**2. Persistencia con localStorage**
+- Creado `src/hooks/useLocalStorage.ts` — hooks genéricos SSR-safe
+- `useLocalStorage<T>` — state sincronizado con localStorage
+- `useLocalStorageSet<T>` — variante para Sets (checkboxes)
+- Roadmap, Checklist y Visa Selector ahora persisten progreso entre sesiones
+- Profile page lee datos reales del localStorage
+
+**3. Iconos PWA + Favicon**
+- Generados con sharp-cli desde SVG (K naranja sobre azul profundo)
+- `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `favicon.ico`
+- Manifest actualizado con maskable icon
+- Layout.tsx con metadata de icons y manifest
+
+**4. Configuración de Deploy**
+- Backend: `render.yaml` + `requirements-prod.txt` (Render free tier, Frankfurt)
+- Frontend: `vercel.json` + `next.config.js` con proxy dinámico vía env var
+- `DEPLOY.md` con guía paso a paso
+- API client con retry automático para cold starts de Render
+- Config del backend hecha resiliente (DB y Redis opcionales)
+- Build verificado: 12 páginas estáticas, todas < 166kB First Load JS
+
+**5. Autenticación con Supabase**
+- Instalado `@supabase/supabase-js` + `@supabase/ssr`
+- Client browser, server, y middleware creados
+- Hook `useAuth` con login email, signup, Google OAuth, signout
+- Página `/auth` con formulario de login/registro + Google
+- Ruta `/auth/callback` para OAuth redirect
+- Navbar muestra "Entrar" o "Mi Proceso + Salir" según estado
+- Graceful degradation: funciona 100% sin Supabase configurado
+- Proyecto Supabase creado: `nbiamddgjbyqufganotn.supabase.co` (Frankfurt)
+
+**6. Persistencia en la nube (Supabase PostgreSQL)**
+- Tabla `user_progress` con RLS (cada usuario solo ve su propio progreso)
+- `src/services/progress.ts` — CRUD contra Supabase
+- `src/hooks/useProgress.ts` — hooks sincronizados (localStorage + cloud)
+- Patrón: localStorage siempre (offline), Supabase cuando hay login
+- Al loguearse: merge cloud → local si local está vacío
+- Visa result, roadmap steps, checklist items — todo sincronizado
+
+**Estado al final de Sesión 3:**
+- Progreso: ~70% del MVP
+- App funciona offline (localStorage) y online (Supabase sync)
+- Auth completo (email + Google)
+- Deploy listo para ejecutar (solo falta push a GitHub + conectar servicios)
+- 34 tests backend pasando
+
+**Pendientes para próxima sesión:**
+- [ ] Push a GitHub + deploy real (Vercel + Render)
+- [ ] Validar auth flow completo (registro → confirmar email → login)
+- [ ] Tests de frontend (vitest + testing-library)
+- [ ] Mejorar UX de carga (skeleton loaders en vez de "Cargando...")
+- [ ] Timeline con alertas (feature 5 del MVP)
+- [ ] Contenido adicional (más FAQs, otros tipos de visa)

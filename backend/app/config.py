@@ -8,17 +8,17 @@ class Settings(BaseSettings):
 
     # App
     app_name: str = "Klar API"
-    app_version: str = "0.1.0"
+    app_version: str = "0.3.0"
     debug: bool = False
     environment: str = "development"  # development | staging | production
 
-    # Database
-    database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/klar"
+    # Database (optional — MVP uses JSON files)
+    database_url: str = ""
 
-    # Redis Cache
-    redis_url: str = "redis://localhost:6379/0"
+    # Redis Cache (optional — MVP works without it)
+    redis_url: str = ""
 
-    # Auth
+    # Auth (for future use)
     secret_key: str = "change-this-in-production"
     access_token_expire_minutes: int = 15
     refresh_token_expire_days: int = 7
