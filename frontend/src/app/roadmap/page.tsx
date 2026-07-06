@@ -35,7 +35,7 @@ export default function RoadmapPage() {
     ? Math.round((completedSteps.size / steps.length) * 100)
     : 0
 
-  if (loading) {
+  if (loading && steps.length === 0) {
     return (
       <main className="min-h-screen px-6 py-12">
         <div className="max-w-2xl mx-auto">

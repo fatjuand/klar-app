@@ -13,10 +13,23 @@ import {
   fallbackSearchFaqs,
 } from '@/data/fallback'
 
-const API_BASE = '/api'
+/**
+ * API routing strategy:
+ * - In production (Vercel): calls Railway backend directly from browser (CORS enabled)
+ * - In development: uses /api proxy rewrite → localhost:8000
+ * - If backend is down: falls back to bundled static data instantly
+ *
+ * NEXT_PUBLIC_API_URL must be set in Vercel env vars to the Railway URL.
+ * e.g. https://klar-app-production-f43c.up.railway.app
+ */
+const RAILWAY_URL = process.env.NEXT_PUBLIC_API_URL || ''
+const IS_PRODUCTION = RAILWAY_URL.includes('railway.app') || RAILWAY_URL.includes('https://')
 
-/** Timeout in ms for API calls before falling back to static data */
-const API_TIMEOUT = 8000
+// In production: call backend directly. In dev: use the proxy rewrite.
+const API_BASE = IS_PRODUCTION ? `${RAILWAY_URL}/api` : '/api'
+
+/** Timeout in ms — short enough to fail fast, long enough for cold starts */
+const API_TIMEOUT = 6000
 
 async function fetchApi<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const controller = new AbortController()
@@ -42,15 +55,19 @@ async function fetchApi<T>(endpoint: string, options?: RequestInit): Promise<T> 
 }
 
 /**
- * Fetch with retry — handles Railway cold starts (~30s).
- * Retries once after 3s if the first request fails.
+ * Fetch with retry — single retry after 2s for cold start recovery.
+ * Uses AbortController for reliable timeout (works client-side).
  */
 async function fetchWithRetry<T>(endpoint: string, options?: RequestInit): Promise<T> {
   try {
     return await fetchApi<T>(endpoint, options)
-  } catch {
-    // Wait 3s and retry once (cold start recovery)
-    await new Promise(resolve => setTimeout(resolve, 3000))
+  } catch (error) {
+    // If it was a timeout (AbortError), don't retry — backend is probably dead
+    if (error instanceof DOMException && error.name === 'AbortError') {
+      throw error
+    }
+    // For other errors (network, 5xx), retry once after 2s
+    await new Promise(resolve => setTimeout(resolve, 2000))
     return await fetchApi<T>(endpoint, options)
   }
 }
@@ -77,8 +94,6 @@ export async function getVisaQuestions() {
 }
 
 export async function evaluateVisa(answers: VisaQuestionAnswer[]) {
-  // For visa evaluation, we NEED the backend (it has the scoring logic)
-  // But we can try — if it fails, the UI should handle the error gracefully
   try {
     return await fetchWithRetry<VisaEvaluationResponse>('/visa/evaluate', {
       method: 'POST',
@@ -88,7 +103,6 @@ export async function evaluateVisa(answers: VisaQuestionAnswer[]) {
       }),
     })
   } catch {
-    // Calculate locally as a fallback
     return calculateVisaLocally(answers)
   }
 }

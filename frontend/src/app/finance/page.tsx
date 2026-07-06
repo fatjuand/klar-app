@@ -25,6 +25,15 @@ export default function FinancePage() {
   }, [])
 
   if (loading || !plan) {
+    if (!loading && !plan) {
+      return (
+        <main className="min-h-screen px-6 py-12">
+          <div className="max-w-2xl mx-auto text-center">
+            <p className="text-klar-gray-text">No se pudo cargar el plan financiero. Recarga la página.</p>
+          </div>
+        </main>
+      )
+    }
     return (
       <main className="min-h-screen px-6 py-12">
         <div className="max-w-2xl mx-auto">

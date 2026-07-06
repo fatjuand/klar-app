@@ -27,6 +27,16 @@ export default function ChecklistPage() {
   }, [])
 
   if (loading || !checklist) {
+    if (!loading && !checklist) {
+      // Data failed to load even from fallback — show error
+      return (
+        <main className="min-h-screen px-6 py-12">
+          <div className="max-w-2xl mx-auto text-center">
+            <p className="text-klar-gray-text">No se pudo cargar la checklist. Recarga la página.</p>
+          </div>
+        </main>
+      )
+    }
     return (
       <main className="min-h-screen px-6 py-12">
         <div className="max-w-2xl mx-auto">
