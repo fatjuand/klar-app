@@ -135,9 +135,20 @@ export default function FinancePage() {
         <div className="bg-warning/10 border-l-4 border-warning p-4 rounded-klar">
           <p className="text-sm font-medium text-klar-blue">
             💡 No necesitas todo el dinero de golpe. Cada gasto tiene su momento.
-            La cuenta bloqueada (€11.904) es el 75% del total — y ese dinero NO se pierde,
+            La cuenta bloqueada es el monto más grande — y ese dinero NO se pierde,
             se libera a €992/mes al llegar a Alemania.
           </p>
+        </div>
+
+        {/* CTA Calculator */}
+        <div className="mt-6 text-center">
+          <a
+            href="/calculadora"
+            className="inline-block bg-klar-orange text-white font-semibold px-6 py-3 rounded-klar hover:bg-orange-600 transition-colors"
+          >
+            🧮 Calcular MI presupuesto exacto →
+          </a>
+          <p className="text-xs text-klar-gray-text mt-2">Personalizado según tu país, ciudad y duración de visa</p>
         </div>
       </div>
     </main>
