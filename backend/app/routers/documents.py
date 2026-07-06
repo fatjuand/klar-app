@@ -17,12 +17,14 @@ class DiplomaUpload(BaseModel):
 @router.post("/validate-diploma")
 async def validate(upload: DiplomaUpload) -> dict:
     """Upload a diploma image and check if the university is recognized in Germany."""
-    api_key = settings.openai_api_key
+    import os
+    api_key = os.environ.get("OPENAI_API_KEY", "") or settings.openai_api_key
     if not api_key:
-        raise HTTPException(
-            status_code=503,
-            detail="El servicio de validación de documentos no está disponible en este momento.",
-        )
+        return {
+            "success": False,
+            "error": "El servicio de validación no está configurado. Contacta al administrador.",
+            "debug_hint": "OPENAI_API_KEY not found in environment",
+        }
 
     result = await validate_diploma(upload.image_base64, api_key)
     return result
