@@ -1,69 +1,116 @@
 /**
  * Klar API Client
  * Handles all communication with the FastAPI backend.
+ * Falls back to static bundled data when the backend is unavailable.
  */
+
+import {
+  fallbackRoadmap,
+  fallbackChecklist,
+  fallbackFinance,
+  fallbackFaqs,
+  fallbackVisaQuestions,
+  fallbackSearchFaqs,
+} from '@/data/fallback'
 
 const API_BASE = '/api'
 
+/** Timeout in ms for API calls before falling back to static data */
+const API_TIMEOUT = 8000
+
 async function fetchApi<T>(endpoint: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${endpoint}`, {
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    ...options,
-  })
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), API_TIMEOUT)
 
-  if (!response.ok) {
-    throw new Error(`API Error: ${response.status} ${response.statusText}`)
+  try {
+    const response = await fetch(`${API_BASE}${endpoint}`, {
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      signal: controller.signal,
+      ...options,
+    })
+
+    if (!response.ok) {
+      throw new Error(`API Error: ${response.status} ${response.statusText}`)
+    }
+
+    return response.json()
+  } finally {
+    clearTimeout(timeout)
   }
-
-  return response.json()
 }
 
 /**
- * Fetch with retry — handles Render free tier cold starts (~30s).
+ * Fetch with retry — handles Railway cold starts (~30s).
  * Retries once after 3s if the first request fails.
  */
 async function fetchWithRetry<T>(endpoint: string, options?: RequestInit): Promise<T> {
   try {
     return await fetchApi<T>(endpoint, options)
-  } catch (error) {
+  } catch {
     // Wait 3s and retry once (cold start recovery)
     await new Promise(resolve => setTimeout(resolve, 3000))
     return await fetchApi<T>(endpoint, options)
   }
 }
 
+/**
+ * Fetch with fallback — tries backend, falls back to static data on failure.
+ */
+async function fetchWithFallback<T>(
+  endpoint: string,
+  fallbackData: T,
+  options?: RequestInit
+): Promise<T> {
+  try {
+    return await fetchWithRetry<T>(endpoint, options)
+  } catch {
+    console.warn(`[Klar] Backend unavailable for ${endpoint} — using offline data`)
+    return fallbackData
+  }
+}
+
 // Visa Selector
 export async function getVisaQuestions() {
-  return fetchWithRetry<VisaQuestion[]>('/visa/questions')
+  return fetchWithFallback<VisaQuestion[]>('/visa/questions', fallbackVisaQuestions)
 }
 
 export async function evaluateVisa(answers: VisaQuestionAnswer[]) {
-  return fetchWithRetry<VisaEvaluationResponse>('/visa/evaluate', {
-    method: 'POST',
-    body: JSON.stringify({
-      country_target: 'DE',
-      answers,
-    }),
-  })
+  // For visa evaluation, we NEED the backend (it has the scoring logic)
+  // But we can try — if it fails, the UI should handle the error gracefully
+  try {
+    return await fetchWithRetry<VisaEvaluationResponse>('/visa/evaluate', {
+      method: 'POST',
+      body: JSON.stringify({
+        country_target: 'DE',
+        answers,
+      }),
+    })
+  } catch {
+    // Calculate locally as a fallback
+    return calculateVisaLocally(answers)
+  }
 }
 
 // Roadmap
 export async function getRoadmapSteps(visaType: string = 'chancenkarte') {
-  return fetchWithRetry<RoadmapResponse>(`/roadmap/steps/${visaType}`)
+  return fetchWithFallback<RoadmapResponse>(`/roadmap/steps/${visaType}`, fallbackRoadmap)
 }
 
 export async function getStepDetail(visaType: string, stepId: number) {
-  return fetchWithRetry<Step>(`/roadmap/steps/${visaType}/${stepId}`)
+  const roadmap = await getRoadmapSteps(visaType)
+  const step = roadmap.steps.find(s => s.id === stepId)
+  if (!step) throw new Error(`Step ${stepId} not found`)
+  return step
 }
 
 export async function getChecklist(stepId: number) {
-  return fetchWithRetry<Checklist>(`/roadmap/checklist/${stepId}`)
+  return fetchWithFallback<Checklist>(`/roadmap/checklist/${stepId}`, fallbackChecklist)
 }
 
 export async function getFinancePlan(visaType: string = 'chancenkarte') {
-  return fetchWithRetry<FinancePlan>(`/roadmap/finance/${visaType}`)
+  return fetchWithFallback<FinancePlan>(`/roadmap/finance/${visaType}`, fallbackFinance)
 }
 
 // FAQ
@@ -72,11 +119,87 @@ export async function getFaqs(category?: string, visaType?: string) {
   if (category) params.set('category', category)
   if (visaType) params.set('visa_type', visaType)
   const query = params.toString() ? `?${params.toString()}` : ''
-  return fetchWithRetry<FaqResponse>(`/faq/${query}`)
+
+  let fallback = fallbackFaqs
+  if (category) {
+    const filtered = fallbackFaqs.faqs.filter(f => f.category === category)
+    fallback = { total: filtered.length, faqs: filtered }
+  }
+
+  return fetchWithFallback<FaqResponse>(`/faq/${query}`, fallback)
 }
 
 export async function searchFaqs(query: string) {
-  return fetchWithRetry<FaqSearchResponse>(`/faq/search?q=${encodeURIComponent(query)}`)
+  return fetchWithFallback<FaqSearchResponse>(
+    `/faq/search?q=${encodeURIComponent(query)}`,
+    fallbackSearchFaqs(query)
+  )
+}
+
+// --- Local visa evaluation fallback ---
+function calculateVisaLocally(answers: VisaQuestionAnswer[]): VisaEvaluationResponse {
+  const getAnswer = (id: string) => answers.find(a => a.question_id === id)?.answer
+
+  let points = 0
+  const reasoning: string[] = []
+
+  // Degree
+  const degree = getAnswer('has_degree')
+  if (degree === 'university_recognized') { points += 4; reasoning.push('+4 pts: Título universitario reconocido') }
+  else if (degree === 'university_unrecognized') { points += 3; reasoning.push('+3 pts: Título universitario (pendiente reconocimiento)') }
+  else if (degree === 'vocational') { points += 3; reasoning.push('+3 pts: Formación técnica/tecnológica') }
+  else { reasoning.push('+0 pts: Sin título reconocido') }
+
+  // Experience
+  const exp = getAnswer('years_experience')
+  if (exp !== undefined) {
+    const years = Number(exp)
+    if (years >= 5) { points += 3; reasoning.push(`+3 pts: ${years} años de experiencia`) }
+    else if (years >= 2) { points += 2; reasoning.push(`+2 pts: ${years} años de experiencia`) }
+    else { reasoning.push('+0 pts: Menos de 2 años de experiencia') }
+  }
+
+  // German
+  const german = getAnswer('german_level')
+  if (german === 'C1' || german === 'C2') { points += 3; reasoning.push(`+3 pts: Alemán ${german}`) }
+  else if (german === 'B1' || german === 'B2') { points += 2; reasoning.push(`+2 pts: Alemán ${german}`) }
+  else if (german === 'A1' || german === 'A2') { points += 1; reasoning.push(`+1 pt: Alemán ${german}`) }
+  else { reasoning.push('+0 pts: Sin certificado de alemán') }
+
+  // English
+  const english = getAnswer('english_level')
+  if (english === 'B2' || english === 'C1' || english === 'C2') { points += 1; reasoning.push(`+1 pt: Inglés ${english}`) }
+
+  // Age
+  const age = getAnswer('age')
+  if (age !== undefined) {
+    const ageVal = Number(age)
+    if (ageVal < 35) { points += 2; reasoning.push(`+2 pts: Edad ${ageVal} (menor de 35)`) }
+    else if (ageVal <= 40) { points += 1; reasoning.push(`+1 pt: Edad ${ageVal} (35-40)`) }
+    else { reasoning.push('+0 pts: Mayor de 40') }
+  }
+
+  // Previous stay
+  const prevStay = getAnswer('previous_stay_germany')
+  if (prevStay === true) { points += 1; reasoning.push('+1 pt: Estancia previa en Alemania') }
+
+  const isEligible = points >= 6
+
+  return {
+    primary: {
+      visa_type: 'chancenkarte',
+      visa_name: 'Chancenkarte (Opportunity Card)',
+      score: points,
+      min_score_required: 6,
+      is_eligible: isEligible,
+      reasoning,
+      estimated_processing_weeks: 12,
+      estimated_cost_eur: 14500,
+    },
+    alternatives: [],
+    total_points: points,
+    country_target: 'DE',
+  }
 }
 
 // Types

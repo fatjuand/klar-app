@@ -1,0 +1,95 @@
+[
+  {
+    "id": "has_degree",
+    "text": "¿Cuál es tu nivel de estudios?",
+    "description": "Tu título determina cuántos puntos recibes (hasta 4 pts).",
+    "question_type": "single_choice",
+    "options": [
+      {"value": "university_recognized", "label": "Título universitario (universidad reconocida en Anabin)"},
+      {"value": "university_unrecognized", "label": "Título universitario (universidad NO en Anabin o sin verificar)"},
+      {"value": "vocational", "label": "Formación técnica/tecnológica (2+ años)"},
+      {"value": "none", "label": "Sin título profesional"}
+    ],
+    "order": 1
+  },
+  {
+    "id": "years_experience",
+    "text": "¿Cuántos años de experiencia laboral tienes en tu campo profesional?",
+    "description": "Solo cuenta experiencia relacionada con tu profesión/estudios.",
+    "question_type": "number",
+    "options": null,
+    "order": 2
+  },
+  {
+    "id": "german_level",
+    "text": "¿Qué nivel de alemán certificado tienes?",
+    "description": "Debe ser certificado oficial (Goethe, telc, TestDaF). Sin certificado = 0 pts.",
+    "question_type": "single_choice",
+    "options": [
+      {"value": "none", "label": "Sin certificado de alemán"},
+      {"value": "A1", "label": "A1 (básico)"},
+      {"value": "A2", "label": "A2 (elemental)"},
+      {"value": "B1", "label": "B1 (intermedio)"},
+      {"value": "B2", "label": "B2 (intermedio-alto)"},
+      {"value": "C1", "label": "C1 (avanzado)"},
+      {"value": "C2", "label": "C2 (nativo)"}
+    ],
+    "order": 3
+  },
+  {
+    "id": "english_level",
+    "text": "¿Qué nivel de inglés certificado tienes?",
+    "description": "Certificado IELTS, TOEFL, o Cambridge. B2+ suma 1 punto extra.",
+    "question_type": "single_choice",
+    "options": [
+      {"value": "none", "label": "Sin certificado de inglés"},
+      {"value": "A1", "label": "A1-A2 (básico)"},
+      {"value": "B1", "label": "B1 (intermedio)"},
+      {"value": "B2", "label": "B2 (intermedio-alto)"},
+      {"value": "C1", "label": "C1 (avanzado)"},
+      {"value": "C2", "label": "C2 (nativo)"}
+    ],
+    "order": 4
+  },
+  {
+    "id": "age",
+    "text": "¿Cuántos años tienes?",
+    "description": "Menor de 35 = +2 pts. Entre 35-40 = +1 pt. Mayor de 40 = 0 pts.",
+    "question_type": "number",
+    "options": null,
+    "order": 5
+  },
+  {
+    "id": "previous_stay_germany",
+    "text": "¿Has vivido en Alemania antes (mínimo 6 meses)?",
+    "description": "Estancia previa de al menos 6 meses suma 1 punto.",
+    "question_type": "yes_no",
+    "options": [
+      {"value": true, "label": "Sí"},
+      {"value": false, "label": "No"}
+    ],
+    "order": 6
+  },
+  {
+    "id": "has_job_offer",
+    "text": "¿Tienes una oferta de trabajo en Alemania?",
+    "description": "Si tienes oferta, podrías aplicar a EU Blue Card o visa de trabajo (más ventajosas).",
+    "question_type": "yes_no",
+    "options": [
+      {"value": true, "label": "Sí, tengo oferta formal"},
+      {"value": false, "label": "No, busco ir a buscar trabajo"}
+    ],
+    "order": 7
+  },
+  {
+    "id": "is_freelance",
+    "text": "¿Planeas trabajar como freelancer/autónomo en Alemania?",
+    "description": "Si tienes clientes en Alemania, la visa freelance podría ser una opción.",
+    "question_type": "yes_no",
+    "options": [
+      {"value": true, "label": "Sí, soy freelancer con clientes potenciales"},
+      {"value": false, "label": "No, busco empleo"}
+    ],
+    "order": 8
+  }
+]

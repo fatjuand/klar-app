@@ -1,0 +1,197 @@
+{
+  "total": 24,
+  "faqs": [
+    {
+      "id": "faq_001",
+      "question": "¿Cuándo debería abrir la cuenta bloqueada?",
+      "answer": "Cuando tengas cita confirmada en la embajada. No antes. La cuenta congela tu dinero (~€11.904) y si tu cita se retrasa, tienes ese dinero inaccesible.",
+      "category": "finanzas",
+      "tips": ["Timeline: consigue cita → abre cuenta (3-5 días) → lleva comprobante a la cita", "Expatrio y Fintiba son las dos opciones principales", "Transfiere €100-200 extra para cubrir fees bancarios"],
+      "common_error": "Abrir la cuenta primero 'para tener todo listo' y luego descubrir que la cita más cercana es en 2 meses."
+    },
+    {
+      "id": "faq_002",
+      "question": "¿Qué pasa si mi cita se retrasa y ya tengo el dinero bloqueado?",
+      "answer": "El dinero queda congelado hasta que llegues a Alemania y actives la cuenta. No puedes retirarlo antes.",
+      "category": "finanzas",
+      "tips": ["Por esto recomendamos NO abrir la cuenta hasta tener cita confirmada", "La cuenta libera €992/mes al llegar — no el total de golpe"],
+      "common_error": "Asumir que puedes cancelar la cuenta bloqueada y recuperar el dinero."
+    },
+    {
+      "id": "faq_003",
+      "question": "¿La plataforma de citas de la embajada se cae mucho?",
+      "answer": "Sí. Es un problema conocido. La plataforma tiene alta demanda y se satura frecuentemente. Las citas disponibles suelen estar a 4-8 semanas de distancia.",
+      "category": "embajada",
+      "tips": ["Intenta en horarios de madrugada (hora CET/Alemania)", "Ten toda la info lista en un bloc de notas para copiar y pegar rápido", "No cierres el navegador si lograste entrar"],
+      "common_error": "Esperar a tener todos los documentos para intentar agendar."
+    },
+    {
+      "id": "faq_004",
+      "question": "¿Qué foto necesito para la embajada?",
+      "answer": "Foto biométrica de 3.5 x 4.5 cm con fondo blanco, sin lentes, rostro centrado, expresión neutral. NO es el mismo tamaño que la foto de pasaporte colombiano (3x4).",
+      "category": "documentos",
+      "tips": ["Tamaño exacto: 3.5 x 4.5 cm", "Fondo: blanco puro", "Sin lentes de ningún tipo", "Impresa en papel fotográfico", "Lleva 2 por si acaso"],
+      "common_error": "Llevar foto tamaño pasaporte colombiano (3x4) en vez de 3.5x4.5."
+    },
+    {
+      "id": "faq_005",
+      "question": "¿Chancenkarte o Job Seeker Visa? ¿Cuál es la diferencia?",
+      "answer": "La Chancenkarte reemplazó al Job Seeker Visa desde junio 2024. Funciona con sistema de puntos (mínimo 6).",
+      "category": "documentos",
+      "tips": ["El Job Seeker Visa ya no existe", "La Chancenkarte permite trabajar part-time (20h/semana)", "Tiene validez de 12 meses"],
+      "common_error": "Buscar información del 'Job Seeker Visa' que está desactualizada."
+    },
+    {
+      "id": "faq_006",
+      "question": "¿Cómo sé si mi título está reconocido en Alemania?",
+      "answer": "Busca tu universidad en anabin.kmk.org. Si aparece con calificación H+ significa que está reconocida.",
+      "category": "documentos",
+      "tips": ["Anabin es la base de datos oficial: anabin.kmk.org", "H+ = reconocida | H+/- = parcialmente | H- = no reconocida"],
+      "common_error": "Asumir que porque tu título es válido en tu país, automáticamente es válido en Alemania."
+    },
+    {
+      "id": "faq_007",
+      "question": "¿Cuánto cuesta TODO el proceso de la Chancenkarte?",
+      "answer": "Estimación total: €13.500-16.000. La cuenta bloqueada es el 75% del costo total. Ese dinero NO se pierde — se libera a €992/mes al llegar.",
+      "category": "finanzas",
+      "tips": ["La cuenta bloqueada es el 75% del costo total", "Ese dinero NO se pierde — se libera mensualmente", "Los costos variables dependen de la ciudad y temporada"],
+      "common_error": "Pensar que necesitas €14.000 de golpe. El dinero se necesita en diferentes momentos."
+    },
+    {
+      "id": "faq_008",
+      "question": "¿Qué es el Anmeldung y por qué es tan importante?",
+      "answer": "Es el registro obligatorio de tu dirección en Alemania. Debes hacerlo en los primeros 14 días. Sin Anmeldung no puedes abrir cuenta bancaria ni recibir Tax ID.",
+      "category": "vida_diaria",
+      "tips": ["Necesitas: pasaporte + Wohnungsgeberbestätigung (papel del casero)", "Agendar cita en el Bürgeramt lo antes posible", "Algunos Airbnb NO dan el papel necesario — confirmar ANTES"],
+      "common_error": "Reservar alojamiento que no da Wohnungsgeberbestätigung."
+    },
+    {
+      "id": "faq_009",
+      "question": "¿Puedo trabajar con la Chancenkarte?",
+      "answer": "Sí, puedes trabajar part-time hasta 20 horas por semana. Cuando consigas empleo a tiempo completo, conviertes a visa de trabajo.",
+      "category": "empleo",
+      "tips": ["20 horas/semana máximo", "Puedes hacer Probearbeit (2 semanas de prueba)", "Buscar empleo desde el día 1 — tienes 12 meses"],
+      "common_error": "Trabajar más de 20 horas — esto viola las condiciones de la visa."
+    },
+    {
+      "id": "faq_010",
+      "question": "¿Qué nivel de alemán necesito realmente?",
+      "answer": "Para la Chancenkarte: mínimo A1 de alemán O B2 de inglés. Pero para VIVIR y TRABAJAR, B1-B2 de alemán te abre muchas más puertas.",
+      "category": "idioma",
+      "tips": ["Para la VISA: A1 alemán es suficiente", "Para TRABAJO en IT: inglés suele ser suficiente", "Para INTEGRARTE: alemán B1 es el punto donde la vida diaria se vuelve fluida"],
+      "common_error": "Pensar que sin alemán perfecto no puedes ir. A1 es suficiente para la visa."
+    },
+    {
+      "id": "faq_011",
+      "question": "¿Qué es la EU Blue Card y cómo la consigo?",
+      "answer": "La EU Blue Card es la visa más ventajosa para profesionales cualificados. Necesitas: título reconocido + oferta de trabajo con salario mínimo ~€45.300/año.",
+      "category": "documentos",
+      "tips": ["Salario mínimo 2026: ~€45.300 brutos/año", "En IT, ingeniería, y salud: umbral reducido ~€41.000", "Da residencia permanente en 21 meses (con B1 alemán)"],
+      "common_error": "Pensar que es inalcanzable. Muchas empresas alemanas ofrecen salarios por encima del umbral."
+    },
+    {
+      "id": "faq_012",
+      "question": "¿Puedo ir como freelancer a Alemania?",
+      "answer": "Sí, con la visa de freelance. Necesitas: plan de negocios, contratos de clientes alemanes, prueba de sostenibilidad financiera.",
+      "category": "documentos",
+      "tips": ["Necesitas demostrar que tu servicio beneficia a la economía alemana", "Tener 2-3 cartas de intención de empresas alemanas ayuda MUCHO", "Programadores/consultores IT tienen alta tasa de aprobación"],
+      "common_error": "Ir sin ningún cliente o contacto en Alemania."
+    },
+    {
+      "id": "faq_013",
+      "question": "¿Cuánto cuesta vivir en Alemania al mes?",
+      "answer": "Depende de la ciudad. Promedio: €1.500-2.200/mes. Berlín ~€1.600. Múnich ~€2.200. Ciudades medianas ~€1.300.",
+      "category": "finanzas",
+      "tips": ["Renta: 40-50% de tu gasto mensual", "Transporte: €49/mes (Deutschlandticket)", "WG (piso compartido) reduce la renta significativamente"],
+      "common_error": "Comparar solo renta de Múnich y pensar que toda Alemania es carísima."
+    },
+    {
+      "id": "faq_014",
+      "question": "¿Cómo encuentro vivienda desde mi país?",
+      "answer": "Para los primeros 1-3 meses usa alojamiento temporal: Wunderflats, HousingAnywhere, o Airbnb (confirmar que den papel para Anmeldung).",
+      "category": "vivienda",
+      "tips": ["NUNCA pagues depósito sin ver el lugar o sin contrato", "Confirma que den Wohnungsgeberbestätigung ANTES de reservar", "Wunderflats es seguro y da el papel"],
+      "common_error": "Pagar por adelantado a anuncios en Facebook — alto riesgo de estafa."
+    },
+    {
+      "id": "faq_015",
+      "question": "¿Qué pasa después de que me aprueban la visa?",
+      "answer": "Tienes típicamente 3 meses para entrar a Alemania. Al llegar: Anmeldung en 14 días, abrir cuenta bancaria, activar seguro médico, esperar Tax ID.",
+      "category": "vida_diaria",
+      "tips": ["No compres vuelo hasta tener la visa pegada en el pasaporte", "Lleva €500-1.000 en efectivo", "N26 o Wise permiten abrir cuenta sin Anmeldung"],
+      "common_error": "Comprar tiquetes antes de tener la visa aprobada."
+    },
+    {
+      "id": "faq_016",
+      "question": "¿Necesito seguro médico privado o público?",
+      "answer": "Para la VISA: un seguro de viaje temporal es suficiente. Al llegar: si eres empleado y ganas <€69.300/año → seguro público obligatorio.",
+      "category": "finanzas",
+      "tips": ["Para la cita en la embajada: seguro de viaje (~€40-100)", "TK (Techniker Krankenkasse) es la más popular entre expats"],
+      "common_error": "Contratar seguro médico alemán permanente antes de llegar."
+    },
+    {
+      "id": "faq_017",
+      "question": "¿Cómo busco trabajo en Alemania?",
+      "answer": "Plataformas principales: LinkedIn, StepStone, Indeed.de, Xing. Para IT: Stack Overflow Jobs, Berlin Startup Jobs.",
+      "category": "empleo",
+      "tips": ["CV en formato alemán: máx 2 páginas, con foto, cronología inversa", "LinkedIn: pon 'Open to Work' + location 'Germany'", "Empresas que patrocinan visa: SAP, Siemens, BMW, startups de Berlín"],
+      "common_error": "Enviar el mismo CV a 50 empresas. En Alemania se valora la personalización."
+    },
+    {
+      "id": "faq_018",
+      "question": "¿Cuánto tiempo tarda todo el proceso desde cero?",
+      "answer": "Timeline realista para Chancenkarte: 4-8 meses. Muchos pasos se pueden hacer en PARALELO.",
+      "category": "documentos",
+      "tips": ["Muchos pasos se hacen en paralelo (idioma + documentos + agendar cita)", "El cuello de botella suele ser la cita en la embajada", "Usa el timeline de Klar para planificar"],
+      "common_error": "Pensar que es 'un trámite de 2 semanas'. Es un proceso de meses."
+    },
+    {
+      "id": "faq_019",
+      "question": "¿La Chancenkarte me garantiza trabajo?",
+      "answer": "No. Te da 12 meses para buscar trabajo cualificado. Si no lo encuentras, debes salir del país. La tasa de éxito es alta para perfiles técnicos.",
+      "category": "empleo",
+      "tips": ["Empieza a buscar trabajo ANTES de llegar", "Acepta un trabajo 'puente' part-time mientras buscas el ideal", "Si estás en IT: alta demanda, inglés suele ser suficiente"],
+      "common_error": "Irse sin plan de empleo."
+    },
+    {
+      "id": "faq_020",
+      "question": "¿Puedo llevar a mi familia con la Chancenkarte?",
+      "answer": "No directamente. Una vez que consigas trabajo y conviertas a visa de trabajo, tu pareja e hijos pueden aplicar a reunificación familiar.",
+      "category": "documentos",
+      "tips": ["Primero tú → consigues trabajo → conviertes visa → luego traes familia", "Con EU Blue Card la reagrupación es más rápida", "Los hijos tienen derecho a educación pública gratuita"],
+      "common_error": "Asumir que toda la familia puede viajar junta desde el inicio."
+    },
+    {
+      "id": "faq_021",
+      "question": "¿Puedo llevar a mi perro o mascota a Alemania?",
+      "answer": "Sí, pero necesitas: microchip, vacuna antirrábica (mín. 21 días antes del vuelo), certificado veterinario internacional, y desparasitación.",
+      "category": "mascotas",
+      "tips": ["El proceso de la mascota es INDEPENDIENTE de tu visa", "Reserva con anticipación en la aerolínea — los cupos son limitados", "Perros de menos de 8kg pueden ir en cabina"],
+      "common_error": "Asumir que todos los animales se pueden llevar."
+    },
+    {
+      "id": "faq_022",
+      "question": "¿Qué animales están prohibidos como mascota en Alemania?",
+      "answer": "Están prohibidos: primates (monos), animales silvestres sin permiso, ciertas razas de perros consideradas peligrosas (varía por estado).",
+      "category": "mascotas",
+      "tips": ["Mascotas legales: perros, gatos, hurones, aves (con permisos), peces", "Verificar si tu raza está en la lista de 'peligrosas' del estado donde vivirás"],
+      "common_error": "Creer que porque en tu país es legal tener cierto animal, también es legal en Alemania."
+    },
+    {
+      "id": "faq_023",
+      "question": "¿Mi pareja puede viajar conmigo si tengo Chancenkarte?",
+      "answer": "Tu pareja puede viajar como TURISTA (90 días) pero NO puede quedarse legalmente más allá de esos 90 días ni trabajar.",
+      "category": "pareja",
+      "tips": ["La Chancenkarte es INDIVIDUAL", "Plan correcto: tú obtienes visa → llegas → consigues trabajo → solicitas reunificación", "Casarse ANTES simplifica la reunificación"],
+      "common_error": "Pensar que la pareja puede quedarse con visa de turista y buscar trabajo."
+    },
+    {
+      "id": "faq_024",
+      "question": "¿Cuánto cuesta llevar un perro a Alemania?",
+      "answer": "Estimación total: €300-800 dependiendo del tamaño del perro y la aerolínea.",
+      "category": "mascotas",
+      "tips": ["Perro pequeño (<8kg): puede ir en cabina — tarifa ~€50-100", "Perro grande: va en bodega — tarifa ~€150-300", "Empieza el proceso veterinario 2 meses antes del vuelo"],
+      "common_error": "No reservar el cupo de mascota con anticipación."
+    }
+  ]
+}

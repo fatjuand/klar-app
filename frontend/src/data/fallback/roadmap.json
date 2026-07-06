@@ -1,0 +1,209 @@
+{
+  "visa_type": "chancenkarte",
+  "total_steps": 12,
+  "steps": [
+    {
+      "id": 1,
+      "title": "Verificar elegibilidad (puntos)",
+      "description": "La Chancenkarte funciona con un sistema de puntos. Necesitas mínimo 6 para aplicar. Los puntos se suman por: tu título (hasta 4 pts), experiencia laboral (hasta 3 pts), nivel de idioma (hasta 3 pts), edad (hasta 2 pts), e inglés (1 pt). Usa el selector de visa de Klar para saber cuántos tienes — toma 2 minutos.",
+      "estimated_days": 1,
+      "depends_on": null,
+      "tips": [
+        "Usa el selector de visa de Klar para calcular tus puntos exactos — responde 8 preguntas y te dice tu puntaje",
+        "No necesitas tener TODOS los puntos al máximo — hay muchas combinaciones que llegan a 6",
+        "Ejemplo: título universitario (4 pts) + menor de 35 años (2 pts) = 6 puntos. Ya eres elegible.",
+        "Si te faltan puntos, el paso 3 (certificado de idioma) es la forma más rápida de sumar"
+      ],
+      "common_mistakes": [
+        "Asumir que no eres elegible sin haber calculado tus puntos reales",
+        "Asumir que tu título está reconocido sin verificar en Anabin (eso es el paso 2)",
+        "Contar experiencia laboral no relacionada con tu campo profesional"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Verificar reconocimiento de título",
+      "description": "Confirma que tu título universitario o formación profesional es reconocido en Alemania a través de Anabin o KMK.",
+      "estimated_days": 14,
+      "depends_on": 1,
+      "tips": [
+        "Busca tu universidad en anabin.kmk.org — si aparece como H+ está reconocida",
+        "Si no aparece, necesitas evaluación formal por KMK (toma 2-4 semanas)",
+        "Algunos títulos técnicos requieren evaluación adicional"
+      ],
+      "common_mistakes": [
+        "Confundir 'reconocido en tu país' con 'reconocido en Alemania'",
+        "No verificar ANTES de iniciar el proceso — puede retrasar todo meses"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Obtener certificado de idioma",
+      "description": "Obtén un certificado oficial de alemán o inglés. Para la Chancenkarte necesitas MÍNIMO alemán A1 O inglés B2.",
+      "estimated_days": 30,
+      "depends_on": null,
+      "tips": [
+        "Alemán A1 es suficiente para la Chancenkarte — no necesitas B1 para esta visa",
+        "Si ya tienes inglés B2+ certificado, eso también suma puntos",
+        "El examen Goethe A1 se puede preparar en 2-3 meses con estudio constante"
+      ],
+      "common_mistakes": [
+        "Presentar certificado vencido (algunos tienen validez de 2 años)",
+        "Asumir que un curso de idiomas sin examen oficial cuenta como certificado"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Reunir documentos base",
+      "description": "Prepara todos los documentos necesarios: pasaporte, título apostillado, traducción jurada, CV formato alemán, foto biométrica.",
+      "estimated_days": 21,
+      "depends_on": 2,
+      "tips": [
+        "Apostillar en tu país de origen (Cancillería/Ministerio de Relaciones Exteriores)",
+        "La traducción jurada debe ser por traductor certificado (no Google Translate)",
+        "CV en formato Europass o formato alemán (máx 2 páginas, con foto profesional)",
+        "Empieza por los documentos que más tardan: apostilla (puede tomar 2+ semanas)"
+      ],
+      "common_mistakes": [
+        "Traducción no jurada (sin sello del traductor oficial)",
+        "Pasaporte con menos de 6 meses de vigencia",
+        "Foto que no cumple requisitos biométricos (3.5x4.5cm, fondo blanco, sin lentes)",
+        "Nombre en documentos no coincide exactamente con pasaporte"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Agendar cita en la embajada",
+      "description": "Reserva tu cita en el portal de la embajada alemana de tu país. Disponibilidad promedio: 4-8 semanas de espera.",
+      "estimated_days": 42,
+      "depends_on": null,
+      "tips": [
+        "La plataforma de citas se cae frecuentemente — intenta en madrugada (hora CET)",
+        "Ten toda tu información lista en un bloc de notas para copiar y pegar rápido",
+        "No cierres el navegador si lograste entrar al portal",
+        "Revisa disponibilidad varias veces al día — a veces se liberan cancelaciones"
+      ],
+      "common_mistakes": [
+        "Esperar a tener TODO listo para agendar — la espera es larga, agenda pronto",
+        "No verificar que el tipo de visa seleccionado en la cita sea el correcto"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Abrir cuenta bloqueada",
+      "description": "Abre una cuenta bloqueada (Sperrkonto) con Expatrio o Fintiba. Monto 2026: €11.904. Solo cuando tengas cita confirmada.",
+      "estimated_days": 7,
+      "depends_on": 5,
+      "tips": [
+        "NO abrir antes de tener cita confirmada — el dinero queda congelado",
+        "Transferir €100-200 extra por encima del mínimo (fees bancarios pueden reducir el saldo)",
+        "Expatrio: proceso 100% digital, 3-5 días hábiles",
+        "⚠️ COLOMBIA: La transferencia internacional NO se puede hacer online desde la mayoría de bancos colombianos. Debes ir FÍSICAMENTE al banco."
+      ],
+      "common_mistakes": [
+        "Abrir la cuenta antes de tener cita (dinero congelado sin necesidad)",
+        "Transferir exactamente el mínimo (si fees bancarios lo reducen, te rechazan)",
+        "No guardar el comprobante PDF con saldo — lo necesitas para la cita"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Contratar seguro médico de viaje",
+      "description": "Contrata un seguro médico que cubra tu estancia. Cobertura mínima requerida por la embajada.",
+      "estimated_days": 3,
+      "depends_on": 5,
+      "tips": [
+        "El seguro debe cubrir desde tu fecha de llegada a Alemania",
+        "Cobertura mínima: €30.000",
+        "Opciones: DR-Walter, MAWISTA, Care Concept (aceptados por embajadas)"
+      ],
+      "common_mistakes": [
+        "Seguro que no cubre Alemania específicamente",
+        "Fecha de inicio del seguro anterior a la fecha de viaje",
+        "No tener el documento impreso el día de la cita"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Preparar carpeta para la cita",
+      "description": "Organiza TODOS los documentos necesarios para el día de la cita. HAY DOS LISTAS: la del portal de citas Y tu expediente migratorio.",
+      "estimated_days": 3,
+      "depends_on": [4, 6, 7],
+      "tips": [
+        "Imprime todo — lleva originales Y copias de cada documento",
+        "Ordena los documentos en el orden que los pide la embajada",
+        "Revisa la checklist de Klar el día anterior — NO el mismo día"
+      ],
+      "common_mistakes": [
+        "Enfocarse SOLO en el expediente migratorio y olvidar la lista del portal de citas",
+        "No llevar foto biométrica (requisito del portal de citas, no del expediente)",
+        "No firmar el formulario de solicitud"
+      ],
+      "critical_warning": "HAY DOS LISTAS DIFERENTES. La Lista A es del portal de citas. La Lista B es tu expediente. Necesitas AMBAS completas."
+    },
+    {
+      "id": 9,
+      "title": "Asistir a la cita en la embajada",
+      "description": "Preséntate puntual con toda tu documentación organizada. La cita dura 15-30 minutos.",
+      "estimated_days": 1,
+      "depends_on": 8,
+      "tips": [
+        "Llega 15 minutos antes",
+        "Viste profesional pero cómodo",
+        "Puedes responder en español o inglés (depende de la embajada)",
+        "Mantén la calma — si tu documentación está completa, el proceso es directo"
+      ],
+      "common_mistakes": [
+        "Llegar tarde (te cancelan sin reprogramar)",
+        "No saber explicar tu motivación para ir a Alemania"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Esperar resolución",
+      "description": "Después de la cita, la embajada procesa tu solicitud. Tiempo promedio: 6-12 semanas.",
+      "estimated_days": 60,
+      "depends_on": 9,
+      "tips": [
+        "El tiempo de procesamiento varía — no te desesperes si pasan 8 semanas",
+        "No compres vuelo ni renuncies a tu trabajo hasta tener la visa en mano"
+      ],
+      "common_mistakes": [
+        "Comprar tiquetes antes de tener la visa aprobada",
+        "Renunciar al trabajo antes de confirmación"
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Visa aprobada — Preparar viaje",
+      "description": "Tu visa fue aprobada. Ahora prepara tu llegada a Alemania: vuelo, alojamiento temporal, documentos para los primeros días.",
+      "estimated_days": 21,
+      "depends_on": 10,
+      "tips": [
+        "Compra vuelo solo después de tener la visa pegada en tu pasaporte",
+        "Busca alojamiento temporal (1-3 meses): Airbnb, WG-Gesucht, Wunderflats",
+        "Asegúrate de que tu alojamiento pueda darte Wohnungsgeberbestätigung"
+      ],
+      "common_mistakes": [
+        "Alojamiento Airbnb que no da confirmación de dirección para Anmeldung",
+        "No llevar suficiente efectivo"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Primeros pasos en Alemania (Anmeldung + trámites)",
+      "description": "Al llegar: registrarte (Anmeldung), abrir cuenta bancaria, activar seguro, esperar Tax ID. Todo en los primeros 14 días.",
+      "estimated_days": 30,
+      "depends_on": 11,
+      "tips": [
+        "Anmeldung: obligatorio en los primeros 14 días",
+        "Sin Anmeldung no puedes: abrir cuenta bancaria, recibir Tax ID, ni contratar seguro regular",
+        "Cuenta bancaria: N26 o Wise no requieren Anmeldung (solución temporal)"
+      ],
+      "common_mistakes": [
+        "No hacer Anmeldung a tiempo (multa posible)",
+        "No tener Wohnungsgeberbestätigung del casero"
+      ]
+    }
+  ]
+}
