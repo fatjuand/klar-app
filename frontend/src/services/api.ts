@@ -26,7 +26,8 @@ import {
  */
 const RAILWAY_URL = process.env.NEXT_PUBLIC_API_URL || ''
 const IS_PRODUCTION = RAILWAY_URL.includes('railway.app') || RAILWAY_URL.includes('https://')
-const OFFLINE_MODE = process.env.NEXT_PUBLIC_OFFLINE_MODE === 'true'
+// Always use offline mode when Railway URL is the backend (it's dead) or when explicitly set
+const OFFLINE_MODE = process.env.NEXT_PUBLIC_OFFLINE_MODE === 'true' || RAILWAY_URL.includes('railway.app') || RAILWAY_URL === ''
 
 // In production: call backend directly. In dev: use the proxy rewrite.
 const API_BASE = IS_PRODUCTION ? `${RAILWAY_URL}/api` : '/api'
