@@ -97,10 +97,10 @@ export default function ValidarDiplomaPage() {
         </Link>
 
         <h1 className="text-3xl font-bold text-klar-blue mb-2">
-          Valida tu diploma con IA
+          Valida tu título con IA
         </h1>
         <p className="text-klar-gray-text mb-8">
-          Sube una foto de tu diploma y te decimos si tu universidad está reconocida en Alemania. 
+          Sube una foto de tu diploma o acta de grado y te decimos si tu universidad está reconocida en Alemania. 
           La IA extrae los datos automáticamente.
         </p>
 
@@ -115,8 +115,8 @@ export default function ValidarDiplomaPage() {
           ) : (
             <div className="space-y-2">
               <p className="text-4xl">📄</p>
-              <p className="text-klar-blue font-medium">Toca aquí para subir foto de tu diploma</p>
-              <p className="text-xs text-klar-gray-text">JPG, PNG o PDF. Máximo 10MB.</p>
+              <p className="text-klar-blue font-medium">Toca aquí para subir foto de tu título</p>
+              <p className="text-xs text-klar-gray-text">Diploma, acta de grado o certificado. JPG, PNG. Máximo 10MB.</p>
             </div>
           )}
           <input

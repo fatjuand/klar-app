@@ -61,9 +61,9 @@ const QUESTIONS = [
     id: 'has_degree',
     text: '¿Tienes título universitario o formación profesional?',
     description: 'Selecciona la opción que mejor describe tu situación académica.',
-    tip: '💡 ¿No sabes si tu universidad está reconocida? Usa nuestro validador con IA — sube foto de tu diploma y te decimos al instante.',
+    tip: '💡 ¿No sabes si tu universidad está reconocida? Sube foto de tu diploma o acta de grado y te decimos al instante.',
     tipLink: '/validar-diploma',
-    tipLinkText: 'Validar mi diploma →',
+    tipLinkText: 'Validar mi título →',
     options: [
       { value: 'university_recognized', label: 'Título universitario reconocido en Alemania' },
       { value: 'university_unrecognized', label: 'Título universitario (no verificado en Anabin)' },

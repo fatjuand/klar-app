@@ -157,7 +157,7 @@ export default function AnabinPage() {
         {/* CTA to diploma validator */}
         <div className="mt-6 text-center">
           <Link href="/validar-diploma" className="text-sm text-klar-orange font-medium hover:underline">
-            ¿Tienes foto de tu diploma? Valídalo con IA →
+            ¿Tienes foto de tu título? Valídalo con IA →
           </Link>
         </div>
       </div>
