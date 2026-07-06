@@ -43,23 +43,47 @@ export default function ValidarDiplomaPage() {
     // Convert to base64
     const base64 = await fileToBase64(file)
 
-    // Send to API
+    // Send to API with retry for cold starts
     setLoading(true)
     setResult(null)
+
+    const attemptValidation = async (attempt: number): Promise<Response | null> => {
+      try {
+        const res = await fetch('/api/documents/validate-diploma', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image_base64: base64 }),
+        })
+        return res
+      } catch {
+        if (attempt < 2) {
+          // Retry after 5s (cold start recovery)
+          await new Promise(resolve => setTimeout(resolve, 5000))
+          return attemptValidation(attempt + 1)
+        }
+        return null
+      }
+    }
+
     try {
-      const res = await fetch('/api/documents/validate-diploma', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ image_base64: base64 }),
-      })
-      if (res.ok) {
+      const res = await attemptValidation(0)
+      if (res && res.ok) {
         const data = await res.json()
         setResult(data)
+      } else if (res) {
+        const status = res.status
+        if (status === 503 || status === 502) {
+          setResult({ success: false, error: 'El servidor está iniciando. Espera 30 segundos e intenta de nuevo.' })
+        } else if (status === 413) {
+          setResult({ success: false, error: 'La imagen es muy grande. Intenta con una foto de menor resolución.' })
+        } else {
+          setResult({ success: false, error: `Error del servidor (${status}). Intenta de nuevo en unos minutos.` })
+        }
       } else {
-        setResult({ success: false, error: 'El servicio no está disponible en este momento. Intenta de nuevo en unos minutos.' })
+        setResult({ success: false, error: 'No se pudo conectar con el servidor. Verifica tu conexión a internet e intenta de nuevo.' })
       }
     } catch {
-      setResult({ success: false, error: 'No se pudo conectar con el servidor. El servicio de validación está iniciando — intenta de nuevo en 30 segundos.' })
+      setResult({ success: false, error: 'Error inesperado. Intenta de nuevo.' })
     } finally {
       setLoading(false)
     }
@@ -107,8 +131,11 @@ export default function ValidarDiplomaPage() {
         {/* Loading */}
         {loading && (
           <div className="text-center py-8">
-            <p className="text-klar-gray-text animate-pulse">🔍 Analizando tu diploma...</p>
-            <p className="text-xs text-klar-gray-text mt-2">Esto toma unos segundos.</p>
+            <p className="text-klar-gray-text animate-pulse text-lg">🔍 Analizando tu diploma...</p>
+            <p className="text-xs text-klar-gray-text mt-2">Esto puede tomar 10-30 segundos. No cierres la página.</p>
+            <div className="mt-4 w-48 h-1 bg-gray-200 rounded-full mx-auto overflow-hidden">
+              <div className="h-1 bg-klar-orange rounded-full animate-pulse" style={{ width: '60%' }} />
+            </div>
           </div>
         )}
 

@@ -1,5 +1,6 @@
 """Klar Backend - Application Configuration."""
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings
 
 
@@ -26,11 +27,25 @@ class Settings(BaseSettings):
     # OpenAI (for document validation)
     openai_api_key: str = ""
 
-    # CORS — accepts comma-separated list from env var
+    # CORS — accepts comma-separated string or JSON list from env var
     allowed_origins: list[str] = [
         "http://localhost:3000",
+        "https://klar-app.vercel.app",
         "https://klar-app-tawny.vercel.app",
     ]
+
+    @field_validator("allowed_origins", mode="before")
+    @classmethod
+    def parse_origins(cls, v):
+        """Parse ALLOWED_ORIGINS from comma-separated string or JSON list."""
+        if isinstance(v, str):
+            # Handle JSON format: ["url1","url2"]
+            if v.startswith("["):
+                import json
+                return json.loads(v)
+            # Handle comma-separated: url1,url2
+            return [origin.strip() for origin in v.split(",") if origin.strip()]
+        return v
 
     class Config:
         env_file = ".env"
