@@ -405,6 +405,53 @@ cd44b71 feat: timeline with personalized countdown, milestones, and proactive al
 - [ ] Fix Railway backend — health check no responde (Dockerfile CMD issue)
 - [ ] Documento de arquitectura para aprendizaje de Juan David
 
+### Sesión 5 (2026-07-06 — continuación nocturna ~01:40)
+**Objetivo:** Arreglar frontend (skeletons infinitos) + revivir Railway + revisar documentos visa
+
+**22. Fix: Fallback offline para frontend**
+- Creado `frontend/src/data/fallback/` con datos estáticos: roadmap, checklist, finance, faq, visa-questions
+- API client reescrito con: timeout 4s, retry inteligente, fallback a datos locales
+- Evaluación de visa calculada 100% client-side como fallback
+- `.env.production` con `NEXT_PUBLIC_OFFLINE_MODE=true` — carga instantánea sin backend
+- Proxy rewrite deshabilitado en producción (evita cuelgue Vercel→Railway)
+- Build verificado: 20 páginas estáticas, 0 errores
+
+**23. Fix: Railway deployment**
+- Health check path cambiado a `/` (endpoint root agregado)
+- Dockerfile CMD: exec form con shell wrapper
+- startCommand removido de railway.toml (conflicto con Dockerfile)
+- healthcheckTimeout: 300s
+- Status: Railway mostraba 2 deploys en "Performing healthchecks..." — pendiente confirmación
+
+**24. Revisión de formulario VIDEX (Consular Services Portal)**
+- Juan David tiene aplicación Chancenkarte completa en digital.diplo.de
+- VIDEX 7/7 secciones, documentos 7/7 subidos
+- Correcciones hechas durante revisión:
+  - Partner question: cambiar a "No" (Chancenkarte es individual)
+  - Declaration of commitment: cambiar a "No" (se financia con Sperrkonto)
+  - Intended length: From 01.10.2026, To 01.10.2027 (12 meses), checkbox marcado
+  - Reference person: AIRBNB/AIRBNB (alojamiento temporal)
+  - Address reference: Louisenstr. 20, 01099 Dresden (Hostel Louise 20 — real)
+  - Intended place of stay: 01067 Dresden, temporary accommodation
+  - Retain residence outside Germany: Yes → BOGOTA, COLOMBIA (no Dresden)
+  - Family members accompany: No (novia no puede con Chancenkarte)
+  - Previous stay: Aug 2019 (vacaciones, 1 mes — no suma puntos pero es honesto)
+  - Declaration: No convicted, no expelled, no diseases
+- PENDIENTE: revisar los 7 documentos subidos antes de hacer Proceed
+
+**25. Descubrimiento importante: Portal de citas**
+- El sistema viejo (service2.diplo.de) SÍ funciona para Bogotá con código `bogot` (sin la a)
+- El nuevo sistema (digital.diplo.de) es donde Juan David tiene su aplicación completa
+- Para Chancenkarte en el viejo: "Solicitud de visa" → "Búsqueda de empleo / Job seeker"
+- En el nuevo: después de Proceed, te asignan cita presencial (solo biométricos + firma)
+- Feature idea para Klar: guía paso a paso del portal con screenshots
+
+**Estado al cierre:**
+- Frontend con offline mode: pusheado, esperando deploy Vercel (~2 min)
+- Railway: 2 deploys en healthcheck, pendiente resultado
+- Visa: VIDEX completo, documentos subidos, falta revisar docs antes de Proceed
+- Próximo paso: revisar 7 documentos → Proceed → ver fechas de cita
+
 ### INSTRUCCIÓN PERMANENTE:
 > La novia (rol UX/diseño) propuso una dirección visual: paleta cálida azul+naranja, mezcla fotografía+ilustración, estilo alternativo/artístico pero profesional. Ella es tatuadora e ilustradora. Quiere aprender Figma para diseñar la UI. MIENTRAS ELLA NO TENGA EL DISEÑO LISTO EN FIGMA, Kiro debe implementar mejoras visuales manteniendo:
 > - Paleta cálida (cream, sand, orange, azul profundo) — ya en tailwind.config.js
