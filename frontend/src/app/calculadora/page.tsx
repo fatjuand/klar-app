@@ -4,24 +4,63 @@ import { useState } from 'react'
 import Link from 'next/link'
 
 const CITIES = [
-  { id: 'dresden', name: 'Dresden', rent: 500 },
+  // Top ciudades para migrantes latinos
   { id: 'berlin', name: 'Berlín', rent: 800 },
   { id: 'munich', name: 'Múnich', rent: 1200 },
   { id: 'frankfurt', name: 'Frankfurt', rent: 900 },
   { id: 'hamburg', name: 'Hamburgo', rent: 750 },
   { id: 'cologne', name: 'Colonia', rent: 700 },
+  { id: 'dusseldorf', name: 'Düsseldorf', rent: 750 },
   { id: 'stuttgart', name: 'Stuttgart', rent: 850 },
+  { id: 'dortmund', name: 'Dortmund', rent: 550 },
+  { id: 'essen', name: 'Essen', rent: 500 },
+  { id: 'bremen', name: 'Bremen', rent: 600 },
+  { id: 'hannover', name: 'Hannover', rent: 650 },
+  { id: 'nuremberg', name: 'Núremberg', rent: 700 },
+  { id: 'dresden', name: 'Dresden', rent: 500 },
   { id: 'leipzig', name: 'Leipzig', rent: 450 },
+  { id: 'bonn', name: 'Bonn', rent: 700 },
+  { id: 'mannheim', name: 'Mannheim', rent: 650 },
+  { id: 'karlsruhe', name: 'Karlsruhe', rent: 650 },
+  { id: 'freiburg', name: 'Friburgo', rent: 750 },
+  { id: 'augsburg', name: 'Augsburgo', rent: 700 },
+  { id: 'wiesbaden', name: 'Wiesbaden', rent: 800 },
+  { id: 'aachen', name: 'Aquisgrán (Aachen)', rent: 550 },
+  { id: 'kiel', name: 'Kiel', rent: 550 },
+  { id: 'rostock', name: 'Rostock', rent: 450 },
+  { id: 'potsdam', name: 'Potsdam', rent: 650 },
+  { id: 'wolfsburg', name: 'Wolfsburgo', rent: 550 },
+  { id: 'heidelberg', name: 'Heidelberg', rent: 700 },
+  { id: 'regensburg', name: 'Regensburgo', rent: 650 },
+  { id: 'mainz', name: 'Maguncia (Mainz)', rent: 700 },
+  { id: 'saarbrucken', name: 'Sarrebruck', rent: 500 },
+  { id: 'erfurt', name: 'Erfurt', rent: 450 },
 ]
 
 const COUNTRIES = [
+  // Latinoamérica
   { id: 'CO', name: 'Colombia', flight: 800 },
   { id: 'MX', name: 'México', flight: 900 },
   { id: 'PE', name: 'Perú', flight: 850 },
   { id: 'AR', name: 'Argentina', flight: 950 },
   { id: 'CL', name: 'Chile', flight: 900 },
   { id: 'BR', name: 'Brasil', flight: 750 },
-  { id: 'OTHER', name: 'Otro país LATAM', flight: 900 },
+  { id: 'EC', name: 'Ecuador', flight: 850 },
+  { id: 'VE', name: 'Venezuela', flight: 900 },
+  { id: 'BO', name: 'Bolivia', flight: 900 },
+  { id: 'UY', name: 'Uruguay', flight: 950 },
+  { id: 'PY', name: 'Paraguay', flight: 950 },
+  { id: 'CR', name: 'Costa Rica', flight: 850 },
+  { id: 'PA', name: 'Panamá', flight: 800 },
+  { id: 'DO', name: 'República Dominicana', flight: 750 },
+  { id: 'GT', name: 'Guatemala', flight: 900 },
+  { id: 'HN', name: 'Honduras', flight: 900 },
+  { id: 'SV', name: 'El Salvador', flight: 900 },
+  { id: 'CU', name: 'Cuba', flight: 800 },
+  // España (latinos en España que quieren ir a Alemania)
+  { id: 'ES', name: 'España', flight: 150 },
+  // Otro
+  { id: 'OTHER', name: 'Otro país', flight: 900 },
 ]
 
 interface CalcItem {
