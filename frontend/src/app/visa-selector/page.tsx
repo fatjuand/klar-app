@@ -47,7 +47,7 @@ function evaluateLocally(answers: VisaQuestionAnswer[]): VisaEvaluationResponse 
       is_eligible: points >= 6,
       reasoning,
       estimated_processing_weeks: 12,
-      estimated_cost_eur: 14500,
+      estimated_cost_eur: 9000,
     },
     alternatives: [],
     total_points: points,
@@ -346,8 +346,8 @@ function ResultView({ result, onRestart }: { result: VisaEvaluationResponse; onR
                 <p className="font-medium">{primary.estimated_processing_weeks} semanas</p>
               </div>
               <div>
-                <p className="text-klar-gray-text">Costo total estimado</p>
-                <p className="font-medium">~€{primary.estimated_cost_eur.toLocaleString()}</p>
+                <p className="text-klar-gray-text">Costo estimado (6 meses)</p>
+                <p className="font-medium">desde €{primary.estimated_cost_eur.toLocaleString()}</p>
               </div>
             </div>
           </div>

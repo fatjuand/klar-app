@@ -216,7 +216,7 @@ function calculateVisaLocally(answers: VisaQuestionAnswer[]): VisaEvaluationResp
       is_eligible: isEligible,
       reasoning,
       estimated_processing_weeks: 12,
-      estimated_cost_eur: 14500,
+      estimated_cost_eur: 9000,
     },
     alternatives: [],
     total_points: points,

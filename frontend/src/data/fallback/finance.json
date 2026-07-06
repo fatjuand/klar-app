@@ -1,14 +1,14 @@
 {
-  "total_estimated_min": 13500,
+  "total_estimated_min": 8500,
   "total_estimated_max": 16000,
   "items": [
     {
       "concept": "blocked_account",
       "name": "Cuenta bloqueada (Sperrkonto)",
-      "amount_eur": 11904,
+      "amount_eur": 5952,
       "is_mandatory": true,
       "timing_advice": "Abrir SOLO cuando tengas cita confirmada en la embajada. No antes.",
-      "tips": ["Transferir €100-200 extra por encima del mínimo (fees bancarios)", "Si dinero es prestado, calcula intereses durante el tiempo de espera", "El dinero se libera a €992/mes al llegar a Alemania — NO es accesible de golpe"]
+      "tips": ["€5.952 para 6 meses / €11.904 para 12 meses — tú eliges la duración de tu visa", "Transferir €100-200 extra por encima del mínimo (fees bancarios)", "Si dinero es prestado, calcula intereses durante el tiempo de espera", "El dinero se libera a €992/mes al llegar a Alemania — NO es accesible de golpe", "Con 6 meses necesitas menos dinero bloqueado pero tienes menos tiempo para encontrar trabajo"]
     },
     {
       "concept": "visa_fee",
@@ -40,7 +40,7 @@
       "amount_eur": 120,
       "is_mandatory": true,
       "timing_advice": "Contratar cuando tengas cita confirmada.",
-      "tips": ["Opciones: DR-Walter, MAWISTA, Care Concept", "Cobertura mínima €30.000"]
+      "tips": ["Opciones: DR-Walter, MAWISTA, Care Concept, Assist Card", "Cobertura mínima €30.000 (USD 60.000)", "Vigencia debe cubrir toda la duración de la visa"]
     },
     {
       "concept": "flight",
@@ -48,7 +48,7 @@
       "amount_eur": 700,
       "is_mandatory": true,
       "timing_advice": "Comprar SOLO después de tener la visa aprobada y pegada en el pasaporte.",
-      "tips": ["No comprar antes de tener visa", "Buscar vuelos con escala (más baratos)", "Temporada baja es más barato"]
+      "tips": ["No comprar antes de tener visa — si la niegan, pierdes el dinero", "Buscar vuelos con escala (más baratos)", "Temporada baja (enero-marzo, septiembre-noviembre) es más barato"]
     },
     {
       "concept": "first_rent",
@@ -56,23 +56,23 @@
       "amount_eur": 900,
       "is_mandatory": true,
       "timing_advice": "Reservar alojamiento temporal (1-3 meses) antes de volar.",
-      "tips": ["Airbnb, Wunderflats, HousingAnywhere, WG-Gesucht", "CONFIRMAR que el casero firma Wohnungsgeberbestätigung", "Presupuesto varía por ciudad: Berlín ~€800, Munich ~€1200"]
+      "tips": ["Airbnb, Wunderflats, HousingAnywhere, WG-Gesucht", "CONFIRMAR que el casero firma Wohnungsgeberbestätigung (necesaria para registro)", "Presupuesto varía por ciudad: Berlín ~€800, Munich ~€1200, Dresden ~€500"]
     },
     {
       "concept": "emergency_reserve",
       "name": "Reserva de emergencia (primeros días)",
-      "amount_eur": 1000,
+      "amount_eur": 500,
       "is_mandatory": false,
       "timing_advice": "Llevar en efectivo + tarjeta internacional.",
-      "tips": ["La cuenta bloqueada libera €992/mes — pero el primer desembolso puede tardar", "Tarjeta Wise o Revolut funciona bien", "Llevar €500-1000 en efectivo como backup"]
+      "tips": ["La cuenta bloqueada libera €992/mes — pero el primer desembolso puede tardar 2-3 semanas", "Tarjeta Wise o Revolut funciona bien en Alemania", "Llevar €300-500 en efectivo como backup"]
     }
   ],
   "timeline": [
-    {"month": "Mes 1-2", "action": "Ahorrar / reunir dinero para cuenta bloqueada"},
-    {"month": "Mes 3", "action": "Abrir cuenta bloqueada (SOLO si ya tienes cita)"},
+    {"month": "Mes 1-2", "action": "Ahorrar / reunir dinero para cuenta bloqueada (€5.952 mínimo para 6 meses)"},
+    {"month": "Mes 3", "action": "Abrir cuenta en Expatrio/Fintiba (SOLO si ya tienes cita o aplicación en revisión)"},
     {"month": "Mes 3", "action": "Pagar traducciones y apostillas (€300-450)"},
-    {"month": "Semana de cita", "action": "Pagar tasa de visa (€75)"},
+    {"month": "Semana de cita", "action": "Pagar tasa de visa (€75 en efectivo)"},
     {"month": "Visa aprobada", "action": "Comprar vuelo (€500-900)"},
-    {"month": "1 semana antes", "action": "Reservar alojamiento temporal + tener reserva de emergencia"}
+    {"month": "1 semana antes", "action": "Reservar alojamiento temporal + tener reserva de emergencia lista"}
   ]
 }
