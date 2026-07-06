@@ -39,28 +39,28 @@ const CITIES = [
 
 const COUNTRIES = [
   // Latinoamérica
-  { id: 'CO', name: 'Colombia', flight: 800 },
-  { id: 'MX', name: 'México', flight: 900 },
-  { id: 'PE', name: 'Perú', flight: 850 },
-  { id: 'AR', name: 'Argentina', flight: 950 },
-  { id: 'CL', name: 'Chile', flight: 900 },
-  { id: 'BR', name: 'Brasil', flight: 750 },
-  { id: 'EC', name: 'Ecuador', flight: 850 },
-  { id: 'VE', name: 'Venezuela', flight: 900 },
-  { id: 'BO', name: 'Bolivia', flight: 900 },
-  { id: 'UY', name: 'Uruguay', flight: 950 },
-  { id: 'PY', name: 'Paraguay', flight: 950 },
-  { id: 'CR', name: 'Costa Rica', flight: 850 },
-  { id: 'PA', name: 'Panamá', flight: 800 },
-  { id: 'DO', name: 'República Dominicana', flight: 750 },
-  { id: 'GT', name: 'Guatemala', flight: 900 },
-  { id: 'HN', name: 'Honduras', flight: 900 },
-  { id: 'SV', name: 'El Salvador', flight: 900 },
-  { id: 'CU', name: 'Cuba', flight: 800 },
+  { id: 'CO', name: 'Colombia', flight: 800, currency: 'COP', symbol: '$', rate: 4200 },
+  { id: 'MX', name: 'México', flight: 900, currency: 'MXN', symbol: '$', rate: 19 },
+  { id: 'PE', name: 'Perú', flight: 850, currency: 'PEN', symbol: 'S/', rate: 4.1 },
+  { id: 'AR', name: 'Argentina', flight: 950, currency: 'ARS', symbol: '$', rate: 950 },
+  { id: 'CL', name: 'Chile', flight: 900, currency: 'CLP', symbol: '$', rate: 1020 },
+  { id: 'BR', name: 'Brasil', flight: 750, currency: 'BRL', symbol: 'R$', rate: 5.8 },
+  { id: 'EC', name: 'Ecuador', flight: 850, currency: 'USD', symbol: '$', rate: 1.1 },
+  { id: 'VE', name: 'Venezuela', flight: 900, currency: 'USD', symbol: '$', rate: 1.1 },
+  { id: 'BO', name: 'Bolivia', flight: 900, currency: 'BOB', symbol: 'Bs', rate: 7.6 },
+  { id: 'UY', name: 'Uruguay', flight: 950, currency: 'UYU', symbol: '$', rate: 43 },
+  { id: 'PY', name: 'Paraguay', flight: 950, currency: 'PYG', symbol: '₲', rate: 8100 },
+  { id: 'CR', name: 'Costa Rica', flight: 850, currency: 'CRC', symbol: '₡', rate: 570 },
+  { id: 'PA', name: 'Panamá', flight: 800, currency: 'USD', symbol: '$', rate: 1.1 },
+  { id: 'DO', name: 'República Dominicana', flight: 750, currency: 'DOP', symbol: '$', rate: 65 },
+  { id: 'GT', name: 'Guatemala', flight: 900, currency: 'GTQ', symbol: 'Q', rate: 8.5 },
+  { id: 'HN', name: 'Honduras', flight: 900, currency: 'HNL', symbol: 'L', rate: 27 },
+  { id: 'SV', name: 'El Salvador', flight: 900, currency: 'USD', symbol: '$', rate: 1.1 },
+  { id: 'CU', name: 'Cuba', flight: 800, currency: 'USD', symbol: '$', rate: 1.1 },
   // España (latinos en España que quieren ir a Alemania)
-  { id: 'ES', name: 'España', flight: 150 },
+  { id: 'ES', name: 'España', flight: 150, currency: 'EUR', symbol: '€', rate: 1 },
   // Otro
-  { id: 'OTHER', name: 'Otro país', flight: 900 },
+  { id: 'OTHER', name: 'Otro país', flight: 900, currency: 'USD', symbol: '$', rate: 1.1 },
 ]
 
 interface CalcItem {
@@ -192,6 +192,10 @@ export default function CalculadoraPage() {
 
   const total = result?.reduce((sum, item) => sum + item.amount, 0) ?? 0
   const blockedAmount = duration === 6 ? 5952 : 11904
+  const selectedCountry = COUNTRIES.find(c => c.id === country)!
+  const localTotal = Math.round(total * selectedCountry.rate)
+  const localSymbol = selectedCountry.symbol
+  const localCurrency = selectedCountry.currency
 
   return (
     <main className="min-h-screen px-6 py-12">
@@ -322,9 +326,19 @@ export default function CalculadoraPage() {
             <div className="bg-klar-blue rounded-klar p-6 text-white mb-6">
               <p className="text-sm opacity-80 mb-1">Tu presupuesto total</p>
               <p className="text-4xl font-bold">€{total.toLocaleString()}</p>
+              {localCurrency !== 'EUR' && (
+                <p className="text-xl font-semibold opacity-90 mt-1">
+                  ≈ {localSymbol}{localTotal.toLocaleString()} {localCurrency}
+                </p>
+              )}
               <p className="text-sm opacity-70 mt-2">
                 De los cuales €{blockedAmount.toLocaleString()} se te devuelven mensualmente al llegar
               </p>
+              {localCurrency !== 'EUR' && (
+                <p className="text-xs opacity-50 mt-1">
+                  Tasa de referencia: 1 EUR = {localSymbol}{selectedCountry.rate.toLocaleString()} {localCurrency}
+                </p>
+              )}
             </div>
 
             {/* Edit notice */}
@@ -364,6 +378,11 @@ export default function CalculadoraPage() {
                           €{item.amount.toLocaleString()}
                           {item.editable && <span className="text-[10px] ml-1 text-klar-gray-text">✏️</span>}
                         </button>
+                      )}
+                      {localCurrency !== 'EUR' && (
+                        <p className="text-[10px] text-klar-gray-text mt-0.5">
+                          {localSymbol}{Math.round(item.amount * selectedCountry.rate).toLocaleString()}
+                        </p>
                       )}
                     </div>
                   </div>
