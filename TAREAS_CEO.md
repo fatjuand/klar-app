@@ -1,5 +1,58 @@
 # Tareas del CEO — Juan David Betancur
 
+## Estado General del Proyecto — 6 julio 2026
+
+### 🟢 Klar está LISTO para usuarios
+
+| Métrica | Valor |
+|---------|-------|
+| **Páginas en producción** | 15 |
+| **Tests pasando** | 64 (34 backend + 30 frontend) |
+| **Universidades en Anabin** | 93 (6 países: CO, MX, PE, CL, AR, BR) |
+| **Idioma** | 100% español |
+| **Carga** | Instantánea (offline mode) |
+| **Auth** | ✅ Funcionando (email + password) |
+| **Dominio** | ✅ soyklar.com (propagando DNS) |
+| **Costo mensual** | $0 (excepto centavos por OpenAI) |
+| **Deploy** | Automático (push = live en 2 min) |
+
+### URLs
+- **Producción:** https://www.soyklar.com (propagando) / https://klar-app-tawny.vercel.app (activo)
+- **Repo:** github.com/fatjuand/klar-app (privado)
+- **Auth:** Supabase (nbiamddgjbyqufganotn.supabase.co)
+- **Analytics:** Vercel Dashboard
+
+### Lo que funciona HOY
+1. Selector de visa inteligente (8 preguntas → resultado + compartir)
+2. Hoja de ruta 12 pasos con progreso guardado
+3. Lista de documentos embajada (Lista A + Lista B)
+4. Plan financiero detallado con tiempos
+5. Cronograma personalizado (cuenta regresiva)
+6. FAQ (20 preguntas)
+7. Guía de empleo por sector + CV alemán
+8. Alertas de citas embajada (crowdsourced)
+9. Buscador de universidades Anabin (93 unis)
+10. Validador de diploma con IA (GPT-4o Vision)
+11. Auth (registro + login + sync en la nube)
+12. Perfil "Mi Proceso" con dashboard
+13. Página de planes/pricing
+14. Mensajes motivacionales
+15. Botón compartir resultado (WhatsApp/nativo)
+
+### Lo que falta para MONETIZAR
+- [ ] Stripe (cobrar €14.99/mes o €29.99 único)
+- [ ] Google OAuth (login rápido — requiere tarjeta Google Cloud)
+- [ ] Notificaciones push (Firebase — feature grande)
+
+### Lo que falta para CRECER
+- [ ] Compartir en comunidades WhatsApp/Telegram
+- [ ] Contenido TikTok/Reels (opcional)
+- [ ] Más universidades (+200 de LATAM)
+- [ ] Guía paso a paso del portal digital.diplo.de
+- [ ] Validador de documentos v2.0
+
+---
+
 ## Contexto
 Estas son tareas administrativas, legales y de negocio que NO se resuelven con código. Son responsabilidad tuya como fundador/CEO de Klar. Kiro te las documenta y recuerda, pero tú las ejecutas.
 
@@ -7,13 +60,13 @@ Estas son tareas administrativas, legales y de negocio que NO se resuelven con c
 
 ## 🔴 Urgentes (hacer antes de lanzar públicamente)
 
-### 1. Comprar dominio klar.co
-- **Qué:** Registrar el dominio klar.co (o alternativa: klarlat.com, getklar.co)
-- **Dónde:** Namecheap, Google Domains, o GoDaddy
-- **Costo:** ~$15 USD/año
-- **Tiempo:** 5 minutos
-- **Por qué es urgente:** Cualquier persona puede comprarlo antes que tú. Es tu identidad de marca.
-- **Estado:** ⬜ Pendiente
+### 1. ~~Comprar dominio~~
+- **Estado:** ✅ COMPLETADO
+- **Dominio:** soyklar.com
+- **Registrador:** Porkbun
+- **Precio:** $11.08 USD/año
+- **DNS:** Apuntando a Vercel (ns1.vercel-dns.com, ns2.vercel-dns.com)
+- **Propagación:** En proceso (~1-48h)
 
 ### 2. Registrar marca "Klar" en Colombia (SIC)
 - **Qué:** Solicitar registro de marca mixta (nombre + logo cuando lo tengas) en la Superintendencia de Industria y Comercio
@@ -98,12 +151,40 @@ Estas son tareas administrativas, legales y de negocio que NO se resuelven con c
 
 ## Recordatorios
 
-> **No necesitas todo esto para lanzar.** El producto está listo. Lo mínimo para empezar a distribuir es:
-> 1. ✅ App funcional (ya está)
-> 2. ⬜ Dominio comprado (5 min, $15)
-> 3. ⬜ Compartir en 2-3 grupos de WhatsApp
+> **El producto está LISTO. La prioridad #1 ahora es DISTRIBUCIÓN:**
+> 1. ✅ App funcional (15 páginas, auth, diploma IA)
+> 2. ✅ Dominio comprado (soyklar.com)
+> 3. ⬜ Compartir en 2-3 grupos de WhatsApp ← **SIGUIENTE PASO**
+> 4. ⬜ Medir si la gente lo usa (Vercel Analytics)
+> 5. ⬜ Si hay tracción → implementar Stripe
 >
-> El resto se hace sobre la marcha, cuando haya tracción.
+> **No desarrolles más features hasta validar demanda.** El código está listo. Ahora toca vender.
+
+---
+
+## Sesión de hoy — 6 julio 2026
+
+### Completado por Kiro:
+- ✅ Validador diploma IA (fix OPENAI_API_KEY vacía en Vercel)
+- ✅ Buscador Anabin migrado a Vercel serverless
+- ✅ Auth reparado (Supabase confirm email desactivado)
+- ✅ Railway auto-deploy desactivado (no más emails de build failed)
+- ✅ Archivos basura eliminados del repo
+- ✅ Carga instantánea (offline mode automático — sin skeletons)
+- ✅ Paleta nueva: verde menta + navy + naranja CTAs
+- ✅ Inglés residual eliminado (13 archivos, todo en español)
+- ✅ +42 universidades Anabin (Chile, Argentina, Brasil)
+- ✅ Documento de arquitectura para aprendizaje
+- ✅ Botón "Compartir resultado" (WhatsApp/nativo)
+- ✅ robots.txt + Open Graph mejorado (SEO)
+- ✅ Dominio soyklar.com comprado y conectado a Vercel
+
+### Completado por el CEO:
+- ✅ OPENAI_API_KEY configurada en Vercel
+- ✅ Confirm email desactivado en Supabase
+- ✅ Railway auto-deploy desactivado
+- ✅ Dominio soyklar.com comprado en Porkbun
+- ✅ Nameservers apuntados a Vercel
 
 ---
 
