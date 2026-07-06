@@ -17,20 +17,24 @@ export default function AnabinPage() {
   const [results, setResults] = useState<UniversityResult[]>([])
   const [searched, setSearched] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const handleSearch = async () => {
     if (query.length < 2) return
     setLoading(true)
     setSearched(true)
+    setError(null)
 
     try {
       const res = await fetch(`/api/anabin/search?q=${encodeURIComponent(query)}`)
       if (res.ok) {
         const data = await res.json()
         setResults(data.results)
+      } else {
+        setError('Error al buscar. Intenta de nuevo.')
       }
     } catch {
-      console.error('Error searching')
+      setError('No se pudo conectar. Verifica tu conexión e intenta de nuevo.')
     } finally {
       setLoading(false)
     }
@@ -78,7 +82,13 @@ export default function AnabinPage() {
         </p>
 
         {/* Results */}
-        {searched && !loading && (
+        {error && (
+          <div className="border border-critical/20 bg-critical/5 rounded-klar p-4 mb-4">
+            <p className="text-sm text-critical">{error}</p>
+          </div>
+        )}
+
+        {searched && !loading && !error && (
           <div>
             {results.length === 0 ? (
               <div className="border border-klar-sand/50 rounded-klar p-6 text-center">
@@ -143,6 +153,13 @@ export default function AnabinPage() {
           Información de referencia basada en anabin.kmk.org.
           <br />Verifica siempre en la fuente oficial antes de tomar decisiones.
         </p>
+
+        {/* CTA to diploma validator */}
+        <div className="mt-6 text-center">
+          <Link href="/validar-diploma" className="text-sm text-klar-orange font-medium hover:underline">
+            ¿Tienes foto de tu diploma? Valídalo con IA →
+          </Link>
+        </div>
       </div>
     </main>
   )

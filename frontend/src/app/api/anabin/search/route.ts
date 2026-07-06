@@ -1,0 +1,71 @@
+import { NextRequest, NextResponse } from 'next/server'
+
+import universitiesCO from '@/data/anabin/universities_colombia.json'
+import universitiesMX from '@/data/anabin/universities_mx.json'
+import universitiesPE from '@/data/anabin/universities_pe.json'
+
+const allUniversities = [
+  ...universitiesCO.universities.map(u => ({ ...u, country_code: 'CO' })),
+  ...universitiesMX.universities.map(u => ({ ...u, country_code: 'MX' })),
+  ...universitiesPE.universities.map(u => ({ ...u, country_code: 'PE' })),
+]
+
+export async function GET(request: NextRequest) {
+  const { searchParams } = new URL(request.url)
+  const query = searchParams.get('q')?.trim() || ''
+  const country = searchParams.get('country')?.trim().toUpperCase() || null
+
+  if (query.length < 2) {
+    return NextResponse.json({
+      query,
+      country,
+      total: 0,
+      results: [],
+      disclaimer: 'Información de referencia basada en anabin.kmk.org. Verifica siempre en la fuente oficial.',
+    })
+  }
+
+  const queryLower = query.toLowerCase()
+
+  let filtered = allUniversities
+
+  // Filter by country if provided
+  if (country) {
+    filtered = filtered.filter(u => u.country_code === country)
+  }
+
+  // Search by name or city
+  let results = filtered.filter(uni => {
+    const nameLower = uni.name.toLowerCase()
+    const cityLower = (uni.city || '').toLowerCase()
+    return nameLower.includes(queryLower) || cityLower.includes(queryLower)
+  })
+
+  // Fuzzy fallback: match by individual words
+  if (results.length === 0) {
+    const queryWords = queryLower.split(/\s+/).filter(w => w.length > 3)
+    results = filtered.filter(uni => {
+      const nameLower = uni.name.toLowerCase()
+      return queryWords.some(word => nameLower.includes(word))
+    })
+  }
+
+  // Sort: exact prefix matches first, then by status (H+ > H+/- > H-)
+  const statusOrder: Record<string, number> = { 'H+': 0, 'H+/-': 1, 'H-': 2 }
+  results.sort((a, b) => {
+    const aExact = a.name.toLowerCase().startsWith(queryLower) ? 0 : 1
+    const bExact = b.name.toLowerCase().startsWith(queryLower) ? 0 : 1
+    if (aExact !== bExact) return aExact - bExact
+    return (statusOrder[a.status] ?? 3) - (statusOrder[b.status] ?? 3)
+  })
+
+  const limited = results.slice(0, 10)
+
+  return NextResponse.json({
+    query,
+    country,
+    total: limited.length,
+    results: limited,
+    disclaimer: 'Información de referencia basada en anabin.kmk.org. Verifica siempre en la fuente oficial.',
+  })
+}
