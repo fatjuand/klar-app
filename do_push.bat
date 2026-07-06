@@ -1,6 +1,5 @@
 @echo off
 cd /d C:\Users\Administrator\Projects\ExpatFinanceApp
 git add -A
-git commit -m "fix: simplify Railway — single requirements.txt + Procfile"
+git commit -m "fix: add Dockerfile for Railway — bypass mise attestation bug"
 git push
-del do_push.bat
