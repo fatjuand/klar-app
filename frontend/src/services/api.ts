@@ -21,15 +21,18 @@ import {
  *
  * NEXT_PUBLIC_API_URL must be set in Vercel env vars to the Railway URL.
  * e.g. https://klar-app-production-f43c.up.railway.app
+ *
+ * Set NEXT_PUBLIC_OFFLINE_MODE=true to skip all API calls and use bundled data.
  */
 const RAILWAY_URL = process.env.NEXT_PUBLIC_API_URL || ''
 const IS_PRODUCTION = RAILWAY_URL.includes('railway.app') || RAILWAY_URL.includes('https://')
+const OFFLINE_MODE = process.env.NEXT_PUBLIC_OFFLINE_MODE === 'true'
 
 // In production: call backend directly. In dev: use the proxy rewrite.
 const API_BASE = IS_PRODUCTION ? `${RAILWAY_URL}/api` : '/api'
 
-/** Timeout in ms — short enough to fail fast, long enough for cold starts */
-const API_TIMEOUT = 6000
+/** Timeout in ms — short enough to fail fast */
+const API_TIMEOUT = 4000
 
 async function fetchApi<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const controller = new AbortController()
@@ -74,12 +77,16 @@ async function fetchWithRetry<T>(endpoint: string, options?: RequestInit): Promi
 
 /**
  * Fetch with fallback — tries backend, falls back to static data on failure.
+ * In offline mode, skips API call entirely for instant loading.
  */
 async function fetchWithFallback<T>(
   endpoint: string,
   fallbackData: T,
   options?: RequestInit
 ): Promise<T> {
+  if (OFFLINE_MODE) {
+    return fallbackData
+  }
   try {
     return await fetchWithRetry<T>(endpoint, options)
   } catch {
