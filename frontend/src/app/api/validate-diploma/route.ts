@@ -24,9 +24,12 @@ export async function POST(request: NextRequest) {
 
     const apiKey = process.env.OPENAI_API_KEY
     if (!apiKey) {
+      // Debug: check which env vars are available (only show key names, not values)
+      const envKeys = Object.keys(process.env).filter(k => k.includes('OPENAI') || k.includes('API')).join(', ')
       return NextResponse.json({
         success: false,
         error: 'El servicio de validación no está configurado. Contacta al administrador.',
+        debug: `Available env keys matching OPENAI|API: [${envKeys}]`,
       })
     }
 
