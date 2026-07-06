@@ -3,8 +3,15 @@
 import { useState } from 'react'
 import Link from 'next/link'
 
+const VISA_TYPES = [
+  { id: 'chancenkarte', name: 'Chancenkarte', icon: '🎯', desc: 'Buscar empleo en Alemania' },
+  { id: 'bluecard', name: 'Blue Card EU', icon: '💼', desc: 'Ya tienes oferta de trabajo calificado' },
+  { id: 'work', name: 'Visa de trabajo', icon: '🔧', desc: 'Contrato de trabajo (no Blue Card)' },
+  { id: 'study', name: 'Visa de estudio', icon: '🎓', desc: 'Estudiar en universidad alemana' },
+  { id: 'freelance', name: 'Visa freelance', icon: '🧑‍💻', desc: 'Trabajar independiente en Alemania' },
+]
+
 const CITIES = [
-  // Top ciudades para migrantes latinos
   { id: 'berlin', name: 'Berlín', rent: 800 },
   { id: 'munich', name: 'Múnich', rent: 1200 },
   { id: 'frankfurt', name: 'Frankfurt', rent: 900 },
@@ -38,7 +45,6 @@ const CITIES = [
 ]
 
 const COUNTRIES = [
-  // Latinoamérica
   { id: 'CO', name: 'Colombia', flight: 800, currency: 'COP', symbol: '$', rate: 4200 },
   { id: 'MX', name: 'México', flight: 900, currency: 'MXN', symbol: '$', rate: 19 },
   { id: 'PE', name: 'Perú', flight: 850, currency: 'PEN', symbol: 'S/', rate: 4.1 },
@@ -57,9 +63,7 @@ const COUNTRIES = [
   { id: 'HN', name: 'Honduras', flight: 900, currency: 'HNL', symbol: 'L', rate: 27 },
   { id: 'SV', name: 'El Salvador', flight: 900, currency: 'USD', symbol: '$', rate: 1.1 },
   { id: 'CU', name: 'Cuba', flight: 800, currency: 'USD', symbol: '$', rate: 1.1 },
-  // España (latinos en España que quieren ir a Alemania)
   { id: 'ES', name: 'España', flight: 150, currency: 'EUR', symbol: '€', rate: 1 },
-  // Otro
   { id: 'OTHER', name: 'Otro país', flight: 900, currency: 'USD', symbol: '$', rate: 1.1 },
 ]
 
@@ -75,9 +79,10 @@ interface CalcItem {
 }
 
 export default function CalculadoraPage() {
-  const [duration, setDuration] = useState<6 | 12>(6)
+  const [visaType, setVisaType] = useState('chancenkarte')
+  const [duration, setDuration] = useState<number>(6)
   const [country, setCountry] = useState('CO')
-  const [city, setCity] = useState('dresden')
+  const [city, setCity] = useState('berlin')
   const [numTranslations, setNumTranslations] = useState(3)
   const [hasInsurance, setHasInsurance] = useState(false)
   const [result, setResult] = useState<CalcItem[] | null>(null)
@@ -86,77 +91,105 @@ export default function CalculadoraPage() {
   const calculate = () => {
     const selectedCity = CITIES.find(c => c.id === city)!
     const selectedCountry = COUNTRIES.find(c => c.id === country)!
-
-    const blockedAccount = duration === 6 ? 5952 : 11904
     const rent = selectedCity.rent
     const flight = selectedCountry.flight
     const translations = numTranslations * 80
     const apostilles = numTranslations * 50
     const insurance = hasInsurance ? 0 : 120
 
-    const items: CalcItem[] = [
-      {
+    const items: CalcItem[] = []
+
+    // Blocked account — depends on visa type
+    if (visaType === 'chancenkarte' || visaType === 'study') {
+      const blocked = 992 * duration
+      items.push({
         id: 'blocked',
         name: `Cuenta bloqueada (${duration} meses)`,
-        amount: blockedAccount,
-        note: `Se libera a €992/mes al llegar. Este dinero NO se pierde.`,
+        amount: blocked,
+        note: `€992/mes × ${duration} meses. Se libera mensualmente al llegar.`,
         source: 'Make it in Germany (gobierno alemán)',
         sourceUrl: 'https://www.make-it-in-germany.com/en/visa-residence/types/chance-card',
         editable: false,
         lastVerified: '2026-07-06',
-      },
-      {
-        id: 'flight',
-        name: `Vuelo desde ${selectedCountry.name}`,
-        amount: flight,
-        note: 'Comprar SOLO después de tener visa aprobada',
-        source: 'Promedio Skyscanner/Google Flights',
-        sourceUrl: 'https://www.skyscanner.com',
-        editable: true,
-        lastVerified: '2026-07-06',
-      },
-      {
-        id: 'rent',
-        name: `Alojamiento en ${selectedCity.name} (1er mes)`,
-        amount: rent,
-        note: 'Alojamiento temporal — confirmar Wohnungsgeberbestätigung',
-        source: 'Promedio Wunderflats / HousingAnywhere',
-        sourceUrl: 'https://www.wunderflats.com',
-        editable: true,
-        lastVerified: '2026-07-06',
-      },
-      {
-        id: 'translations',
-        name: `Traducciones juradas (${numTranslations} docs)`,
-        amount: translations,
-        note: '~€80 por documento (promedio traductores jurados)',
-        source: 'Rango de mercado traductores certificados',
-        sourceUrl: 'https://www.proz.com',
-        editable: true,
-        lastVerified: '2026-07-06',
-      },
-      {
-        id: 'apostilles',
-        name: `Apostillas (${numTranslations} docs)`,
-        amount: apostilles,
-        note: '~€50 por documento',
-        source: selectedCountry.id === 'CO' ? 'Cancillería Colombia' : 'Cancillería / SRE',
-        sourceUrl: selectedCountry.id === 'CO' ? 'https://www.cancilleria.gov.co/apostilla' : 'https://www.gob.mx/sre',
-        editable: true,
-        lastVerified: '2026-07-06',
-      },
-      {
-        id: 'visa_fee',
-        name: 'Tasa de visa (embajada)',
-        amount: 75,
-        note: 'Se paga el día de la cita — generalmente en efectivo',
-        source: 'Embajada Alemana',
-        sourceUrl: selectedCountry.id === 'CO' ? 'https://bogota.diplo.de' : 'https://mexiko.diplo.de',
-        editable: false,
-        lastVerified: '2026-07-06',
-      },
-    ]
+      })
+    }
 
+    // Freelance — proof of income
+    if (visaType === 'freelance') {
+      items.push({
+        id: 'proof_income',
+        name: 'Demostración de ingresos (ahorro recomendado)',
+        amount: 5000,
+        note: 'Debes demostrar que puedes mantenerte. Extractos bancarios o contratos con clientes.',
+        source: 'Ausländerbehörde — requisito variable por ciudad',
+        sourceUrl: 'https://www.make-it-in-germany.com/en/visa-residence/types/self-employment',
+        editable: true,
+        lastVerified: '2026-07-06',
+      })
+    }
+
+    // Flight
+    items.push({
+      id: 'flight',
+      name: `Vuelo desde ${selectedCountry.name}`,
+      amount: flight,
+      note: 'Comprar SOLO después de tener visa aprobada',
+      source: 'Promedio Skyscanner/Google Flights',
+      sourceUrl: 'https://www.skyscanner.com',
+      editable: true,
+      lastVerified: '2026-07-06',
+    })
+
+    // Rent
+    items.push({
+      id: 'rent',
+      name: `Alojamiento en ${selectedCity.name} (1er mes)`,
+      amount: rent,
+      note: 'Alojamiento temporal — confirmar Wohnungsgeberbestätigung',
+      source: 'Promedio Wunderflats / HousingAnywhere',
+      sourceUrl: 'https://www.wunderflats.com',
+      editable: true,
+      lastVerified: '2026-07-06',
+    })
+
+    // Translations
+    items.push({
+      id: 'translations',
+      name: `Traducciones juradas (${numTranslations} docs)`,
+      amount: translations,
+      note: '~€80 por documento (promedio traductores jurados)',
+      source: 'Rango de mercado traductores certificados',
+      sourceUrl: 'https://www.proz.com',
+      editable: true,
+      lastVerified: '2026-07-06',
+    })
+
+    // Apostilles
+    items.push({
+      id: 'apostilles',
+      name: `Apostillas (${numTranslations} docs)`,
+      amount: apostilles,
+      note: '~€50 por documento',
+      source: selectedCountry.id === 'CO' ? 'Cancillería Colombia' : 'Cancillería / SRE',
+      sourceUrl: selectedCountry.id === 'CO' ? 'https://www.cancilleria.gov.co/apostilla' : 'https://www.gob.mx/sre',
+      editable: true,
+      lastVerified: '2026-07-06',
+    })
+
+    // Visa fee
+    const visaFee = visaType === 'study' ? 75 : visaType === 'bluecard' ? 75 : 75
+    items.push({
+      id: 'visa_fee',
+      name: 'Tasa de visa (embajada)',
+      amount: visaFee,
+      note: 'Se paga el día de la cita — generalmente en efectivo',
+      source: 'Embajada Alemana',
+      sourceUrl: selectedCountry.id === 'CO' ? 'https://bogota.diplo.de' : 'https://mexiko.diplo.de',
+      editable: false,
+      lastVerified: '2026-07-06',
+    })
+
+    // Insurance
     if (!hasInsurance) {
       items.push({
         id: 'insurance',
@@ -170,6 +203,21 @@ export default function CalculadoraPage() {
       })
     }
 
+    // Study — semester fee
+    if (visaType === 'study') {
+      items.push({
+        id: 'semester_fee',
+        name: 'Matrícula semestral (Semesterbeitrag)',
+        amount: 350,
+        note: 'La mayoría de universidades públicas no cobran matrícula, solo Semesterbeitrag (€150-400)',
+        source: 'DAAD / Universidades públicas alemanas',
+        sourceUrl: 'https://www.daad.de/en/study-and-research-in-germany/plan-your-studies/costs-of-education/',
+        editable: true,
+        lastVerified: '2026-07-06',
+      })
+    }
+
+    // Emergency reserve
     items.push({
       id: 'emergency',
       name: 'Reserva de emergencia',
@@ -191,11 +239,23 @@ export default function CalculadoraPage() {
   }
 
   const total = result?.reduce((sum, item) => sum + item.amount, 0) ?? 0
-  const blockedAmount = duration === 6 ? 5952 : 11904
   const selectedCountry = COUNTRIES.find(c => c.id === country)!
   const localTotal = Math.round(total * selectedCountry.rate)
   const localSymbol = selectedCountry.symbol
   const localCurrency = selectedCountry.currency
+  const blockedItem = result?.find(i => i.id === 'blocked')
+
+  // Duration options per visa type
+  const getDurationOptions = () => {
+    switch (visaType) {
+      case 'chancenkarte': return [6, 12]
+      case 'study': return [12, 24]
+      case 'freelance': return [12, 24, 36]
+      default: return []
+    }
+  }
+  const durationOptions = getDurationOptions()
+  const needsDuration = durationOptions.length > 0
 
   return (
     <main className="min-h-screen px-6 py-12">
@@ -208,41 +268,71 @@ export default function CalculadoraPage() {
           Calculadora de gastos
         </h1>
         <p className="text-klar-gray-text mb-8">
-          Calcula exactamente cuánto dinero necesitas para TU caso. Cada dato tiene fuente verificable.
+          Calcula exactamente cuánto dinero necesitas según tu tipo de visa, país y ciudad. Cada dato tiene fuente verificable.
         </p>
 
         {/* Form */}
         <div className="space-y-6 mb-8">
-          {/* Duration */}
+          {/* Visa Type */}
           <div>
             <label className="block text-sm font-medium text-klar-blue mb-2">
-              ¿Cuánto tiempo quieres la visa?
+              ¿Qué tipo de visa buscas?
             </label>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                onClick={() => setDuration(6)}
-                className={`p-4 rounded-klar border text-center transition-colors ${
-                  duration === 6
-                    ? 'border-klar-orange bg-klar-orange/5 text-klar-blue font-medium'
-                    : 'border-klar-sand/50 text-klar-gray-text hover:border-klar-sand'
-                }`}
-              >
-                <p className="font-semibold">6 meses</p>
-                <p className="text-xs mt-1">€5.952 bloqueados</p>
-              </button>
-              <button
-                onClick={() => setDuration(12)}
-                className={`p-4 rounded-klar border text-center transition-colors ${
-                  duration === 12
-                    ? 'border-klar-orange bg-klar-orange/5 text-klar-blue font-medium'
-                    : 'border-klar-sand/50 text-klar-gray-text hover:border-klar-sand'
-                }`}
-              >
-                <p className="font-semibold">12 meses</p>
-                <p className="text-xs mt-1">€11.904 bloqueados</p>
-              </button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {VISA_TYPES.map(v => (
+                <button
+                  key={v.id}
+                  onClick={() => { setVisaType(v.id); setResult(null) }}
+                  className={`p-3 rounded-klar border text-left transition-colors ${
+                    visaType === v.id
+                      ? 'border-klar-orange bg-klar-orange/5'
+                      : 'border-klar-sand/50 hover:border-klar-sand'
+                  }`}
+                >
+                  <p className="font-medium text-sm text-klar-blue">{v.icon} {v.name}</p>
+                  <p className="text-xs text-klar-gray-text">{v.desc}</p>
+                </button>
+              ))}
             </div>
           </div>
+
+          {/* Duration — only for visas that need blocked account */}
+          {needsDuration && (
+            <div>
+              <label className="block text-sm font-medium text-klar-blue mb-2">
+                ¿Cuánto tiempo?
+              </label>
+              <div className={`grid gap-3 ${durationOptions.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
+                {durationOptions.map(d => (
+                  <button
+                    key={d}
+                    onClick={() => setDuration(d)}
+                    className={`p-3 rounded-klar border text-center transition-colors ${
+                      duration === d
+                        ? 'border-klar-orange bg-klar-orange/5 text-klar-blue font-medium'
+                        : 'border-klar-sand/50 text-klar-gray-text hover:border-klar-sand'
+                    }`}
+                  >
+                    <p className="font-semibold text-sm">{d} meses</p>
+                    {(visaType === 'chancenkarte' || visaType === 'study') && (
+                      <p className="text-xs mt-0.5">€{(992 * d).toLocaleString()} bloq.</p>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Blue Card / Work visa info */}
+          {(visaType === 'bluecard' || visaType === 'work') && (
+            <div className="bg-klar-gray-bg border border-klar-sand/30 rounded-klar p-3">
+              <p className="text-xs text-klar-gray-text">
+                {visaType === 'bluecard'
+                  ? '💡 La Blue Card EU no requiere cuenta bloqueada. Tu contrato de trabajo demuestra que puedes mantenerte. Salario mínimo requerido: €45.300/año (2026).'
+                  : '💡 La visa de trabajo no requiere cuenta bloqueada. Tu contrato es suficiente como prueba de manutención.'}
+              </p>
+            </div>
+          )}
 
           {/* Country */}
           <div>
@@ -324,19 +414,21 @@ export default function CalculadoraPage() {
           <div className="border-t border-klar-sand/30 pt-8">
             {/* Total */}
             <div className="bg-klar-blue rounded-klar p-6 text-white mb-6">
-              <p className="text-sm opacity-80 mb-1">Tu presupuesto total</p>
+              <p className="text-sm opacity-80 mb-1">Tu presupuesto total — {VISA_TYPES.find(v => v.id === visaType)?.name}</p>
               <p className="text-4xl font-bold">€{total.toLocaleString()}</p>
               {localCurrency !== 'EUR' && (
                 <p className="text-xl font-semibold opacity-90 mt-1">
                   ≈ {localSymbol}{localTotal.toLocaleString()} {localCurrency}
                 </p>
               )}
-              <p className="text-sm opacity-70 mt-2">
-                De los cuales €{blockedAmount.toLocaleString()} se te devuelven mensualmente al llegar
-              </p>
+              {blockedItem && (
+                <p className="text-sm opacity-70 mt-2">
+                  De los cuales €{blockedItem.amount.toLocaleString()} se te devuelven mensualmente al llegar
+                </p>
+              )}
               {localCurrency !== 'EUR' && (
                 <p className="text-xs opacity-50 mt-1">
-                  Tasa de referencia: 1 EUR = {localSymbol}{selectedCountry.rate.toLocaleString()} {localCurrency}
+                  Tasa referencia: 1 EUR = {localSymbol}{selectedCountry.rate.toLocaleString()} {localCurrency}
                 </p>
               )}
             </div>
@@ -386,17 +478,10 @@ export default function CalculadoraPage() {
                       )}
                     </div>
                   </div>
-
-                  {/* Source */}
                   <div className="mt-2 flex items-center gap-2">
                     <span className="text-[10px] text-klar-gray-text">Fuente:</span>
                     {item.sourceUrl ? (
-                      <a
-                        href={item.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[10px] text-klar-mint-strong hover:underline"
-                      >
+                      <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[10px] text-klar-mint-strong hover:underline">
                         {item.source} ↗
                       </a>
                     ) : (
@@ -409,24 +494,26 @@ export default function CalculadoraPage() {
             </div>
 
             {/* Real cost insight */}
-            <div className="bg-klar-gray-bg rounded-klar p-4 mb-6">
-              <p className="text-sm text-klar-blue font-medium mb-2">💡 Lo que realmente "gastas":</p>
-              <p className="text-xs text-klar-gray-text leading-relaxed">
-                La cuenta bloqueada (€{blockedAmount.toLocaleString()}) NO es un gasto — es TU dinero que se libera a €992/mes al llegar a Alemania.
-                Tu inversión real no recuperable es <strong className="text-klar-blue">€{(total - blockedAmount).toLocaleString()}</strong> (visa, vuelo, traducciones, alojamiento).
-              </p>
-            </div>
+            {blockedItem && (
+              <div className="bg-klar-gray-bg rounded-klar p-4 mb-6">
+                <p className="text-sm text-klar-blue font-medium mb-2">💡 Lo que realmente "gastas":</p>
+                <p className="text-xs text-klar-gray-text leading-relaxed">
+                  La cuenta bloqueada (€{blockedItem.amount.toLocaleString()}) NO es un gasto — es TU dinero que se libera a €992/mes al llegar.
+                  Tu inversión real no recuperable es <strong className="text-klar-blue">€{(total - blockedItem.amount).toLocaleString()}</strong>.
+                </p>
+              </div>
+            )}
 
             {/* Share */}
             <button
               onClick={() => {
-                const text = `💰 Calculé que necesito €${total.toLocaleString()} para migrar a Alemania con la Chancenkarte (${duration} meses). De eso, €${blockedAmount.toLocaleString()} se devuelven. Calcula el tuyo →`
+                const visaName = VISA_TYPES.find(v => v.id === visaType)?.name
+                const text = `💰 Calculé que necesito €${total.toLocaleString()} para ir a Alemania con ${visaName}. ${blockedItem ? `De eso, €${blockedItem.amount.toLocaleString()} se devuelven. ` : ''}Calcula el tuyo →`
                 const url = window.location.origin + '/calculadora'
                 if (navigator.share) {
                   navigator.share({ title: 'Klar — Calculadora de gastos', text, url })
                 } else {
-                  const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`
-                  window.open(whatsappUrl, '_blank')
+                  window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, '_blank')
                 }
               }}
               className="w-full text-center text-sm text-klar-mint-strong font-medium hover:text-success py-2"
