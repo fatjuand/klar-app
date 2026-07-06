@@ -24,20 +24,9 @@ export async function POST(request: NextRequest) {
 
     const apiKey = process.env.OPENAI_API_KEY?.trim()
     if (!apiKey) {
-      // Diagnostic: show what's happening with the env var
-      const rawKey = process.env.OPENAI_API_KEY
-      const envKeys = Object.keys(process.env).filter(k => k.includes('OPENAI') || k.includes('openai'))
       return NextResponse.json({
         success: false,
         error: 'El servicio de validación no está configurado. Contacta al administrador.',
-        debug: {
-          has_raw_key: rawKey !== undefined,
-          raw_key_length: rawKey?.length ?? 0,
-          raw_key_type: typeof rawKey,
-          trimmed_length: rawKey?.trim().length ?? 0,
-          first_chars: rawKey?.substring(0, 5) ?? 'undefined',
-          matching_env_keys: envKeys,
-        }
       })
     }
 
