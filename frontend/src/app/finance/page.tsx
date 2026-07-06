@@ -28,9 +28,9 @@ export default function FinancePage() {
     return (
       <main className="min-h-screen px-6 py-12">
         <div className="max-w-2xl mx-auto">
-          <div className="h-4 w-16 bg-gray-200 rounded animate-pulse mb-6" />
-          <div className="h-8 w-72 bg-gray-200 rounded animate-pulse mb-2" />
-          <div className="h-4 w-80 bg-gray-200 rounded animate-pulse mb-8" />
+          <div className="h-4 w-16 bg-klar-sand/50 rounded animate-pulse mb-6" />
+          <div className="h-8 w-72 bg-klar-sand/50 rounded animate-pulse mb-2" />
+          <div className="h-4 w-80 bg-klar-sand/50 rounded animate-pulse mb-8" />
           <SkeletonFinance />
         </div>
       </main>
@@ -102,12 +102,12 @@ export default function FinancePage() {
           <h2 className="text-lg font-semibold text-klar-blue mb-4">
             ¿Cuándo necesitas cada monto?
           </h2>
-          <div className="border border-gray-200 rounded-klar overflow-hidden">
+          <div className="border border-klar-sand/50 rounded-klar overflow-hidden">
             {plan.timeline.map((step, i) => (
               <div
                 key={i}
                 className={`flex items-start gap-4 p-4 ${
-                  i < plan.timeline.length - 1 ? 'border-b border-gray-100' : ''
+                  i < plan.timeline.length - 1 ? 'border-b border-klar-sand/30' : ''
                 }`}
               >
                 <div className="w-2 h-2 rounded-full bg-klar-orange mt-2 flex-shrink-0" />
@@ -139,7 +139,7 @@ function FinanceItemCard({ item }: { item: { concept: string; name: string; amou
   const [expanded, setExpanded] = useState(false)
 
   return (
-    <div className="border border-gray-200 rounded-klar p-4">
+    <div className="border border-klar-sand/50 rounded-klar p-4">
       <div className="flex items-center justify-between">
         <div>
           <p className="font-medium text-sm text-klar-blue">{item.name}</p>

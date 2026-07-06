@@ -160,7 +160,7 @@ export default function EmpleoPage() {
         </p>
 
         {/* Tabs */}
-        <div className="flex border-b border-gray-200 mb-8">
+        <div className="flex border-b border-klar-sand/50 mb-8">
           <button
             onClick={() => setActiveTab('sectors')}
             className={`flex-1 py-3 text-sm font-medium text-center border-b-2 transition-colors ${
@@ -220,7 +220,7 @@ export default function EmpleoPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {CV_TIPS.map((tip) => (
-                <div key={tip.title} className="border border-gray-200 rounded-klar p-4">
+                <div key={tip.title} className="border border-klar-sand/50 rounded-klar p-4">
                   <span className="text-2xl">{tip.icon}</span>
                   <h3 className="font-medium text-klar-blue mt-2 text-sm">{tip.title}</h3>
                   <p className="text-xs text-klar-gray-text mt-1">{tip.description}</p>
@@ -248,7 +248,7 @@ export default function EmpleoPage() {
               El &quot;ratio&quot; indica qué tan bien se vive con ese salario en esa ciudad.
             </p>
 
-            <div className="border border-gray-200 rounded-klar overflow-hidden">
+            <div className="border border-klar-sand/50 rounded-klar overflow-hidden">
               {/* Header */}
               <div className="grid grid-cols-4 gap-2 p-3 bg-klar-gray-bg text-xs font-semibold text-klar-blue">
                 <span>Ciudad</span>
@@ -261,7 +261,7 @@ export default function EmpleoPage() {
                 <div
                   key={city.city}
                   className={`grid grid-cols-4 gap-2 p-3 text-sm ${
-                    i < SALARY_DATA.length - 1 ? 'border-b border-gray-100' : ''
+                    i < SALARY_DATA.length - 1 ? 'border-b border-klar-sand/30' : ''
                   }`}
                 >
                   <span className="font-medium text-klar-blue">{city.city}</span>
@@ -302,10 +302,10 @@ function SectorCard({
   onToggle: () => void
 }) {
   return (
-    <div className="border border-gray-200 rounded-klar overflow-hidden">
+    <div className="border border-klar-sand/50 rounded-klar overflow-hidden">
       <button
         onClick={onToggle}
-        className="w-full p-4 flex items-center justify-between hover:bg-gray-50 transition-colors"
+        className="w-full p-4 flex items-center justify-between hover:bg-klar-sand/20 transition-colors"
       >
         <div className="flex items-center gap-3">
           <span className="text-2xl">{sector.icon}</span>
@@ -324,7 +324,7 @@ function SectorCard({
       </button>
 
       {isExpanded && (
-        <div className="px-4 pb-4 border-t border-gray-100 pt-3">
+        <div className="px-4 pb-4 border-t border-klar-sand/30 pt-3">
           {/* Platforms */}
           <div className="mb-4">
             <p className="text-xs font-semibold text-klar-blue uppercase mb-2">Plataformas de empleo:</p>

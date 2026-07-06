@@ -22,7 +22,7 @@ export default function Navbar() {
   const { user, signOut, loading, isConfigured } = useAuth()
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
+    <nav className="sticky top-0 z-50 bg-klar-cream/95 backdrop-blur-sm border-b border-klar-sand/50">
       <div className="max-w-4xl mx-auto flex items-center justify-between px-6 py-3">
         <Link href="/" className="text-xl font-bold text-klar-blue">
           Klar
@@ -104,7 +104,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-gray-100 bg-white px-6 py-4 space-y-2">
+        <div className="md:hidden border-t border-klar-sand/50 bg-klar-cream px-6 py-4 space-y-2">
           {NAV_ITEMS.map((item) => {
             const isActive = pathname === item.href
             return (

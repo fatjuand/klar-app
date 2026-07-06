@@ -62,7 +62,7 @@ export default function AnabinPage() {
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Escribe el nombre de tu universidad..."
-            className="flex-1 px-4 py-3 border border-gray-200 rounded-klar focus:outline-none focus:border-klar-orange text-sm"
+            className="flex-1 px-4 py-3 border border-klar-sand/50 rounded-klar focus:outline-none focus:border-klar-orange text-sm"
           />
           <button
             onClick={handleSearch}
@@ -81,7 +81,7 @@ export default function AnabinPage() {
         {searched && !loading && (
           <div>
             {results.length === 0 ? (
-              <div className="border border-gray-200 rounded-klar p-6 text-center">
+              <div className="border border-klar-sand/50 rounded-klar p-6 text-center">
                 <p className="text-klar-gray-text mb-3">
                   No encontramos &quot;{query}&quot; en nuestra base de datos.
                 </p>
@@ -161,7 +161,7 @@ function UniversityCard({ university }: { university: UniversityResult }) {
   }
 
   return (
-    <div className={`border rounded-klar p-4 ${statusColors[university.status as keyof typeof statusColors] || 'border-gray-200'}`}>
+    <div className={`border rounded-klar p-4 ${statusColors[university.status as keyof typeof statusColors] || 'border-klar-sand/50'}`}>
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="font-medium text-klar-blue">{university.name}</p>

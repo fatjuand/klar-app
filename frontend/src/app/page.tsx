@@ -3,32 +3,39 @@ import Link from 'next/link'
 export default function LandingPage() {
   return (
     <main className="min-h-screen">
-      {/* Hero Section */}
-      <section className="flex flex-col items-center justify-center min-h-[70vh] md:min-h-[80vh] px-6 text-center">
-        <h1 className="text-4xl md:text-5xl font-bold text-klar-blue mb-4">
+      {/* Hero Section — warm, inviting, personal */}
+      <section className="flex flex-col items-center justify-center min-h-[70vh] md:min-h-[80vh] px-6 text-center relative overflow-hidden">
+        {/* Subtle warm gradient background */}
+        <div className="absolute inset-0 bg-gradient-to-b from-klar-cream via-white to-klar-sand/20 -z-10" />
+        
+        <p className="text-sm font-medium text-klar-orange mb-4 tracking-wide uppercase">
+          Para latinos que migran a Alemania
+        </p>
+        <h1 className="text-4xl md:text-6xl font-bold text-klar-blue mb-4">
           Klar
         </h1>
-        <p className="text-xl md:text-2xl text-klar-blue/80 mb-2">
+        <p className="text-xl md:text-2xl text-klar-blue/80 mb-2 max-w-lg">
           Migra a Alemania sin sorpresas.
         </p>
-        <p className="text-base md:text-lg text-klar-gray-text mb-10 md:mb-12">
+        <p className="text-base md:text-lg text-klar-gray-text mb-10 md:mb-12 italic">
           Cada paso, bien hecho.
         </p>
 
         <Link
           href="/visa-selector"
-          className="bg-klar-orange text-white font-semibold px-6 md:px-8 py-3 md:py-4 rounded-lg text-base md:text-lg hover:bg-orange-600 transition-colors shadow-lg shadow-orange-200"
+          className="bg-klar-orange text-white font-semibold px-8 md:px-10 py-4 md:py-5 rounded-full text-base md:text-lg hover:bg-klar-orange-light hover:scale-105 transition-all shadow-lg shadow-orange-200/50"
         >
           Descubrir mi visa ideal — Gratis
         </Link>
 
-        <p className="mt-6 text-xs text-klar-gray-text">
-          Basado en fuentes oficiales del gobierno alemán. Sin costo.
+        <p className="mt-8 text-xs text-klar-gray-text max-w-sm">
+          Información verificada de fuentes oficiales del gobierno alemán. 
+          Creado por un migrante, para migrantes. 🇨🇴→🇩🇪
         </p>
       </section>
 
       {/* Pain Points Section */}
-      <section className="bg-klar-gray-bg py-16 px-6">
+      <section className="bg-klar-sand/30 py-16 px-6">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-2xl font-semibold text-center mb-10">
             Lo que te evitas con Klar:
@@ -131,7 +138,7 @@ export default function LandingPage() {
       </section>
 
       {/* CTA Final */}
-      <section className="bg-klar-blue py-16 px-6 text-center">
+      <section className="bg-gradient-blue py-16 px-6 text-center">
         <p className="text-white/80 text-lg mb-4">
           Información verificada. Fuentes oficiales. Sin letra chiquita.
         </p>
@@ -181,7 +188,7 @@ function FeatureCard({ icon, title, description }: { icon: string; title: string
 
 function TestimonialCard({ quote, author, context }: { quote: string; author: string; context: string }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-klar p-5 text-left">
+    <div className="bg-klar-cream border border-klar-sand/30 rounded-klar p-5 text-left">
       <p className="text-sm text-klar-gray-text italic leading-relaxed">&quot;{quote}&quot;</p>
       <div className="mt-4">
         <p className="text-sm font-medium text-klar-blue">{author}</p>

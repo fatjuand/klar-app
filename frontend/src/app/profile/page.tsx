@@ -22,7 +22,7 @@ export default function ProfilePage() {
         </p>
 
         {/* Visa result summary */}
-        <div className="border border-gray-200 rounded-klar p-6 mb-6">
+        <div className="border border-klar-sand/50 rounded-klar p-6 mb-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold text-klar-blue">Mi Visa</h2>
             <Link href="/visa-selector" className="text-xs text-klar-orange hover:underline">
@@ -158,7 +158,7 @@ function QuickCard({
   return (
     <Link
       href={href}
-      className="border border-gray-200 rounded-klar p-4 hover:border-klar-orange/50 hover:shadow-sm transition-all"
+      className="border border-klar-sand/50 rounded-klar p-4 hover:border-klar-orange/50 hover:shadow-sm transition-all"
     >
       <div className="flex items-center gap-3 mb-3">
         <span className="text-2xl">{icon}</span>
@@ -168,7 +168,7 @@ function QuickCard({
         </div>
       </div>
       {progress > 0 && progress < 100 && (
-        <div className="w-full h-1.5 bg-gray-200 rounded-full">
+        <div className="w-full h-1.5 bg-klar-sand/50 rounded-full">
           <div
             className="h-1.5 bg-success rounded-full"
             style={{ width: `${progress}%` }}

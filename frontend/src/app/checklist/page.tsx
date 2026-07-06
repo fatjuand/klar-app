@@ -30,8 +30,8 @@ export default function ChecklistPage() {
     return (
       <main className="min-h-screen px-6 py-12">
         <div className="max-w-2xl mx-auto">
-          <div className="h-4 w-20 bg-gray-200 rounded animate-pulse mb-6" />
-          <div className="h-7 w-72 bg-gray-200 rounded animate-pulse mb-6" />
+          <div className="h-4 w-20 bg-klar-sand/50 rounded animate-pulse mb-6" />
+          <div className="h-7 w-72 bg-klar-sand/50 rounded animate-pulse mb-6" />
           <div className="h-16 w-full bg-yellow-50 rounded-klar animate-pulse mb-6" />
           <SkeletonChecklist />
         </div>
@@ -78,7 +78,7 @@ export default function ChecklistPage() {
               {Math.round((totalChecked / totalItems) * 100)}%
             </span>
           </div>
-          <div className="w-full h-2 bg-gray-200 rounded-full">
+          <div className="w-full h-2 bg-klar-sand/50 rounded-full">
             <div
               className="h-2 bg-success rounded-full transition-all duration-300"
               style={{ width: `${(totalChecked / totalItems) * 100}%` }}
@@ -96,7 +96,7 @@ export default function ChecklistPage() {
         )}
 
         {/* Tabs */}
-        <div className="flex border-b border-gray-200 mb-6">
+        <div className="flex border-b border-klar-sand/50 mb-6">
           <button
             onClick={() => setActiveTab('list_a')}
             className={`flex-1 py-3 text-sm font-medium text-center border-b-2 transition-colors ${
@@ -168,7 +168,7 @@ function ChecklistItemCard({
           ? 'border-success/30 bg-success/5'
           : item.is_critical
             ? 'border-critical/30 bg-critical/5'
-            : 'border-gray-200'
+            : 'border-klar-sand/50'
       }`}
     >
       <div className="flex items-start gap-3 p-4">
@@ -212,7 +212,7 @@ function ChecklistItemCard({
           </button>
 
           {expanded && item.validation_criteria && (
-            <div className="mt-3 bg-gray-50 p-3 rounded-lg">
+            <div className="mt-3 bg-klar-sand/30 p-3 rounded-lg">
               <p className="text-xs font-semibold text-klar-blue mb-2">
                 Tu documento debe cumplir TODOS estos criterios:
               </p>

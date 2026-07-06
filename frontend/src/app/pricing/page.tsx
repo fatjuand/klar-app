@@ -94,7 +94,7 @@ export default function PricingPage() {
             Klar vs. Asesor tradicional
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-lg p-5 border border-gray-200">
+            <div className="bg-klar-cream rounded-lg p-5 border border-klar-sand/50">
               <p className="font-semibold text-critical mb-3">❌ Asesor tradicional</p>
               <ul className="space-y-2 text-sm text-klar-gray-text">
                 <li>• €300-600 por una consulta</li>
@@ -105,7 +105,7 @@ export default function PricingPage() {
                 <li>• Información puede estar desactualizada</li>
               </ul>
             </div>
-            <div className="bg-white rounded-lg p-5 border-2 border-success/30">
+            <div className="bg-klar-cream rounded-lg p-5 border-2 border-success/30">
               <p className="font-semibold text-success mb-3">✓ Klar</p>
               <ul className="space-y-2 text-sm text-klar-gray-text">
                 <li>• Desde €0 — selector de visa gratis</li>
@@ -166,7 +166,7 @@ function PlanCard({ plan }: { plan: typeof PLANS[0] }) {
     <div className={`rounded-klar p-6 flex flex-col ${
       plan.highlighted
         ? 'border-2 border-klar-orange shadow-lg shadow-orange-100 relative'
-        : 'border border-gray-200'
+        : 'border border-klar-sand/50'
     }`}>
       {plan.highlighted && (
         <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-klar-orange text-white text-xs font-medium px-3 py-1 rounded-full">
@@ -203,7 +203,7 @@ function PlanCard({ plan }: { plan: typeof PLANS[0] }) {
         className={`block w-full text-center font-medium py-3 rounded-lg transition-colors ${
           plan.highlighted
             ? 'bg-klar-orange text-white hover:bg-orange-600'
-            : 'bg-klar-gray-bg text-klar-blue hover:bg-gray-200'
+            : 'bg-klar-sand/30 text-klar-blue hover:bg-klar-sand/50'
         }`}
       >
         {plan.cta}
@@ -216,10 +216,10 @@ function FaqItem({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="border border-gray-200 rounded-klar">
+    <div className="border border-klar-sand/50 rounded-klar">
       <button
         onClick={() => setOpen(!open)}
-        className="w-full text-left p-4 flex justify-between items-center hover:bg-gray-50"
+        className="w-full text-left p-4 flex justify-between items-center hover:bg-klar-sand/20"
       >
         <p className="font-medium text-sm text-klar-blue">{question}</p>
         <span className="text-klar-gray-text">{open ? '−' : '+'}</span>

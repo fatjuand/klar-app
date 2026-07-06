@@ -211,7 +211,7 @@ export default function VisaSelectorPage() {
         </p>
 
         {/* Progress bar */}
-        <div className="w-full h-2 bg-gray-200 rounded-full mb-8">
+        <div className="w-full h-2 bg-klar-sand/50 rounded-full mb-8">
           <div
             className="h-2 bg-klar-orange rounded-full transition-all duration-300"
             style={{ width: `${progress}%` }}
@@ -232,7 +232,7 @@ export default function VisaSelectorPage() {
             <button
               key={String(option.value)}
               onClick={() => handleAnswer(option.value)}
-              className="w-full text-left p-4 border border-gray-200 rounded-klar hover:border-klar-orange hover:bg-orange-50 transition-colors"
+              className="w-full text-left p-4 border border-klar-sand/50 rounded-klar hover:border-klar-orange hover:bg-orange-50 transition-colors"
             >
               {option.label}
             </button>
@@ -287,7 +287,7 @@ function ResultView({ result, onRestart }: { result: VisaEvaluationResponse; onR
             </div>
 
             {/* Tips to improve */}
-            <div className="bg-white border border-gray-200 rounded-lg p-4">
+            <div className="bg-klar-cream border border-klar-sand/50 rounded-lg p-4">
               <p className="text-sm font-semibold text-klar-blue mb-3">¿Cómo sumar puntos?</p>
               <ul className="space-y-2 text-sm text-klar-gray-text">
                 <li>📚 Certificado de alemán A1 → <span className="font-medium text-klar-blue">+1 punto</span> (2-3 meses estudio)</li>
@@ -346,7 +346,7 @@ function ResultView({ result, onRestart }: { result: VisaEvaluationResponse; onR
             </h3>
             <div className="space-y-3">
               {alternatives.map((alt) => (
-                <div key={alt.visa_type} className="border border-gray-200 rounded-klar p-4">
+                <div key={alt.visa_type} className="border border-klar-sand/50 rounded-klar p-4">
                   <p className="font-medium text-klar-blue">{alt.visa_name}</p>
                   <p className="text-sm text-klar-gray-text mt-1">{alt.reasoning[0]}</p>
                 </div>

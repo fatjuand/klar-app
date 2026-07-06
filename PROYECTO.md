@@ -399,3 +399,15 @@ cd44b71 feat: timeline with personalized countdown, milestones, and proactive al
 - [ ] Más universidades en Anabin (México, Perú, Chile)
 - [ ] Revisar TODOS los textos para eliminar inglés residual
 - [ ] Validador de documentos con IA (v2.0)
+- [x] ~~Aplicar paleta cálida (cream/sand/gradientes) a TODAS las páginas internas~~ — EN PROGRESO
+- [ ] Integrar fotografía de Alemania cuando los assets estén listos
+- [ ] Implementar diseño Figma de la novia cuando lo tenga
+- [ ] Fix Railway backend — health check no responde (Dockerfile CMD issue)
+- [ ] Documento de arquitectura para aprendizaje de Juan David
+
+### INSTRUCCIÓN PERMANENTE:
+> La novia (rol UX/diseño) propuso una dirección visual: paleta cálida azul+naranja, mezcla fotografía+ilustración, estilo alternativo/artístico pero profesional. Ella es tatuadora e ilustradora. Quiere aprender Figma para diseñar la UI. MIENTRAS ELLA NO TENGA EL DISEÑO LISTO EN FIGMA, Kiro debe implementar mejoras visuales manteniendo:
+> - Paleta cálida (cream, sand, orange, azul profundo) — ya en tailwind.config.js
+> - Estilo humano, no institucional
+> - Consistencia en TODAS las páginas (no solo landing)
+> - NO preguntar de nuevo qué hacer — aplicar los colores cálidos a todas las páginas internas

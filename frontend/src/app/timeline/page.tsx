@@ -85,7 +85,7 @@ export default function TimelinePage() {
               value={inputDate}
               onChange={(e) => setInputDate(e.target.value)}
               min={new Date().toISOString().split('T')[0]}
-              className="flex-1 px-4 py-3 border border-gray-200 rounded-klar focus:outline-none focus:border-klar-orange text-sm"
+              className="flex-1 px-4 py-3 border border-klar-sand/50 rounded-klar focus:outline-none focus:border-klar-orange text-sm"
             />
             <button
               type="submit"
@@ -175,7 +175,7 @@ export default function TimelinePage() {
               </Link>
               <Link
                 href="/finance"
-                className="flex-1 text-center border border-gray-200 text-klar-blue font-medium px-4 py-3 rounded-klar hover:bg-gray-50 transition-colors text-sm"
+                className="flex-1 text-center border border-klar-sand/50 text-klar-blue font-medium px-4 py-3 rounded-klar hover:bg-klar-sand/20 transition-colors text-sm"
               >
                 Plan financiero
               </Link>
@@ -195,7 +195,7 @@ function MilestoneCard({ milestone }: { milestone: Milestone }) {
     <div className={`border rounded-klar p-4 ${
       milestone.is_overdue ? 'border-critical/30 bg-critical/5' :
       milestone.is_upcoming ? 'border-warning/30 bg-warning/5' :
-      'border-gray-200'
+      'border-klar-sand/50'
     }`}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex-1">

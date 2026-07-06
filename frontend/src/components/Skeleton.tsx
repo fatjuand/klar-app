@@ -6,7 +6,7 @@
 export function SkeletonLine({ width = '100%', height = '1rem' }: { width?: string; height?: string }) {
   return (
     <div
-      className="bg-gray-200 rounded animate-pulse"
+      className="bg-klar-sand/50 rounded animate-pulse"
       style={{ width, height }}
     />
   )
@@ -14,7 +14,7 @@ export function SkeletonLine({ width = '100%', height = '1rem' }: { width?: stri
 
 export function SkeletonCard() {
   return (
-    <div className="border border-gray-200 rounded-klar p-4 space-y-3">
+    <div className="border border-klar-sand/50 rounded-klar p-4 space-y-3">
       <SkeletonLine width="70%" height="1.25rem" />
       <SkeletonLine width="90%" />
       <SkeletonLine width="40%" />
@@ -26,8 +26,8 @@ export function SkeletonRoadmap() {
   return (
     <div className="space-y-3">
       {Array.from({ length: 5 }).map((_, i) => (
-        <div key={i} className="border border-gray-200 rounded-klar p-4 flex items-center gap-3">
-          <div className="w-6 h-6 rounded-full bg-gray-200 animate-pulse flex-shrink-0" />
+        <div key={i} className="border border-klar-sand/50 rounded-klar p-4 flex items-center gap-3">
+          <div className="w-6 h-6 rounded-full bg-klar-sand/50 animate-pulse flex-shrink-0" />
           <div className="flex-1 space-y-2">
             <SkeletonLine width="60%" height="1rem" />
             <SkeletonLine width="30%" height="0.75rem" />
@@ -42,8 +42,8 @@ export function SkeletonChecklist() {
   return (
     <div className="space-y-3">
       {Array.from({ length: 4 }).map((_, i) => (
-        <div key={i} className="border border-gray-200 rounded-klar p-4 flex items-start gap-3">
-          <div className="w-5 h-5 rounded border-2 border-gray-200 animate-pulse flex-shrink-0 mt-0.5" />
+        <div key={i} className="border border-klar-sand/50 rounded-klar p-4 flex items-start gap-3">
+          <div className="w-5 h-5 rounded border-2 border-klar-sand/50 animate-pulse flex-shrink-0 mt-0.5" />
           <div className="flex-1 space-y-2">
             <SkeletonLine width="75%" height="1rem" />
             <SkeletonLine width="90%" height="0.75rem" />
@@ -66,7 +66,7 @@ export function SkeletonFinance() {
       </div>
       {/* Items */}
       {Array.from({ length: 4 }).map((_, i) => (
-        <div key={i} className="border border-gray-200 rounded-klar p-4 flex justify-between">
+        <div key={i} className="border border-klar-sand/50 rounded-klar p-4 flex justify-between">
           <div className="space-y-2 flex-1">
             <SkeletonLine width="50%" height="1rem" />
             <SkeletonLine width="70%" height="0.75rem" />
@@ -82,7 +82,7 @@ export function SkeletonFaq() {
   return (
     <div className="space-y-3">
       {Array.from({ length: 5 }).map((_, i) => (
-        <div key={i} className="border border-gray-200 rounded-klar p-4">
+        <div key={i} className="border border-klar-sand/50 rounded-klar p-4">
           <SkeletonLine width={`${65 + Math.random() * 25}%`} height="1rem" />
         </div>
       ))}

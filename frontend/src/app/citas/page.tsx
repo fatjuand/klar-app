@@ -75,7 +75,7 @@ export default function CitasPage() {
             id="embajada"
             value={selectedEmbajada}
             onChange={(e) => setSelectedEmbajada(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-200 rounded-klar focus:outline-none focus:border-klar-orange text-sm bg-white"
+            className="w-full px-4 py-3 border border-klar-sand/50 rounded-klar focus:outline-none focus:border-klar-orange text-sm bg-klar-cream"
           >
             <option value="">Selecciona tu embajada</option>
             {EMBAJADAS.map((emb) => (
@@ -105,7 +105,7 @@ export default function CitasPage() {
             </div>
 
             {/* Tips for this embassy */}
-            <div className="mt-4 border-t border-gray-200 pt-4">
+            <div className="mt-4 border-t border-klar-sand/50 pt-4">
               <p className="text-xs font-semibold text-klar-blue mb-2">Tips para conseguir cita:</p>
               <ul className="space-y-1 text-xs text-klar-gray-text">
                 <li>• Intenta entre 2-5 AM (hora local) — menos tráfico en el portal</li>
@@ -129,13 +129,13 @@ export default function CitasPage() {
                 + Reportar disponibilidad de cita
               </button>
             ) : (
-              <div className="border border-gray-200 rounded-klar p-4">
+              <div className="border border-klar-sand/50 rounded-klar p-4">
                 <p className="text-sm font-medium text-klar-blue mb-2">¿Qué viste?</p>
                 <textarea
                   value={newReport}
                   onChange={(e) => setNewReport(e.target.value)}
                   placeholder="Ej: 'Vi citas disponibles para julio 15, tipo Chancenkarte, hoy a las 3AM'"
-                  className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-klar-orange resize-none"
+                  className="w-full px-3 py-2 border border-klar-sand/50 rounded-lg text-sm focus:outline-none focus:border-klar-orange resize-none"
                   rows={3}
                 />
                 <div className="flex gap-2 mt-3">
@@ -166,7 +166,7 @@ export default function CitasPage() {
             </h2>
 
             {reports.length === 0 ? (
-              <div className="text-center py-8 border border-gray-200 rounded-klar">
+              <div className="text-center py-8 border border-klar-sand/50 rounded-klar">
                 <p className="text-klar-gray-text text-sm mb-2">
                   {loading ? 'Cargando reportes...' : 'No hay reportes aún para esta embajada.'}
                 </p>
@@ -180,7 +180,7 @@ export default function CitasPage() {
             ) : (
               <div className="space-y-3">
                 {reports.map((report) => (
-                  <div key={report.id} className="border border-gray-200 rounded-klar p-4">
+                  <div key={report.id} className="border border-klar-sand/50 rounded-klar p-4">
                     <p className="text-sm text-klar-blue">{report.message}</p>
                     <div className="flex items-center gap-2 mt-2">
                       <span className="text-xs text-klar-gray-text">

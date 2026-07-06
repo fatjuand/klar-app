@@ -107,7 +107,7 @@ export default function ValidarDiplomaPage() {
         {/* Upload area */}
         <div
           onClick={() => fileInputRef.current?.click()}
-          className="border-2 border-dashed border-gray-300 rounded-klar p-8 text-center cursor-pointer hover:border-klar-orange hover:bg-klar-orange/5 transition-colors mb-6"
+          className="border-2 border-dashed border-klar-sand rounded-klar p-8 text-center cursor-pointer hover:border-klar-orange hover:bg-klar-orange/5 transition-colors mb-6"
         >
           {preview ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -133,7 +133,7 @@ export default function ValidarDiplomaPage() {
           <div className="text-center py-8">
             <p className="text-klar-gray-text animate-pulse text-lg">🔍 Analizando tu diploma...</p>
             <p className="text-xs text-klar-gray-text mt-2">Esto puede tomar 10-30 segundos. No cierres la página.</p>
-            <div className="mt-4 w-48 h-1 bg-gray-200 rounded-full mx-auto overflow-hidden">
+            <div className="mt-4 w-48 h-1 bg-klar-sand/50 rounded-full mx-auto overflow-hidden">
               <div className="h-1 bg-klar-orange rounded-full animate-pulse" style={{ width: '60%' }} />
             </div>
           </div>
@@ -172,7 +172,7 @@ export default function ValidarDiplomaPage() {
               <div>
                 <p className="text-xs font-semibold text-klar-blue uppercase mb-2">Coincidencias en Anabin:</p>
                 {result.anabin_results.map((uni, i) => (
-                  <div key={i} className="border border-gray-200 rounded-klar p-3 mb-2">
+                  <div key={i} className="border border-klar-sand/50 rounded-klar p-3 mb-2">
                     <div className="flex justify-between items-center">
                       <p className="text-sm font-medium text-klar-blue">{uni.name}</p>
                       <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${

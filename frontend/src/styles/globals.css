@@ -11,3 +11,20 @@ body {
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
+
+/* Warm overrides — all gray borders and backgrounds get warm treatment */
+@layer base {
+  /* Make all default borders warm instead of cold gray */
+  *,
+  ::before,
+  ::after {
+    border-color: theme('colors.klar.sand');
+  }
+}
+
+@layer components {
+  /* Input fields — warm border */
+  input, textarea, select {
+    @apply border-klar-sand/70 bg-white focus:border-klar-orange;
+  }
+}

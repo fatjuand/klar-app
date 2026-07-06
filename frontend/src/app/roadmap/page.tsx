@@ -39,9 +39,9 @@ export default function RoadmapPage() {
     return (
       <main className="min-h-screen px-6 py-12">
         <div className="max-w-2xl mx-auto">
-          <div className="h-4 w-16 bg-gray-200 rounded animate-pulse mb-6" />
-          <div className="h-8 w-64 bg-gray-200 rounded animate-pulse mb-2" />
-          <div className="h-4 w-80 bg-gray-200 rounded animate-pulse mb-8" />
+          <div className="h-4 w-16 bg-klar-sand/50 rounded animate-pulse mb-6" />
+          <div className="h-8 w-64 bg-klar-sand/50 rounded animate-pulse mb-2" />
+          <div className="h-4 w-80 bg-klar-sand/50 rounded animate-pulse mb-8" />
           <SkeletonRoadmap />
         </div>
       </main>
@@ -65,7 +65,7 @@ export default function RoadmapPage() {
             <span className="text-klar-gray-text">{completedSteps.size} de {steps.length} completados</span>
             <span className="font-medium text-klar-blue">{progress}%</span>
           </div>
-          <div className="w-full h-3 bg-gray-200 rounded-full">
+          <div className="w-full h-3 bg-klar-sand/50 rounded-full">
             <div
               className="h-3 bg-success rounded-full transition-all duration-500"
               style={{ width: `${progress}%` }}
@@ -88,7 +88,7 @@ export default function RoadmapPage() {
                 className={`border rounded-klar transition-all ${
                   isCompleted
                     ? 'border-success/30 bg-success/5'
-                    : 'border-gray-200 hover:border-klar-orange/50'
+                    : 'border-klar-sand/50 hover:border-klar-orange/50'
                 }`}
               >
                 {/* Step header */}
@@ -128,7 +128,7 @@ export default function RoadmapPage() {
 
                 {/* Expanded content */}
                 {isExpanded && (
-                  <div className="px-4 pb-4 border-t border-gray-100 pt-3">
+                  <div className="px-4 pb-4 border-t border-klar-sand/30 pt-3">
                     <p className="text-sm text-klar-gray-text mb-4">{step.description}</p>
 
                     {/* Critical warning */}

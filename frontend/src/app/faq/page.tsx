@@ -73,7 +73,7 @@ export default function FaqPage() {
             placeholder="Buscar... (ej: cuenta bloqueada, foto, Anmeldung)"
             value={searchQuery}
             onChange={(e) => handleSearch(e.target.value)}
-            className="w-full px-4 py-3 border border-gray-200 rounded-klar focus:outline-none focus:border-klar-orange text-sm"
+            className="w-full px-4 py-3 border border-klar-sand/50 rounded-klar focus:outline-none focus:border-klar-orange text-sm"
           />
         </div>
 
@@ -86,7 +86,7 @@ export default function FaqPage() {
               className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                 activeCategory === cat.id
                   ? 'bg-klar-orange text-white'
-                  : 'bg-gray-100 text-klar-gray-text hover:bg-gray-200'
+                  : 'bg-klar-sand/20 text-klar-gray-text hover:bg-klar-sand/40'
               }`}
             >
               {cat.icon} {cat.label}
@@ -120,11 +120,11 @@ export default function FaqPage() {
 
 function FaqCard({ faq, isExpanded, onToggle }: { faq: Faq; isExpanded: boolean; onToggle: () => void }) {
   return (
-    <div className="border border-gray-200 rounded-klar overflow-hidden">
+    <div className="border border-klar-sand/50 rounded-klar overflow-hidden">
       {/* Question */}
       <button
         onClick={onToggle}
-        className="w-full text-left p-4 flex items-center justify-between hover:bg-gray-50 transition-colors"
+        className="w-full text-left p-4 flex items-center justify-between hover:bg-klar-sand/20 transition-colors"
       >
         <p className="font-medium text-klar-blue text-sm pr-4">{faq.question}</p>
         <span className="text-klar-gray-text flex-shrink-0">{isExpanded ? '−' : '+'}</span>
@@ -132,7 +132,7 @@ function FaqCard({ faq, isExpanded, onToggle }: { faq: Faq; isExpanded: boolean;
 
       {/* Answer */}
       {isExpanded && (
-        <div className="px-4 pb-4 border-t border-gray-100 pt-3">
+        <div className="px-4 pb-4 border-t border-klar-sand/30 pt-3">
           <p className="text-sm text-klar-gray-text leading-relaxed">{faq.answer}</p>
 
           {/* Tips */}
