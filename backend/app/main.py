@@ -49,3 +49,9 @@ app.include_router(faq.router, prefix="/api/faq", tags=["FAQ"])
 app.include_router(timeline.router, prefix="/api/timeline", tags=["Timeline"])
 app.include_router(anabin.router, prefix="/api/anabin", tags=["Anabin"])
 app.include_router(documents.router, prefix="/api/documents", tags=["Documents"])
+
+
+@app.get("/")
+async def root():
+    """Root endpoint — doubles as health check fallback."""
+    return {"status": "ok", "app": "Klar API"}
