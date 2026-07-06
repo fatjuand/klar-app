@@ -52,6 +52,7 @@ Una app que sea una guía paso a paso ULTRA-DETALLADA para migrar a Alemania, do
 7. **Cuenta bloqueada con dinero prestado** — Expatrio requiere ~11.000€ bloqueados. Juan David tuvo que pedir prestado. Si la cita se retrasa, ese dinero queda inaccesible mientras pagas intereses.
 8. **Timing financiero crítico** — si no calculas bien cuándo bloquear el dinero vs cuándo tienes la cita, puedes perder oportunidades (tiquetes baratos, arriendos) o pagar de más en intereses.
 9. **Confusión entre portales/requisitos** — Existen DOS portales con requisitos distintos: (A) el portal de CITAS de la embajada (donde agendan y listan qué llevar EL DÍA de la cita: foto, formulario, pasaporte) y (B) el portal de DOCUMENTACIÓN migratoria (experiencia laboral, cuenta bloqueada, títulos). Juan David se enfocó solo en el B y no revisó los requisitos del A → llegó sin la foto biométrica. La app DEBE diferenciar claramente ambos y alertar sobre los dos.
+9b. **No sabía que debía hacer "Submit" online ANTES de ir a la embajada** — Con el nuevo sistema digital (digital.diplo.de, desde 2025), hay que subir TODOS los documentos al portal Y hacer "Submit applications" para que la embajada revise el expediente y LUEGO te asigne cita. Juan David fue a la embajada sin haber hecho este paso — su aplicación NO estaba en estado "In preliminary review" cuando se presentó. Lo devolvieron. En el sistema nuevo, la cita presencial es SOLO para biométricos y firma — pero sin el submit previo, no tienes cita. **CONFIRMADO 2026-07-06:** Juan David finalmente hizo el Proceed/Submit y ahora su aplicación aparece como "In preliminary review" en el Consular Services Portal (digital.diplo.de). Klar DEBE explicar este flujo claramente y con ALERTA ROJA: (1) subir docs online → (2) submit/proceed → (3) esperar hasta que diga "In preliminary review" → (4) la embajada revisa y te da cita → (5) vas presencial. **⚠️ NO IR A LA EMBAJADA SI TU APLICACIÓN NO DICE "In preliminary review" — TE VAN A DEVOLVER.**
 10. **Carga emocional de dejar la familia** — Migrar no es solo trámites. Es dejar a tus padres, hermanos, amigos. Los latinos migramos por amor — para darle un mejor futuro a nuestra familia. Landa debe reconocer ese sacrificio y acompañar emocionalmente, no solo operativamente.
 11. **Asesorías costosas sin garantías** — Asesores que cobran 600€ por un brochure y promesas. No hay garantía de que funcione, no hay confianza real. El usuario no sabe si le están robando. Landa debe ser la alternativa accesible y TRANSPARENTE — donde ves exactamente qué recibes por tu dinero, con información verificable de fuentes oficiales.
 
@@ -439,7 +440,22 @@ cd44b71 feat: timeline with personalized countdown, milestones, and proactive al
   - Declaration: No convicted, no expelled, no diseases
 - PENDIENTE: revisar los 7 documentos subidos antes de hacer Proceed
 
-**25. Descubrimiento importante: Portal de citas**
+**25. Revisión de documentos subidos al portal (7/7)**
+- ✅ **University degree:** Acta de Grado + Diploma de Ingeniero en Software (Tecnológico de Antioquia). FALTA: unir diploma + apostilla + traducción en 1 solo PDF y re-subir.
+- ✅ **Recognition of higher education institution:** Screenshot Anabin → TdeA = H+ ✅
+- ⚠️ **Recognition of university degree in Germany:** Subió mismo doc de Anabin instituciones. DEBE cambiar por screenshot de Anabin Degrees (Ingeniero de Sistemas → "Corresponds to" Bachelor 4j / Diploma FH). Ya lo encontró, falta subir con sección Rating visible.
+- ⚠️ **Blocked account (Sperrkonto):** Expatrio muestra €5.952 (6 meses). Juan David decidió ir por Chancenkarte de 6 meses. DEBE cambiar fecha "To" en VIDEX a 01.04.2027.
+- ✅ **Health insurance:** Assist Card — USD 60.000 cobertura, vigencia 01/08/2026 → 27/01/2027 ✅
+- Documentos 6 y 7: no revisados aún (probablemente CV y/o certificado idioma)
+
+**26. Pendientes antes de hacer Proceed en el portal:**
+- [ ] Unir diploma original + apostilla + traducción jurada en 1 PDF (usar Microsoft Lens o Adobe Scan con el iPhone) → re-subir en "University degree"
+- [ ] Subir screenshot de Anabin Degrees (con sección Rating "Corresponds to Bachelor 4j") en "Recognition of university degree"
+- [ ] Cambiar fecha "To" en VIDEX de 01.10.2027 → **01.04.2027** (6 meses, coherente con €5.952)
+- [ ] Revisar documentos 6 y 7 (CV? Idioma?)
+- [ ] Hacer Proceed → ver fechas de cita disponibles
+
+**27. Descubrimiento importante: Portal de citas**
 - El sistema viejo (service2.diplo.de) SÍ funciona para Bogotá con código `bogot` (sin la a)
 - El nuevo sistema (digital.diplo.de) es donde Juan David tiene su aplicación completa
 - Para Chancenkarte en el viejo: "Solicitud de visa" → "Búsqueda de empleo / Job seeker"
@@ -447,10 +463,25 @@ cd44b71 feat: timeline with personalized countdown, milestones, and proactive al
 - Feature idea para Klar: guía paso a paso del portal con screenshots
 
 **Estado al cierre:**
-- Frontend con offline mode: pusheado, esperando deploy Vercel (~2 min)
+- Frontend con offline mode: pusheado, desplegado en Vercel
 - Railway: 2 deploys en healthcheck, pendiente resultado
-- Visa: VIDEX completo, documentos subidos, falta revisar docs antes de Proceed
-- Próximo paso: revisar 7 documentos → Proceed → ver fechas de cita
+- Visa: VIDEX completo 7/7, documentos 7/7 subidos con correcciones pendientes (ver punto 26)
+- Próximo paso: corregir 3 items pendientes → Proceed → ver fechas de cita
+
+**Datos personales confirmados durante revisión VIDEX:**
+- Nombre: JUAN DAVID BETANCUR MOLINA
+- Cédula: 1.128.405.483
+- Pasaporte: BD539820
+- Fecha nacimiento: 12/02/1987
+- Universidad: Tecnológico de Antioquia (H+ en Anabin)
+- Título: Ingeniero en Software (marzo 2019)
+- Empleo actual: Technical SAP ABAP Specialist en Amrize (BP)
+- Cuenta Expatrio: IBAN DE35501208000010957173 (€5.952 bloqueados — 6 meses)
+- Seguro: Assist Card Classic, USD 60.000, vigencia 01/08/2026-27/01/2027
+- Ciudad destino: Dresden (Hostel Louise 20, Louisenstr. 20, 01099)
+- Duración visa solicitada: 6 meses (01.10.2026 - 01.04.2027) — PENDIENTE corregir en VIDEX
+- Novia: NO incluida en la solicitud (Chancenkarte es individual)
+- Vacaciones previas en Alemania: agosto 2019 (1 mes)
 
 ### INSTRUCCIÓN PERMANENTE:
 > La novia (rol UX/diseño) propuso una dirección visual: paleta cálida azul+naranja, mezcla fotografía+ilustración, estilo alternativo/artístico pero profesional. Ella es tatuadora e ilustradora. Quiere aprender Figma para diseñar la UI. MIENTRAS ELLA NO TENGA EL DISEÑO LISTO EN FIGMA, Kiro debe implementar mejoras visuales manteniendo:

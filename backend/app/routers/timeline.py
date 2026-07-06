@@ -14,7 +14,7 @@ async def get_timeline(
     appointment_date: str = Query(
         ...,
         description="Embassy appointment date in ISO format (YYYY-MM-DD)",
-        example="2026-09-15",
+        examples=["2026-09-15"],
     ),
 ) -> dict:
     """Generate personalized timeline with milestones and alerts."""
