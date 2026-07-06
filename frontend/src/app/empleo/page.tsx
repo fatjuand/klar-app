@@ -100,6 +100,134 @@ const SECTORS = [
       'UX/UI designers tienen buena demanda en el mercado tech',
     ],
   },
+  {
+    id: 'education',
+    name: 'Educación / Academia',
+    icon: '📚',
+    demand: 'Media',
+    demandColor: 'text-info',
+    languages: 'Alemán C1 para escuelas, Inglés para universidades',
+    salary: '€40.000 — €65.000',
+    platforms: ['Academics.de', 'Indeed.de', 'Euraxess', 'LinkedIn'],
+    tips: [
+      'Universidades contratan investigadores y docentes en inglés',
+      'Para enseñar en escuelas públicas se requiere alemán C1 + reconocimiento del título pedagógico',
+      'Escuelas internacionales (ISB, BIS) contratan en inglés',
+      'Posiciones de investigación (DAAD, Max Planck) son accesibles con doctorado',
+    ],
+  },
+  {
+    id: 'logistics',
+    name: 'Logística / Supply Chain',
+    icon: '🚚',
+    demand: 'Alta',
+    demandColor: 'text-success',
+    languages: 'Alemán B1-B2 recomendado',
+    salary: '€38.000 — €60.000',
+    platforms: ['Indeed.de', 'StepStone', 'Jobware', 'LinkedIn'],
+    tips: [
+      'Amazon, DHL, DB Schenker contratan constantemente',
+      'Conductores profesionales tienen demanda extrema (licencia C/CE)',
+      'Supply chain managers con inglés tienen buenas opciones en multinacionales',
+      'Ciudades clave: Hamburgo (puerto), Frankfurt (aeropuerto), Duisburgo (logística interior)',
+    ],
+  },
+  {
+    id: 'gastronomy',
+    name: 'Gastronomía / Hostelería',
+    icon: '🍳',
+    demand: 'Muy alta',
+    demandColor: 'text-success',
+    languages: 'Alemán A2-B1 mínimo',
+    salary: '€28.000 — €42.000',
+    platforms: ['Hogapage', 'Hotelcareer.de', 'Indeed.de', 'Gastrojobs.de'],
+    tips: [
+      'Cocineros y chef especializados tienen alta demanda',
+      'Propinas en Alemania son generosas (5-10% sobre el salario)',
+      'Hoteles en zonas turísticas (Baviera, Baden) pagan mejor',
+      'Experiencia en cocina internacional es muy valorada',
+    ],
+  },
+  {
+    id: 'science',
+    name: 'Ciencias / Investigación',
+    icon: '🔬',
+    demand: 'Media-Alta',
+    demandColor: 'text-warning',
+    languages: 'Inglés suficiente (es el idioma de la ciencia)',
+    salary: '€48.000 — €75.000',
+    platforms: ['Euraxess', 'Academics.de', 'ResearchGate Jobs', 'Nature Careers'],
+    tips: [
+      'Alemania invierte ~3% del PIB en I+D — uno de los más altos del mundo',
+      'Institutos Max Planck, Fraunhofer, Helmholtz contratan internacionalmente',
+      'El idioma de trabajo en labs es casi siempre inglés',
+      'Doctorado en Alemania es pagado (~€2.000-2.500/mes neto)',
+    ],
+  },
+  {
+    id: 'architecture',
+    name: 'Arquitectura / Construcción',
+    icon: '🏗️',
+    demand: 'Alta',
+    demandColor: 'text-success',
+    languages: 'Alemán B2 recomendado',
+    salary: '€42.000 — €65.000',
+    platforms: ['BauNetz Jobs', 'StepStone', 'Competitionline', 'LinkedIn'],
+    tips: [
+      'Boom de construcción residencial genera demanda constante',
+      'El título de arquitecto requiere reconocimiento por la Architektenkammer del estado federal',
+      'AutoCAD, Revit, ArchiCAD son herramientas estándar',
+      'Ciudades con más proyectos: Berlín, Múnich, Hamburgo, Frankfurt',
+    ],
+  },
+  {
+    id: 'law',
+    name: 'Derecho / Legal',
+    icon: '⚖️',
+    demand: 'Baja',
+    demandColor: 'text-critical',
+    languages: 'Alemán C2 obligatorio (excepto derecho internacional)',
+    salary: '€50.000 — €90.000',
+    platforms: ['Legalhead', 'StepStone', 'Azur-Online', 'LinkedIn'],
+    tips: [
+      'El derecho alemán es muy diferente al latinoamericano — título NO es directamente reconocido',
+      'Excepción: derecho internacional, compliance, o corporate law en inglés (Big Law firms)',
+      'LLM en Alemania puede abrir puertas sin revalidar',
+      'Empresas multinacionales buscan abogados bilingües para LATAM desk',
+    ],
+  },
+  {
+    id: 'agriculture',
+    name: 'Agricultura / Medio Ambiente',
+    icon: '🌱',
+    demand: 'Media',
+    demandColor: 'text-info',
+    languages: 'Alemán B1+ recomendado',
+    salary: '€32.000 — €50.000',
+    platforms: ['AgrarJobbörse', 'Indeed.de', 'Greenjobs.de', 'LinkedIn'],
+    tips: [
+      'Trabajo estacional en granjas tiene programas especiales de visa',
+      'Ingeniería ambiental y energías renovables tienen buena demanda',
+      'Empresas como BASF, Bayer buscan perfiles de agronomía',
+      'El sector de energía renovable (eólica, solar) crece rápido',
+    ],
+  },
+  {
+    id: 'sales',
+    name: 'Ventas / Atención al Cliente',
+    icon: '🤝',
+    demand: 'Media-Alta',
+    demandColor: 'text-warning',
+    languages: 'Alemán B2+ (contacto directo con clientes)',
+    salary: '€35.000 — €60.000',
+    platforms: ['StepStone', 'Indeed.de', 'Salesjob.de', 'LinkedIn'],
+    tips: [
+      'Vendedores bilingües español-alemán son valorados para mercado LATAM',
+      'SaaS sales (tech) paga más y acepta inglés',
+      'Customer success/support en inglés es viable en startups internacionales',
+      'Comisiones pueden duplicar el salario base en posiciones B2B',
+    ],
+  },
 ]
 
 const CV_TIPS = [
@@ -287,6 +415,25 @@ export default function EmpleoPage() {
             </div>
           </div>
         )}
+
+        {/* Cross-references */}
+        <div className="mt-10 bg-klar-gray-bg rounded-klar p-6">
+          <p className="text-sm font-semibold text-klar-blue mb-3">También te puede servir:</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <Link href="/calculadora" className="flex items-center gap-2 text-sm text-klar-gray-text hover:text-klar-orange transition-colors">
+              <span>🧮</span> Calcula cuánto dinero necesitas
+            </Link>
+            <Link href="/validar-diploma" className="flex items-center gap-2 text-sm text-klar-gray-text hover:text-klar-orange transition-colors">
+              <span>📄</span> Verifica si tu título está reconocido
+            </Link>
+            <Link href="/visa-selector" className="flex items-center gap-2 text-sm text-klar-gray-text hover:text-klar-orange transition-colors">
+              <span>🧭</span> Descubre qué visa te corresponde
+            </Link>
+            <Link href="/roadmap" className="flex items-center gap-2 text-sm text-klar-gray-text hover:text-klar-orange transition-colors">
+              <span>🗺️</span> Ve tu hoja de ruta paso a paso
+            </Link>
+          </div>
+        </div>
       </div>
     </main>
   )
