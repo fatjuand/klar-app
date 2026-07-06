@@ -1,0 +1,191 @@
+{
+  "country": "CO",
+  "country_name": "Colombia",
+  "last_verified": "2026-07-06",
+  "source": "anabin.kmk.org — verificación manual",
+  "disclaimer": "Información de referencia. Verifica siempre en anabin.kmk.org antes de tomar decisiones.",
+  "universities": [
+    {
+      "name": "Universidad Nacional de Colombia",
+      "city": "Bogotá / Medellín / Manizales",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Todas las sedes reconocidas."
+    },
+    {
+      "name": "Universidad de los Andes",
+      "city": "Bogotá",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad de Antioquia",
+      "city": "Medellín",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Pontificia Universidad Javeriana",
+      "city": "Bogotá / Cali",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Ambas sedes reconocidas."
+    },
+    {
+      "name": "Universidad del Valle",
+      "city": "Cali",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad EAFIT",
+      "city": "Medellín",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad del Rosario",
+      "city": "Bogotá",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Pontificia Bolivariana",
+      "city": "Medellín / Bucaramanga",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Industrial de Santander",
+      "city": "Bucaramanga",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Fuerte en ingenierías."
+    },
+    {
+      "name": "Universidad del Norte",
+      "city": "Barranquilla",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad de Medellín",
+      "city": "Medellín",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Tecnológica de Pereira",
+      "city": "Pereira",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad del Cauca",
+      "city": "Popayán",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Distrital Francisco José de Caldas",
+      "city": "Bogotá",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Externado de Colombia",
+      "city": "Bogotá",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad de la Sabana",
+      "city": "Chía (Bogotá)",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Autónoma de Bucaramanga (UNAB)",
+      "city": "Bucaramanga",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad de Caldas",
+      "city": "Manizales",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Militar Nueva Granada",
+      "city": "Bogotá",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Santo Tomás",
+      "city": "Bogotá / Bucaramanga",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad EAN",
+      "city": "Bogotá",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Tecnológico de Antioquia",
+      "city": "Medellín",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Institución Universitaria. Verificado en Anabin 2026."
+    },
+    {
+      "name": "Corporación Universitaria Minuto de Dios (UNIMINUTO)",
+      "city": "Bogotá / varias sedes",
+      "status": "H+/-",
+      "status_label": "Parcialmente reconocida",
+      "notes": "Algunos programas pueden requerir evaluación adicional por KMK."
+    },
+    {
+      "name": "Universidad Cooperativa de Colombia",
+      "city": "Varias sedes",
+      "status": "H+/-",
+      "status_label": "Parcialmente reconocida",
+      "notes": "Depende del programa. Verificar en Anabin por programa específico."
+    },
+    {
+      "name": "Fundación Universitaria del Área Andina",
+      "city": "Bogotá / Pereira",
+      "status": "H+/-",
+      "status_label": "Parcialmente reconocida",
+      "notes": "Requiere verificación individual del programa."
+    },
+    {
+      "name": "SENA (Servicio Nacional de Aprendizaje)",
+      "city": "Nacional",
+      "status": "H-",
+      "status_label": "No reconocida como universitaria",
+      "notes": "El SENA es formación técnica/tecnológica, no universitaria. Para la Chancenkarte puede contar como 'vocational qualification' (+3 pts) pero requiere evaluación por ZAB."
+    }
+  ]
+}

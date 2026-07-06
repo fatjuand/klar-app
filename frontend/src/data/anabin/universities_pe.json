@@ -1,0 +1,79 @@
+{
+  "country": "PE",
+  "country_name": "Perú",
+  "last_verified": "2026-07-06",
+  "source": "anabin.kmk.org — verificación manual",
+  "disclaimer": "Información de referencia. Verifica siempre en anabin.kmk.org antes de tomar decisiones.",
+  "universities": [
+    {
+      "name": "Pontificia Universidad Católica del Perú (PUCP)",
+      "city": "Lima",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "La más reconocida del Perú."
+    },
+    {
+      "name": "Universidad Nacional Mayor de San Marcos (UNMSM)",
+      "city": "Lima",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "La más antigua de América."
+    },
+    {
+      "name": "Universidad Nacional de Ingeniería (UNI)",
+      "city": "Lima",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Fuerte en ingenierías."
+    },
+    {
+      "name": "Universidad de Lima",
+      "city": "Lima",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad del Pacífico",
+      "city": "Lima",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Fuerte en economía y negocios."
+    },
+    {
+      "name": "Universidad Peruana Cayetano Heredia",
+      "city": "Lima",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Fuerte en medicina y ciencias de la salud."
+    },
+    {
+      "name": "Universidad Nacional Agraria La Molina",
+      "city": "Lima",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad ESAN",
+      "city": "Lima",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Fuerte en MBA y negocios."
+    },
+    {
+      "name": "Universidad Peruana de Ciencias Aplicadas (UPC)",
+      "city": "Lima",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Nacional de San Agustín de Arequipa",
+      "city": "Arequipa",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    }
+  ]
+}

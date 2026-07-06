@@ -49,7 +49,7 @@ export default function ValidarDiplomaPage() {
 
     const attemptValidation = async (attempt: number): Promise<Response | null> => {
       try {
-        const res = await fetch('/api/documents/validate-diploma', {
+        const res = await fetch('/api/validate-diploma', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ image_base64: base64 }),
