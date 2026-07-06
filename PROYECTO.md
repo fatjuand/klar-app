@@ -489,3 +489,70 @@ cd44b71 feat: timeline with personalized countdown, milestones, and proactive al
 > - Estilo humano, no institucional
 > - Consistencia en TODAS las páginas (no solo landing)
 > - NO preguntar de nuevo qué hacer — aplicar los colores cálidos a todas las páginas internas
+
+---
+
+### Sesión 6 (2026-07-06 ~13:30)
+**Objetivo:** Revivir backend + mover validador de diploma a Vercel serverless
+
+**28. Experiencia embajada documentada**
+- Dolor #9b actualizado: Juan David fue a la embajada sin haber hecho "Proceed/Submit" en digital.diplo.de
+- Ahora su aplicación está en "In preliminary review" (confirmado con screenshot del portal)
+- Alerta roja agregada: NO IR A LA EMBAJADA SI NO DICE "In preliminary review"
+
+**29. Backend Railway — diagnóstico**
+- Railway timeout confirmado (URL no responde)
+- Código backend funciona localmente (APP_OK con venv)
+- Fix: deprecation warning en timeline.py (example → examples)
+- Push triggerearía auto-deploy, pero Railway no revive
+
+**30. Validador de diploma migrado a Vercel serverless**
+- ANTES: frontend → proxy → Railway backend → OpenAI Vision → Anabin JSON
+- AHORA: frontend → Vercel API Route (serverless) → OpenAI Vision → Anabin JSON local
+- Creado `frontend/src/app/api/validate-diploma/route.ts` — route handler completo
+- Copiados JSONs de Anabin al frontend: `frontend/src/data/anabin/` (CO 26 unis, MX 15, PE 10)
+- Agregado Tecnológico de Antioquia (H+) a la lista de Colombia
+- Página `validar-diploma/page.tsx` actualizada: llama `/api/validate-diploma` (local, no backend)
+- OPENAI_API_KEY configurada en Vercel Dashboard (Environment Variables)
+
+**31. Debugging env vars en Vercel (lección aprendida)**
+- Síntoma: "El servicio de validación no está configurado" pese a variable configurada
+- Diagnóstico: agregamos campo `debug` al response con `Object.keys(process.env)`
+- Hallazgo: `OPENAI_API_KEY` SÍ existe en el entorno pero evaluaba como falsy
+- Causa probable: whitespace invisible al copiar/pegar la key en Vercel Dashboard
+- Fix: `process.env.OPENAI_API_KEY?.trim()` — defensa estándar contra whitespace
+- **Lección:** Siempre hacer `.trim()` al leer env vars en serverless
+
+**32. Terminal PSReadLine rota**
+- Bug de `System.ArgumentOutOfRangeException` en PSReadLine — imposible ejecutar comandos desde Kiro
+- Workaround: Juan David ejecuta los comandos manualmente en CMD
+- No afecta el desarrollo, solo requiere copiar/pegar comandos
+
+**Commits de esta sesión:**
+```
+3fa7272 docs: add embassy portal experience + fix FastAPI deprecation warning
+048d507 feat: move diploma validation to Vercel serverless (no Railway dependency)
+1e16578 debug: add env var diagnostics to validate-diploma endpoint
+[último] fix: trim OPENAI_API_KEY + remove debug logging
+```
+
+**Estado al cierre:**
+- Validador de diploma en Vercel: desplegado, pendiente confirmar que funcione con el .trim()
+- Railway: sigue muerto, pero ya no es bloqueante (frontend funciona en offline mode + Vercel serverless)
+- Frontend: 100% funcional en klar-app-tawny.vercel.app
+- OPENAI_API_KEY: configurada en Vercel, pendiente validar que el trim resuelva
+
+**Pendientes inmediatos:**
+- [ ] Confirmar que el validador de diploma funciona (después del último deploy)
+- [ ] Si no funciona: borrar y re-crear la variable OPENAI_API_KEY en Vercel sin whitespace
+- [ ] Limpiar archivos temporales (do_commit.bat, push.bat)
+- [ ] Railway: decidir si abandonar o revisar dashboard
+
+**Pendientes generales (heredados):**
+- [ ] Auth: arreglar (borrar usuario viejo, crear nuevo)
+- [ ] Google OAuth (requiere tarjeta en Google Cloud)
+- [ ] Notificaciones push
+- [ ] Stripe para monetizar
+- [ ] Revisar todos los textos para eliminar inglés residual
+- [ ] Aplicar paleta cálida a todas las páginas internas
+- [ ] Documento de arquitectura para aprendizaje de Juan David
