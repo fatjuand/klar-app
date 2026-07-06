@@ -12,16 +12,17 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.json',
   openGraph: {
-    title: 'Klar — Cada paso, bien hecho.',
-    description: 'Migra a Alemania sin sorpresas. La guía que tu asesor debió darte.',
+    title: 'Klar — Migra a Alemania sin sorpresas',
+    description: 'Guía paso a paso para latinos. Selector de visa gratis, checklist de la embajada, plan financiero. Creado por un migrante.',
     type: 'website',
     locale: 'es_ES',
     siteName: 'Klar',
+    url: 'https://klar-app-tawny.vercel.app',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Klar — Cada paso, bien hecho.',
-    description: 'Migra a Alemania sin sorpresas. Selector de visa gratis.',
+    title: 'Klar — Migra a Alemania sin sorpresas',
+    description: 'Selector de visa gratis. Descubre en 2 minutos qué visa te corresponde.',
   },
 }
 

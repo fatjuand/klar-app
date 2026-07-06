@@ -1,4 +1,10 @@
+# Klar — Guía migratoria para Alemania
 User-agent: *
 Allow: /
 
+# Sitemap
 Sitemap: https://klar-app-tawny.vercel.app/sitemap.xml
+
+# Block internal/API routes from indexing
+Disallow: /api/
+Disallow: /auth/callback

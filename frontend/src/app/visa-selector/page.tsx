@@ -378,6 +378,25 @@ function ResultView({ result, onRestart }: { result: VisaEvaluationResponse; onR
           >
             Volver a empezar
           </button>
+
+          {/* Share result */}
+          <button
+            onClick={() => {
+              const text = isEligible
+                ? `🇩🇪 Acabo de descubrir que soy elegible para migrar a Alemania con la ${primary.visa_name} (${total_points}/${primary.min_score_required} puntos). Haz el test gratis →`
+                : `🇩🇪 Hice el test de visa para Alemania — me faltan ${primary.min_score_required - total_points} puntos pero ya sé cómo sumarlos. Pruébalo gratis →`
+              const url = window.location.origin + '/visa-selector'
+              if (navigator.share) {
+                navigator.share({ title: 'Klar — Selector de Visa', text, url })
+              } else {
+                const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`
+                window.open(whatsappUrl, '_blank')
+              }
+            }}
+            className="block w-full text-klar-mint-strong hover:text-success text-sm text-center py-2 font-medium"
+          >
+            📤 Compartir mi resultado
+          </button>
         </div>
       </div>
     </main>
