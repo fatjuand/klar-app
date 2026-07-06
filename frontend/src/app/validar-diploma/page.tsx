@@ -107,7 +107,7 @@ export default function ValidarDiplomaPage() {
         {/* Upload area */}
         <div
           onClick={() => fileInputRef.current?.click()}
-          className="border-2 border-dashed border-klar-sand rounded-klar p-8 text-center cursor-pointer hover:border-klar-orange hover:bg-klar-orange/5 transition-colors mb-6"
+          className="border-2 border-dashed border-klar-sand rounded-klar p-8 text-center cursor-pointer hover:border-klar-mint-strong hover:bg-klar-mint/30 transition-colors mb-6"
         >
           {preview ? (
             // eslint-disable-next-line @next/next/no-img-element

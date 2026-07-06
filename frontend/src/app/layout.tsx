@@ -39,7 +39,7 @@ export default function RootLayout({
         />
         <script defer src="/_vercel/insights/script.js"></script>
       </head>
-      <body className="bg-klar-cream text-klar-blue">
+      <body className="bg-white text-klar-blue">
         <Navbar />
         {children}
       </body>

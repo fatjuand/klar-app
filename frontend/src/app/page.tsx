@@ -3,10 +3,10 @@ import Link from 'next/link'
 export default function LandingPage() {
   return (
     <main className="min-h-screen">
-      {/* Hero Section — warm, inviting, personal */}
+      {/* Hero Section — fresh, clean, mint accents */}
       <section className="flex flex-col items-center justify-center min-h-[70vh] md:min-h-[80vh] px-6 text-center relative overflow-hidden">
-        {/* Subtle warm gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-klar-cream via-white to-klar-sand/20 -z-10" />
+        {/* Subtle mint gradient background */}
+        <div className="absolute inset-0 bg-gradient-to-b from-white via-klar-mint/30 to-white -z-10" />
         
         <p className="text-sm font-medium text-klar-orange mb-4 tracking-wide uppercase">
           Para latinos que migran a Alemania
@@ -23,7 +23,7 @@ export default function LandingPage() {
 
         <Link
           href="/visa-selector"
-          className="bg-klar-orange text-white font-semibold px-8 md:px-10 py-4 md:py-5 rounded-full text-base md:text-lg hover:bg-klar-orange-light hover:scale-105 transition-all shadow-lg shadow-orange-200/50"
+          className="bg-klar-orange text-white font-semibold px-8 md:px-10 py-4 md:py-5 rounded-full text-base md:text-lg hover:bg-klar-orange-light hover:scale-105 transition-all shadow-lg shadow-klar-sand/50"
         >
           Descubrir mi visa ideal — Gratis
         </Link>
@@ -35,7 +35,7 @@ export default function LandingPage() {
       </section>
 
       {/* Pain Points Section */}
-      <section className="bg-klar-sand/30 py-16 px-6">
+      <section className="bg-klar-gray-bg py-16 px-6">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-2xl font-semibold text-center mb-10">
             Lo que te evitas con Klar:
@@ -178,7 +178,7 @@ export default function LandingPage() {
 
 function FeatureCard({ icon, title, description }: { icon: string; title: string; description: string }) {
   return (
-    <div className="border border-gray-200 rounded-klar p-6 hover:shadow-md transition-shadow">
+    <div className="border border-klar-sand/50 rounded-klar p-6 hover:shadow-md hover:border-klar-sand transition-all">
       <span className="text-3xl">{icon}</span>
       <h3 className="text-lg font-semibold mt-3 mb-2">{title}</h3>
       <p className="text-klar-gray-text text-sm">{description}</p>
@@ -188,7 +188,7 @@ function FeatureCard({ icon, title, description }: { icon: string; title: string
 
 function TestimonialCard({ quote, author, context }: { quote: string; author: string; context: string }) {
   return (
-    <div className="bg-klar-cream border border-klar-sand/30 rounded-klar p-5 text-left">
+    <div className="bg-klar-gray-bg border border-klar-sand/30 rounded-klar p-5 text-left">
       <p className="text-sm text-klar-gray-text italic leading-relaxed">&quot;{quote}&quot;</p>
       <div className="mt-4">
         <p className="text-sm font-medium text-klar-blue">{author}</p>
