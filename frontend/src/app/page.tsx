@@ -46,7 +46,7 @@ export default function LandingPage() {
               <span className="text-critical text-xl">✗</span>
               <div>
                 <p className="text-klar-gray-text line-through">&quot;Llegué sin la foto y me devolvieron&quot;</p>
-                <p className="text-klar-blue font-medium">→ Checklist que no olvida nada</p>
+                <p className="text-klar-blue font-medium">→ Lista que no olvida nada</p>
               </div>
             </div>
 
@@ -54,7 +54,7 @@ export default function LandingPage() {
               <span className="text-critical text-xl">✗</span>
               <div>
                 <p className="text-klar-gray-text line-through">&quot;Bloqueé €11.000 antes de tener cita — meses muertos&quot;</p>
-                <p className="text-klar-blue font-medium">→ Timeline financiero inteligente</p>
+                <p className="text-klar-blue font-medium">→ Cronograma financiero inteligente</p>
               </div>
             </div>
 
@@ -82,7 +82,7 @@ export default function LandingPage() {
               context="Colombia → Berlín"
             />
             <TestimonialCard
-              quote="La checklist con los dos portales es exactamente lo que necesitaba. Nadie explica eso tan claro."
+              quote="La lista con los dos portales es exactamente lo que necesitaba. Nadie explica eso tan claro."
               author="Andrés R."
               context="México → Múnich"
             />
@@ -110,12 +110,12 @@ export default function LandingPage() {
             />
             <FeatureCard
               icon="🗺️"
-              title="Roadmap paso a paso"
+              title="Hoja de ruta paso a paso"
               description="12 pasos en orden, con dependencias y tiempos estimados."
             />
             <FeatureCard
               icon="✅"
-              title="Checklists verificadas"
+              title="Listas de verificación"
               description="Cada documento con criterios de validación. No llegas sin nada."
             />
             <FeatureCard
@@ -130,7 +130,7 @@ export default function LandingPage() {
             />
             <FeatureCard
               icon="🔔"
-              title="Alertas de timing"
+              title="Alertas de tiempos"
               description="Te avisa qué hacer y cuándo. Sin sorpresas."
             />
           </div>

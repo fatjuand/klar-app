@@ -210,7 +210,7 @@ function calculateVisaLocally(answers: VisaQuestionAnswer[]): VisaEvaluationResp
   return {
     primary: {
       visa_type: 'chancenkarte',
-      visa_name: 'Chancenkarte (Opportunity Card)',
+      visa_name: 'Chancenkarte (Tarjeta de Oportunidad)',
       score: points,
       min_score_required: 6,
       is_eligible: isEligible,

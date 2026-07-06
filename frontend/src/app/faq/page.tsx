@@ -138,7 +138,7 @@ function FaqCard({ faq, isExpanded, onToggle }: { faq: Faq; isExpanded: boolean;
           {/* Tips */}
           {faq.tips && faq.tips.length > 0 && (
             <div className="mt-4 bg-success/5 border border-success/20 rounded-lg p-3">
-              <p className="text-xs font-semibold text-success mb-2">Tips:</p>
+              <p className="text-xs font-semibold text-success mb-2">Consejos:</p>
               <ul className="space-y-1">
                 {faq.tips.map((tip, i) => (
                   <li key={i} className="text-xs text-klar-gray-text">• {tip}</li>

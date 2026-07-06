@@ -41,7 +41,7 @@ function evaluateLocally(answers: VisaQuestionAnswer[]): VisaEvaluationResponse 
   return {
     primary: {
       visa_type: 'chancenkarte',
-      visa_name: 'Chancenkarte (Opportunity Card)',
+      visa_name: 'Chancenkarte (Tarjeta de Oportunidad)',
       score: points,
       min_score_required: 6,
       is_eligible: points >= 6,
@@ -362,7 +362,7 @@ function ResultView({ result, onRestart }: { result: VisaEvaluationResponse; onR
               href="/roadmap"
               className="block w-full bg-klar-orange text-white font-semibold px-6 py-4 rounded-lg text-center hover:bg-orange-600 transition-colors"
             >
-              Ver mi roadmap completo →
+              Ver mi hoja de ruta completa →
             </a>
           ) : (
             <a

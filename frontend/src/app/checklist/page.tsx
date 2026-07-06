@@ -32,7 +32,7 @@ export default function ChecklistPage() {
       return (
         <main className="min-h-screen px-6 py-12">
           <div className="max-w-2xl mx-auto text-center">
-            <p className="text-klar-gray-text">No se pudo cargar la checklist. Recarga la página.</p>
+            <p className="text-klar-gray-text">No se pudo cargar la lista de documentos. Recarga la página.</p>
           </div>
         </main>
       )
@@ -66,11 +66,11 @@ export default function ChecklistPage() {
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <Link href="/roadmap" className="text-klar-gray-text text-sm hover:text-klar-blue mb-6 block">
-          ← Roadmap
+          ← Hoja de ruta
         </Link>
 
         <h1 className="text-2xl font-bold text-klar-blue mb-2">
-          Checklist — Cita en la Embajada
+          Lista de Documentos — Cita en la Embajada
         </h1>
 
         {/* Critical Warning Banner */}
@@ -149,7 +149,7 @@ export default function ChecklistPage() {
         {/* All complete message */}
         {allComplete && (
           <div className="mt-8 bg-success/10 border border-success/30 rounded-klar p-6 text-center">
-            <p className="text-lg font-semibold text-klar-blue">Checklist completa.</p>
+            <p className="text-lg font-semibold text-klar-blue">Lista completa.</p>
             <p className="text-sm text-klar-gray-text mt-1">
               Tienes todos los documentos. Ve tranquilo a tu cita.
             </p>

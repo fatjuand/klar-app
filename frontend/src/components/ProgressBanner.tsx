@@ -8,7 +8,7 @@ interface ProgressBannerProps {
 
 const FLOW_STEPS = [
   { id: 'visa', label: '1. Elige tu visa', href: '/visa-selector' },
-  { id: 'roadmap', label: '2. Tu roadmap', href: '/roadmap' },
+  { id: 'roadmap', label: '2. Tu hoja de ruta', href: '/roadmap' },
   { id: 'checklist', label: '3. Documentos', href: '/checklist' },
   { id: 'finance', label: '4. Finanzas', href: '/finance' },
   { id: 'faq', label: '5. Dudas', href: '/faq' },

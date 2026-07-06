@@ -342,7 +342,7 @@ function SectorCard({
 
           {/* Tips */}
           <div>
-            <p className="text-xs font-semibold text-klar-blue uppercase mb-2">Tips del sector:</p>
+            <p className="text-xs font-semibold text-klar-blue uppercase mb-2">Consejos del sector:</p>
             <ul className="space-y-1">
               {sector.tips.map((tip, i) => (
                 <li key={i} className="text-xs text-klar-gray-text flex gap-2">

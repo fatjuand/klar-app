@@ -53,7 +53,7 @@ export default function RoadmapPage() {
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <h1 className="text-3xl font-bold text-klar-blue mb-2">
-          Tu Roadmap — Chancenkarte
+          Tu Hoja de Ruta — Chancenkarte
         </h1>
         <p className="text-klar-gray-text mb-6">
           12 pasos hasta Alemania. Marca los que vayas completando.
@@ -141,7 +141,7 @@ export default function RoadmapPage() {
                     {/* Tips */}
                     {step.tips.length > 0 && (
                       <div className="mb-4">
-                        <p className="text-xs font-semibold text-klar-blue uppercase mb-2">Tips</p>
+                        <p className="text-xs font-semibold text-klar-blue uppercase mb-2">Consejos</p>
                         <ul className="space-y-1">
                           {step.tips.map((tip, i) => (
                             <li key={i} className="text-sm text-klar-gray-text flex gap-2">

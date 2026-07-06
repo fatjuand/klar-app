@@ -106,7 +106,7 @@ export default function CitasPage() {
 
             {/* Tips for this embassy */}
             <div className="mt-4 border-t border-klar-sand/50 pt-4">
-              <p className="text-xs font-semibold text-klar-blue mb-2">Tips para conseguir cita:</p>
+              <p className="text-xs font-semibold text-klar-blue mb-2">Consejos para conseguir cita:</p>
               <ul className="space-y-1 text-xs text-klar-gray-text">
                 <li>• Intenta entre 2-5 AM (hora local) — menos tráfico en el portal</li>
                 <li>• Ten tus datos listos para copiar y pegar rápido</li>

@@ -162,7 +162,7 @@ function FinanceItemCard({ item }: { item: { concept: string; name: string; amou
         onClick={() => setExpanded(!expanded)}
         className="text-xs text-klar-orange mt-2 hover:underline"
       >
-        {expanded ? 'Ocultar tips ▲' : 'Ver tips ▼'}
+        {expanded ? 'Ocultar consejos ▲' : 'Ver consejos ▼'}
       </button>
 
       {expanded && item.tips.length > 0 && (

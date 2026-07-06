@@ -59,7 +59,7 @@ export default function SobrePage() {
           <p>
             Klar organiza todo eso en un solo lugar. Paso a paso. Con alertas. 
             Con las dos listas que la embajada no te explica claramente. 
-            Con el timing financiero que ningún asesor te detalla.
+            Con los tiempos financieros que ningún asesor te detalla.
           </p>
 
           <div className="bg-klar-orange/5 border border-klar-orange/20 rounded-klar p-6 mt-6">

@@ -38,7 +38,7 @@ export default function ProfilePage() {
               {!visaResult.primary.is_eligible && (
                 <p className="text-xs text-warning mt-2">
                   Te faltan {visaResult.primary.min_score_required - visaResult.total_points} puntos.
-                  Revisa las opciones para sumar puntos en el roadmap.
+                  Revisa las opciones para sumar puntos en la hoja de ruta.
                 </p>
               )}
             </div>
@@ -60,7 +60,7 @@ export default function ProfilePage() {
           <QuickCard
             href="/roadmap"
             icon="🗺️"
-            title="Mi Roadmap"
+            title="Mi Hoja de Ruta"
             subtitle={`12 pasos — ${completedSteps.size} completados`}
             progress={roadmapProgress}
           />
@@ -108,7 +108,7 @@ export default function ProfilePage() {
           ) : completedSteps.size === 0 ? (
             <>
               <p className="text-klar-blue font-semibold">
-                Comienza tu roadmap — marca tu primer paso
+                Comienza tu hoja de ruta — marca tu primer paso
               </p>
               <p className="text-xs text-klar-gray-text mt-1">
                 Ya sabes tu visa. Ahora sigue el camino paso a paso.
@@ -117,13 +117,13 @@ export default function ProfilePage() {
                 href="/roadmap"
                 className="inline-block mt-3 text-sm text-klar-orange font-medium hover:underline"
               >
-                Ir al roadmap →
+                Ir a la hoja de ruta →
               </Link>
             </>
           ) : (
             <>
               <p className="text-klar-blue font-semibold">
-                Sigue con el paso {completedSteps.size + 1} de tu roadmap
+                Sigue con el paso {completedSteps.size + 1} de tu hoja de ruta
               </p>
               <p className="text-xs text-klar-gray-text mt-1">
                 Llevas {completedSteps.size} de 12 — {roadmapProgress}% completado.
@@ -132,7 +132,7 @@ export default function ProfilePage() {
                 href="/roadmap"
                 className="inline-block mt-3 text-sm text-klar-orange font-medium hover:underline"
               >
-                Continuar roadmap →
+                Continuar hoja de ruta →
               </Link>
             </>
           )}

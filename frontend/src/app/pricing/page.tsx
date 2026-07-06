@@ -15,29 +15,29 @@ const PLANS = [
     highlighted: false,
     features: [
       { text: 'Selector de visa inteligente', included: true },
-      { text: 'Roadmap básico (12 pasos)', included: true },
+      { text: 'Hoja de ruta básica (12 pasos)', included: true },
       { text: 'FAQ (20 preguntas)', included: true },
       { text: 'Guía de búsqueda de empleo', included: true },
-      { text: 'Checklists completas con validación', included: false },
-      { text: 'Timeline personalizado con alertas', included: false },
+      { text: 'Listas de verificación completas', included: false },
+      { text: 'Cronograma personalizado con alertas', included: false },
       { text: 'Plan financiero detallado', included: false },
       { text: 'Sincronización en la nube', included: false },
     ],
   },
   {
     id: 'explorer',
-    name: 'Explorer',
+    name: 'Explorador',
     price: '14.99€',
     period: '/mes',
     description: 'Para quienes ya decidieron migrar. Todo lo que necesitas.',
-    cta: 'Comenzar Explorer',
+    cta: 'Comenzar Explorador',
     ctaHref: '/auth',
     highlighted: true,
     features: [
       { text: 'Todo lo del plan Gratis', included: true },
-      { text: 'Checklists completas con criterios de validación', included: true },
-      { text: 'Timeline personalizado con alertas', included: true },
-      { text: 'Plan financiero detallado con timing', included: true },
+      { text: 'Listas de verificación con criterios de validación', included: true },
+      { text: 'Cronograma personalizado con alertas', included: true },
+      { text: 'Plan financiero detallado con tiempos', included: true },
       { text: 'Sincronización en la nube (multi-dispositivo)', included: true },
       { text: 'Mensajes de acompañamiento', included: true },
       { text: 'Guía de documentos con ejemplos reales', included: false },
@@ -54,14 +54,14 @@ const PLANS = [
     ctaHref: '/auth',
     highlighted: false,
     features: [
-      { text: 'Todo lo del plan Explorer', included: true },
+      { text: 'Todo lo del plan Explorador', included: true },
       { text: 'Guía de documentos con ejemplos reales', included: true },
       { text: 'Comparador "lo que pide la embajada vs lo que tienes"', included: true },
       { text: 'Acceso de por vida (sin suscripción)', included: true },
       { text: 'Actualizaciones futuras incluidas', included: true },
       { text: 'Validador de documentos con IA (próximamente)', included: true },
       { text: 'Soporte prioritario', included: true },
-      { text: 'Acceso anticipado a nuevas features', included: true },
+      { text: 'Acceso anticipado a nuevas funciones', included: true },
     ],
   },
 ]
@@ -127,7 +127,7 @@ export default function PricingPage() {
           <div className="space-y-4">
             <FaqItem
               question="¿Puedo usar todo gratis?"
-              answer="Sí. El selector de visa, roadmap básico, FAQ, y guía de empleo son gratis para siempre. Los planes de pago agregan herramientas avanzadas como checklists con validación, timeline con alertas, y plan financiero detallado."
+              answer="Sí. El selector de visa, hoja de ruta básica, preguntas frecuentes, y guía de empleo son gratis para siempre. Los planes de pago agregan herramientas avanzadas como listas con validación, cronograma con alertas, y plan financiero detallado."
             />
             <FaqItem
               question="¿El plan Premium es pago único de verdad?"
