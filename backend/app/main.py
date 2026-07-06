@@ -4,10 +4,26 @@ Klar: "Cada paso, bien hecho."
 Migration guidance platform — clear, verified, step by step.
 """
 
+import logging
+import sys
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+# Configure logging early so startup issues are visible in Railway logs
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+    stream=sys.stdout,
+)
+logger = logging.getLogger(__name__)
+
+logger.info("Starting Klar API...")
+
 from app.config import settings
+
+logger.info(f"Environment: {settings.environment}, Port will be assigned by Railway")
+
 from app.routers import anabin, documents, faq, health, roadmap, timeline, visa_selector
 
 app = FastAPI(

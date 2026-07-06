@@ -25,10 +25,21 @@ backend/
 ```
 NO usar: `nixpacks.toml`, `railway.toml`, `railway.json`, nombres custom de requirements.
 
-### Settings del servicio en Railway (si auto-detect falla):
-- **Build Command:** `pip install -r requirements.txt`
-- **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-- **Root Directory:** `backend`
+### Railway Variables configuradas (verificado 2026-07-06):
+Las siguientes variables ya están en Railway (pestaña Variables del servicio klar-app):
+- `ALLOWED_ORIGINS` ✅
+- `ENVIRONMENT` ✅
+- `MISE_PYTHON_GITHUB_ATTESTATIONS` ✅
+- `OPENAI_API_KEY` ✅
+- + 8 variables agregadas por Railway automáticamente
+
+**NO repetir:** las variables ya están ahí. Si el validador de diploma no funciona, el problema NO es la falta de variables en Railway.
+
+### Posibles causas si el validador sigue fallando:
+1. El Dockerfile no expone el puerto correcto (debe usar `$PORT`)
+2. El deploy de Railway sigue usando un build viejo (verificar en Deployments si dice "Active" con commit reciente)
+3. La variable `NEXT_PUBLIC_API_URL` en Vercel no apunta a Railway (`https://klar-app-production-f43c.up.railway.app`)
+4. CORS: verificar que `ALLOWED_ORIGINS` en Railway incluya `https://klar-app-tawny.vercel.app`
 
 ---
 
