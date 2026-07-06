@@ -61,6 +61,9 @@ const QUESTIONS = [
     id: 'has_degree',
     text: '¿Tienes título universitario o formación profesional?',
     description: 'Selecciona la opción que mejor describe tu situación académica.',
+    tip: '💡 ¿No sabes si tu universidad está reconocida? Usa nuestro validador con IA — sube foto de tu diploma y te decimos al instante.',
+    tipLink: '/validar-diploma',
+    tipLinkText: 'Validar mi diploma →',
     options: [
       { value: 'university_recognized', label: 'Título universitario reconocido en Alemania' },
       { value: 'university_unrecognized', label: 'Título universitario (no verificado en Anabin)' },
@@ -223,7 +226,19 @@ export default function VisaSelectorPage() {
           {question.text}
         </h2>
         {question.description && (
-          <p className="text-klar-gray-text text-sm mb-6">{question.description}</p>
+          <p className="text-klar-gray-text text-sm mb-4">{question.description}</p>
+        )}
+
+        {/* Tip with link (e.g., diploma validator) */}
+        {question.tip && (
+          <div className="bg-klar-gray-bg border border-klar-sand/30 rounded-klar p-3 mb-6">
+            <p className="text-xs text-klar-gray-text">{question.tip}</p>
+            {question.tipLink && (
+              <a href={question.tipLink} target="_blank" className="text-xs text-klar-orange font-medium hover:underline mt-1 inline-block">
+                {question.tipLinkText}
+              </a>
+            )}
+          </div>
         )}
 
         {/* Options */}
