@@ -1,0 +1,93 @@
+{
+  "country": "CL",
+  "country_name": "Chile",
+  "last_verified": "2026-07-06",
+  "source": "anabin.kmk.org — verificación manual",
+  "disclaimer": "Información de referencia. Verifica siempre en anabin.kmk.org antes de tomar decisiones.",
+  "universities": [
+    {
+      "name": "Universidad de Chile",
+      "city": "Santiago",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Universidad pública más antigua de Chile."
+    },
+    {
+      "name": "Pontificia Universidad Católica de Chile",
+      "city": "Santiago",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Top 1 en rankings latinoamericanos."
+    },
+    {
+      "name": "Universidad de Concepción",
+      "city": "Concepción",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Técnica Federico Santa María",
+      "city": "Valparaíso",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Fuerte en ingeniería y tecnología."
+    },
+    {
+      "name": "Universidad de Santiago de Chile (USACH)",
+      "city": "Santiago",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Austral de Chile",
+      "city": "Valdivia",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Católica de Valparaíso",
+      "city": "Valparaíso",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad de Talca",
+      "city": "Talca",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Diego Portales",
+      "city": "Santiago",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Adolfo Ibáñez",
+      "city": "Santiago / Viña del Mar",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad de los Andes (Chile)",
+      "city": "Santiago",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad del Desarrollo",
+      "city": "Santiago / Concepción",
+      "status": "H+/-",
+      "status_label": "Parcialmente reconocida",
+      "notes": "Algunos programas reconocidos. Verificar en Anabin."
+    }
+  ]
+}

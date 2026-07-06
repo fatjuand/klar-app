@@ -1,0 +1,114 @@
+{
+  "country": "AR",
+  "country_name": "Argentina",
+  "last_verified": "2026-07-06",
+  "source": "anabin.kmk.org — verificación manual",
+  "disclaimer": "Información de referencia. Verifica siempre en anabin.kmk.org antes de tomar decisiones.",
+  "universities": [
+    {
+      "name": "Universidad de Buenos Aires (UBA)",
+      "city": "Buenos Aires",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Una de las más reconocidas de Latinoamérica."
+    },
+    {
+      "name": "Universidad Nacional de La Plata",
+      "city": "La Plata",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Nacional de Córdoba",
+      "city": "Córdoba",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Universidad más antigua de Argentina."
+    },
+    {
+      "name": "Instituto Tecnológico de Buenos Aires (ITBA)",
+      "city": "Buenos Aires",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": "Fuerte en ingeniería y tecnología."
+    },
+    {
+      "name": "Universidad Nacional de Rosario",
+      "city": "Rosario",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Nacional del Litoral",
+      "city": "Santa Fe",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Austral",
+      "city": "Buenos Aires / Pilar",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Torcuato Di Tella",
+      "city": "Buenos Aires",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad de San Andrés",
+      "city": "Buenos Aires",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Nacional de Tucumán",
+      "city": "San Miguel de Tucumán",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Nacional del Sur",
+      "city": "Bahía Blanca",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad de Palermo",
+      "city": "Buenos Aires",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Nacional de Cuyo",
+      "city": "Mendoza",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad Católica Argentina (UCA)",
+      "city": "Buenos Aires",
+      "status": "H+",
+      "status_label": "Reconocida",
+      "notes": ""
+    },
+    {
+      "name": "Universidad del Salvador (USAL)",
+      "city": "Buenos Aires",
+      "status": "H+/-",
+      "status_label": "Parcialmente reconocida",
+      "notes": "Algunos programas reconocidos. Verificar en Anabin."
+    }
+  ]
+}

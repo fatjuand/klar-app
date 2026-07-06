@@ -3,11 +3,17 @@ import { NextRequest, NextResponse } from 'next/server'
 import universitiesCO from '@/data/anabin/universities_colombia.json'
 import universitiesMX from '@/data/anabin/universities_mx.json'
 import universitiesPE from '@/data/anabin/universities_pe.json'
+import universitiesCL from '@/data/anabin/universities_cl.json'
+import universitiesAR from '@/data/anabin/universities_ar.json'
+import universitiesBR from '@/data/anabin/universities_br.json'
 
 const allUniversities = [
   ...universitiesCO.universities.map(u => ({ ...u, country_code: 'CO' })),
   ...universitiesMX.universities.map(u => ({ ...u, country_code: 'MX' })),
   ...universitiesPE.universities.map(u => ({ ...u, country_code: 'PE' })),
+  ...universitiesCL.universities.map(u => ({ ...u, country_code: 'CL' })),
+  ...universitiesAR.universities.map(u => ({ ...u, country_code: 'AR' })),
+  ...universitiesBR.universities.map(u => ({ ...u, country_code: 'BR' })),
 ]
 
 export async function GET(request: NextRequest) {
