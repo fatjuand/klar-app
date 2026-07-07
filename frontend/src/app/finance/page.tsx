@@ -58,9 +58,15 @@ export default function FinancePage() {
         <h1 className="text-3xl font-bold text-klar-blue mb-2">
           Plan Financiero — Chancenkarte
         </h1>
-        <p className="text-klar-gray-text mb-8">
+        <p className="text-klar-gray-text mb-4">
           Cuánto necesitas, cuándo, y cómo no quedarte sin liquidez.
         </p>
+
+        {/* Credibility badge */}
+        <div className="flex items-center gap-2 mb-6 text-xs text-klar-mint-strong">
+          <span>✓</span>
+          <span>Montos basados en requisitos oficiales 2026. Fuentes: Auswärtiges Amt, Expatrio, DAAD.</span>
+        </div>
 
         {/* Total Summary */}
         <div className="bg-klar-blue rounded-klar p-6 text-white mb-8">

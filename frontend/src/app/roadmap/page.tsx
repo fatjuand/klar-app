@@ -75,9 +75,15 @@ export default function RoadmapPage() {
         <h1 className="text-3xl font-bold text-klar-blue mb-2">
           Tu Hoja de Ruta — Chancenkarte
         </h1>
-        <p className="text-klar-gray-text mb-6">
+        <p className="text-klar-gray-text mb-4">
           12 pasos hasta Alemania. Marca los que vayas completando.
         </p>
+
+        {/* Credibility badge */}
+        <div className="flex items-center gap-2 mb-6 text-xs text-klar-mint-strong">
+          <span>✓</span>
+          <span>Información basada en fuentes oficiales del gobierno alemán — verificada y actualizada 2026</span>
+        </div>
 
         {/* Progress bar */}
         <div className="mb-8">
