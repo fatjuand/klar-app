@@ -310,11 +310,38 @@ export default function CalculadoraPage() {
         </Link>
 
         <h1 className="text-3xl font-bold text-klar-blue mb-2">
-          Calculadora de gastos
+          Calculadora financiera
         </h1>
-        <p className="text-klar-gray-text mb-8">
-          Calcula exactamente cuánto dinero necesitas según tu tipo de visa, país y ciudad. Cada dato tiene fuente verificable.
+        <p className="text-klar-gray-text mb-6">
+          Planifica tu vida en Alemania con números reales. Cada dato tiene fuente verificable.
         </p>
+
+        {/* Tools hub */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-8">
+          <div className="p-3 rounded-klar border-2 border-klar-orange bg-klar-orange/5 text-center">
+            <p className="text-lg">💰</p>
+            <p className="text-[11px] font-medium text-klar-blue">Presupuesto</p>
+            <p className="text-[9px] text-klar-gray-text">Proceso migratorio</p>
+          </div>
+          <Link href="/calculadora/comparar" className="p-3 rounded-klar border border-klar-sand/50 text-center hover:border-klar-orange/50 transition-colors">
+            <p className="text-lg">🔄</p>
+            <p className="text-[11px] font-medium text-klar-blue">Comparar</p>
+            <p className="text-[9px] text-klar-gray-text">Ciudades side by side</p>
+          </Link>
+          <Link href="/calculadora/meta-ahorro" className="p-3 rounded-klar border border-klar-sand/50 text-center hover:border-klar-orange/50 transition-colors">
+            <p className="text-lg">🎯</p>
+            <p className="text-[11px] font-medium text-klar-blue">Meta ahorro</p>
+            <p className="text-[9px] text-klar-gray-text">¿Cuánto necesito ganar?</p>
+          </Link>
+          <Link href="/calculadora/remesas" className="p-3 rounded-klar border border-klar-sand/50 text-center hover:border-klar-orange/50 transition-colors">
+            <p className="text-lg">💸</p>
+            <p className="text-[11px] font-medium text-klar-blue">Remesas</p>
+            <p className="text-[9px] text-klar-gray-text">Enviar a tu familia</p>
+          </Link>
+        </div>
+        <Link href="/calculadora/escenarios" className="block mb-8 p-3 rounded-klar border border-klar-sand/50 text-center hover:border-klar-orange/50 transition-colors">
+          <p className="text-sm font-medium text-klar-blue">📊 Simulador de escenarios — ¿Qué pasa si cambio de ciudad o salario?</p>
+        </Link>
 
         {/* Form */}
         <div className="space-y-6 mb-8">
