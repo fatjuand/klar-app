@@ -73,7 +73,7 @@ export default function AnabinPage() {
           <button
             onClick={handleSearch}
             disabled={query.length < 2 || loading}
-            className="bg-klar-orange text-white font-medium px-6 py-3 rounded-klar hover:bg-klar-orange-light disabled:bg-klar-sand disabled:text-klar-gray-text disabled:cursor-not-allowed transition-colors"
+            className="bg-klar-orange text-white font-medium px-6 py-3 rounded-klar hover:bg-klar-orange-light disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed transition-colors"
           >
             {loading ? '...' : 'Buscar'}
           </button>

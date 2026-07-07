@@ -176,7 +176,7 @@ export default function ValidarDiplomaPage() {
                 <button
                   onClick={handleSearch}
                   disabled={searchQuery.length < 2 || searchLoading}
-                  className="bg-klar-orange text-white font-medium px-6 py-3 rounded-klar hover:bg-klar-orange-light transition-colors disabled:bg-klar-sand disabled:text-klar-gray-text disabled:cursor-not-allowed"
+                  className="bg-klar-orange text-white font-medium px-6 py-3 rounded-klar hover:bg-klar-orange-light transition-colors disabled:bg-gray-200 disabled:text-gray-400 disabled:cursor-not-allowed"
                 >
                   {searchLoading ? '...' : 'Buscar'}
                 </button>
