@@ -19,11 +19,20 @@ export const metadata: Metadata = {
     locale: 'es_ES',
     siteName: 'Klar',
     url: 'https://www.soyklar.com',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Klar — Tu camino a Alemania, sin sorpresas',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Klar — Tu camino a Alemania, sin sorpresas',
     description: 'Selector de visa gratis. Descubre en 2 minutos qué visa te corresponde.',
+    images: ['/twitter-image'],
   },
 }
 

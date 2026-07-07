@@ -15,7 +15,7 @@ export default async function OGImage() {
     (
       <div
         style={{
-          background: 'linear-gradient(135deg, #1B2B5E 0%, #2D4A8C 100%)',
+          background: 'linear-gradient(135deg, #1A2744 0%, #2D4A7C 100%)',
           width: '100%',
           height: '100%',
           display: 'flex',
@@ -23,8 +23,21 @@ export default async function OGImage() {
           alignItems: 'center',
           justifyContent: 'center',
           padding: '60px',
+          position: 'relative',
         }}
       >
+        {/* Top mint accent bar */}
+        <div
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: '6px',
+            background: 'linear-gradient(90deg, #5BBFA0 0%, #E85D20 100%)',
+          }}
+        />
+
         {/* Logo / Brand */}
         <div
           style={{
@@ -36,14 +49,14 @@ export default async function OGImage() {
         >
           <div
             style={{
-              width: '64px',
-              height: '64px',
+              width: '68px',
+              height: '68px',
               borderRadius: '16px',
-              background: '#F27127',
+              background: '#E85D20',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '36px',
+              fontSize: '38px',
               fontWeight: 700,
               color: 'white',
             }}
@@ -52,7 +65,7 @@ export default async function OGImage() {
           </div>
           <span
             style={{
-              fontSize: '48px',
+              fontSize: '52px',
               fontWeight: 700,
               color: 'white',
               letterSpacing: '-1px',
@@ -65,12 +78,12 @@ export default async function OGImage() {
         {/* Tagline */}
         <h1
           style={{
-            fontSize: '56px',
+            fontSize: '54px',
             fontWeight: 700,
             color: 'white',
             textAlign: 'center',
             lineHeight: 1.2,
-            margin: '0 0 20px 0',
+            margin: '0 0 24px 0',
           }}
         >
           Tu camino a Alemania, sin sorpresas
@@ -79,8 +92,8 @@ export default async function OGImage() {
         {/* Subtitle */}
         <p
           style={{
-            fontSize: '28px',
-            color: '#E8DFD5',
+            fontSize: '26px',
+            color: '#B8E4D8',
             textAlign: 'center',
             margin: 0,
             maxWidth: '800px',
@@ -96,11 +109,11 @@ export default async function OGImage() {
             bottom: '40px',
             display: 'flex',
             alignItems: 'center',
-            gap: '8px',
+            gap: '10px',
           }}
         >
-          <span style={{ fontSize: '20px', color: '#F27127' }}>●</span>
-          <span style={{ fontSize: '20px', color: '#E8DFD5' }}>
+          <span style={{ fontSize: '20px', color: '#5BBFA0' }}>●</span>
+          <span style={{ fontSize: '20px', color: '#E6F7F2' }}>
             soyklar.com — Cada paso, bien hecho.
           </span>
         </div>
