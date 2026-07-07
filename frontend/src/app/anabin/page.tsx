@@ -124,34 +124,6 @@ export default function AnabinPage() {
           </div>
         )}
 
-        {/* Explanation */}
-        <div className="mt-8 bg-klar-gray-bg rounded-klar p-6">
-          <h3 className="font-semibold text-klar-blue mb-3">¿Qué significan los estados?</h3>
-          <div className="space-y-3">
-            <div className="flex items-start gap-3">
-              <span className="bg-success/10 text-success text-xs font-bold px-2 py-1 rounded-full flex-shrink-0">H+</span>
-              <div>
-                <p className="text-sm font-medium text-klar-blue">Reconocida</p>
-                <p className="text-xs text-klar-gray-text">Tu título es equivalente a uno alemán. Suma puntos completos para la Chancenkarte.</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="bg-warning/10 text-warning text-xs font-bold px-2 py-1 rounded-full flex-shrink-0">H+/-</span>
-              <div>
-                <p className="text-sm font-medium text-klar-blue">Parcialmente reconocida</p>
-                <p className="text-xs text-klar-gray-text">Algunos programas reconocidos, otros no. Necesitas verificar tu programa específico en Anabin o solicitar evaluación a KMK.</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <span className="bg-critical/10 text-critical text-xs font-bold px-2 py-1 rounded-full flex-shrink-0">H-</span>
-              <div>
-                <p className="text-sm font-medium text-klar-blue">No reconocida como universitaria</p>
-                <p className="text-xs text-klar-gray-text">La institución no es considerada universitaria por Alemania. Puede contar como formación técnica/vocacional — necesitas evaluación por ZAB.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* Disclaimer */}
         <p className="text-xs text-klar-gray-text text-center mt-6">
           Información de referencia basada en anabin.kmk.org.
