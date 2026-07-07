@@ -9,7 +9,7 @@ const PLANS = {
   explorador: {
     name: 'Klar Explorador',
     description: 'Todo sin límites: calculadoras, validador IA, Anabin completo, escenarios.',
-    price: 1999, // €19.99 in cents
+    price: 2499, // €24.99 in cents
     mode: 'subscription' as const,
     interval: 'month' as const,
   },

@@ -247,3 +247,59 @@ Estas son tareas administrativas, legales y de negocio que NO se resuelven con c
 
 *Última actualización: 2026-07-06*
 *Generado por Kiro para Juan David — CEO de Klar*
+
+---
+
+## 📈 Estrategia de Precios — Roadmap de Incrementos
+
+### Precios actuales (julio 2026):
+| Plan | Precio | Modelo |
+|------|--------|--------|
+| Gratis | €0 | Limitado |
+| Explorador | €24.99/mes | Suscripción mensual |
+| Pro | €69.99 único | De por vida |
+
+### Fase 2 — Subir cuando haya tracción (100-500 usuarios):
+| Plan | Precio nuevo | Condición para subir |
+|------|-------------|---------------------|
+| Explorador | €29.99/mes | 10+ testimonios reales |
+| Pro | €79.99 único | 200+ usuarios registrados |
+| Nota: | "Los primeros 100 pagaron precio fundador" | Urgencia + exclusividad |
+
+### Fase 3 — Consolidado (500+ usuarios):
+| Plan | Precio nuevo | Condición para subir |
+|------|-------------|---------------------|
+| Explorador | €34.99/mes | Chat IA personalizado incluido |
+| Pro | €99.99 único | App móvil + comunidad activa |
+| Empresas | €99/empleado | Panel B2B para HR |
+
+### Regla de oro:
+> Precio máximo = 1% del gasto total del proceso (€12.000 × 1% = €120). Más de eso y compites con asesores humanos.
+
+---
+
+## 🚀 Ideas para Aumentar Valor (justifican subida de precio)
+
+### Para Fase 2:
+- [ ] Chat IA personalizado (responde preguntas del proceso)
+- [ ] Comparador "lo que pide la embajada vs lo que tienes"
+- [ ] Notificaciones push (recordatorios de deadlines)
+- [ ] Guía paso a paso del portal digital.diplo.de
+- [ ] +200 universidades en Anabin
+
+### Para Fase 3:
+- [ ] App móvil (Expo/React Native)
+- [ ] Comunidad de usuarios (foro/chat entre migrantes)
+- [ ] Marketplace de asesores certificados
+- [ ] Soporte humano por chat (incluido en Pro)
+- [ ] Partnerships con Expatrio/Fintiba (comisión por apertura)
+- [ ] Multi-idioma (inglés, portugués)
+
+### Para subir a €149+ (Fase 4):
+- [ ] Klar Card (tarjeta para migrantes, partnership bancario)
+- [ ] Acompañamiento 1:1 automatizado (IA + humano)
+- [ ] Garantía de satisfacción ("si no te aprueban la visa, te devolvemos el dinero")
+
+---
+
+*Última actualización: 2026-07-07*

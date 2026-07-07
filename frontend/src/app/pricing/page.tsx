@@ -29,7 +29,7 @@ const PLANS = [
   {
     id: 'explorer',
     name: 'Explorador',
-    price: '19.99€',
+    price: '24.99€',
     period: '/mes',
     description: 'Para quienes ya decidieron migrar. Todo lo que necesitas, sin límites.',
     cta: 'Comenzar Explorador',
