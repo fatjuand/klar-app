@@ -1,9 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Stripe from 'stripe'
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
-  apiVersion: '2026-06-24.dahlia',
-})
+function getStripe() {
+  const key = process.env.STRIPE_SECRET_KEY
+  if (!key) {
+    throw new Error('STRIPE_SECRET_KEY not configured')
+  }
+  return new Stripe(key, {
+    apiVersion: '2026-06-24.dahlia',
+  })
+}
 
 const PLANS = {
   explorador: {
@@ -37,7 +43,7 @@ export async function POST(request: NextRequest) {
     let session
 
     if (selectedPlan.mode === 'subscription') {
-      session = await stripe.checkout.sessions.create({
+      session = await getStripe().checkout.sessions.create({
         mode: 'subscription',
         payment_method_types: ['card'],
         customer_email: userEmail || undefined,
@@ -60,7 +66,7 @@ export async function POST(request: NextRequest) {
         metadata: { plan },
       })
     } else {
-      session = await stripe.checkout.sessions.create({
+      session = await getStripe().checkout.sessions.create({
         mode: 'payment',
         payment_method_types: ['card'],
         customer_email: userEmail || undefined,
