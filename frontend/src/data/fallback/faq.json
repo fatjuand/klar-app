@@ -44,9 +44,9 @@
     {
       "id": "faq_006",
       "question": "¿Cómo sé si mi título está reconocido en Alemania?",
-      "answer": "Busca tu universidad en anabin.kmk.org. Si aparece con calificación H+ significa que está reconocida.",
+      "answer": "Busca tu universidad en anabin.kmk.org. Si aparece con calificación H+ significa que está reconocida. Anabin es la base de datos oficial de la KMK (= Conferencia de Ministros de Educación de Alemania).",
       "category": "documentos",
-      "tips": ["Anabin es la base de datos oficial: anabin.kmk.org", "H+ = reconocida | H+/- = parcialmente | H- = no reconocida"],
+      "tips": ["Anabin es la base de datos oficial de la KMK: anabin.kmk.org", "H+ = reconocida | H+/- = parcialmente | H- = no reconocida"],
       "common_error": "Asumir que porque tu título es válido en tu país, automáticamente es válido en Alemania."
     },
     {

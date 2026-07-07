@@ -23,12 +23,12 @@
     {
       "id": 2,
       "title": "Verificar reconocimiento de título",
-      "description": "Confirma que tu título universitario o formación profesional es reconocido en Alemania a través de Anabin o KMK.",
+      "description": "Confirma que tu título universitario o formación profesional es reconocido en Alemania a través de Anabin o la KMK (= Conferencia de Ministros de Educación de Alemania — el organismo que decide si tu título es equivalente).",
       "estimated_days": 14,
       "depends_on": 1,
       "tips": [
         "Busca tu universidad en anabin.kmk.org — si aparece como H+ está reconocida",
-        "Si no aparece, necesitas evaluación formal por KMK (toma 2-4 semanas)",
+        "Si no aparece, necesitas evaluación formal por la KMK (= Conferencia de Ministros de Educación). Toma 2-4 semanas.",
         "Algunos títulos técnicos requieren evaluación adicional"
       ],
       "common_mistakes": [

@@ -194,7 +194,7 @@ export default function ValidarDiplomaPage() {
                       No encontramos &quot;{searchQuery}&quot; en nuestra base de datos Anabin ({searchTotal} resultados).
                     </p>
                     <p className="text-xs text-klar-gray-text mt-2">
-                      Esto NO significa que tu título no sea válido. Puede que necesites una evaluación formal por KMK. 
+                      Esto NO significa que tu título no sea válido. Puede que necesites una evaluación formal por la KMK (= Conferencia de Ministros de Educación de Alemania). 
                       <a href="https://anabin.kmk.org" target="_blank" rel="noopener noreferrer" className="text-klar-orange hover:underline ml-1">
                         Buscar directamente en anabin.kmk.org ↗
                       </a>
@@ -225,7 +225,7 @@ export default function ValidarDiplomaPage() {
                             <p className="text-success">✅ <strong>Reconocida.</strong> Tu título de esta universidad es válido para la Chancenkarte (+4 puntos).</p>
                           )}
                           {uni.status === 'H+/-' && (
-                            <p className="text-warning">⚠️ <strong>Parcialmente reconocida.</strong> Algunos programas son válidos, otros requieren evaluación adicional por KMK.</p>
+                            <p className="text-warning">⚠️ <strong>Parcialmente reconocida.</strong> Algunos programas son válidos, otros requieren evaluación adicional por la KMK (= Conferencia de Ministros de Educación).</p>
                           )}
                           {uni.status === 'H-' && (
                             <p className="text-critical">❌ <strong>No reconocida como universitaria.</strong> Puede contar como formación técnica (vocational qualification) — requiere evaluación por la ZAB (= Oficina Central de Educación Extranjera en Alemania, el organismo que evalúa títulos no universitarios).</p>
