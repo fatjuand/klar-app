@@ -348,17 +348,42 @@
     {
       "id": 10,
       "title": "Esperar resolución",
-      "description": "Después de la cita, la embajada procesa tu solicitud. Tiempo promedio: 6-12 semanas.",
+      "description": "Después de la cita, la embajada procesa tu solicitud. Tiempo promedio: 6-12 semanas. Si la respuesta es negativa, tienes opciones.",
       "estimated_days": 60,
       "depends_on": 9,
       "tips": [
         "El tiempo de procesamiento varía — no te desesperes si pasan 8 semanas",
-        "No compres vuelo ni renuncies a tu trabajo hasta tener la visa en mano"
+        "No compres vuelo ni renuncies a tu trabajo hasta tener la visa en mano",
+        "La embajada puede pedir documentos adicionales por email — revisa tu bandeja regularmente"
       ],
       "common_mistakes": [
         "Comprar tiquetes antes de tener la visa aprobada",
-        "Renunciar al trabajo antes de confirmación"
-      ]
+        "Renunciar al trabajo antes de confirmación",
+        "Ignorar emails de la embajada pidiendo documentos adicionales"
+      ],
+      "rejection_guide": {
+        "intro": "Si tu visa es rechazada, NO es el fin del camino. Tienes opciones concretas:",
+        "options": [
+          {
+            "title": "1. Solicitar razones por escrito",
+            "detail": "Tienes derecho a que la embajada te explique POR QUÉ rechazaron. Pide la notificación escrita (Bescheid) — sin esto no puedes apelar."
+          },
+          {
+            "title": "2. Apelar (Remonstration)",
+            "detail": "Tienes 1 mes desde la notificación para presentar una apelación (Remonstration). Puedes corregir lo que faltó o presentar documentos nuevos. No necesitas abogado pero ayuda."
+          },
+          {
+            "title": "3. Evaluar otro tipo de visa",
+            "detail": "Si la Chancenkarte no procede, evalúa EU Blue Card (si tienes oferta laboral), visa de freelance, o visa de búsqueda de empleo. El selector de Klar te ayuda a comparar opciones."
+          },
+          {
+            "title": "4. Re-aplicar con mejoras",
+            "detail": "No hay límite de intentos. Muchas personas son aprobadas en el segundo intento. Mejora los puntos débiles: certificado de idioma más alto, más experiencia, o documentos mejor preparados."
+          }
+        ],
+        "emotional": "Sabemos que un rechazo duele. Cada paso que diste hasta aquí tiene valor — la preparación, el idioma, los documentos. Nada se pierde. Miles de personas fueron rechazadas la primera vez y hoy viven en Alemania. Tu camino no termina con un 'no' — se redirige.",
+        "disclaimer": "Klar es una guía informativa. No garantizamos la aprobación de ninguna visa. El resultado depende exclusivamente de la evaluación de la embajada alemana según tus documentos y tu caso particular."
+      }
     },
     {
       "id": 11,

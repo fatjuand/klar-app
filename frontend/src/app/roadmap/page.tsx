@@ -309,6 +309,33 @@ export default function RoadmapPage() {
                       </div>
                     )}
 
+                    {/* Rejection guide (step 10) */}
+                    {(step as any).rejection_guide && (
+                      <div className="mb-4">
+                        <p className="text-xs font-semibold text-klar-blue uppercase mb-2">🚨 ¿Y si me rechazan la visa?</p>
+                        <p className="text-sm text-klar-gray-text mb-3">{(step as any).rejection_guide.intro}</p>
+
+                        <div className="space-y-2 mb-4">
+                          {(step as any).rejection_guide.options.map((opt: any, i: number) => (
+                            <div key={i} className="bg-klar-cream/50 border border-klar-sand/30 rounded-lg p-3">
+                              <p className="text-sm font-medium text-klar-blue">{opt.title}</p>
+                              <p className="text-xs text-klar-gray-text mt-1">{opt.detail}</p>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Emotional support */}
+                        <div className="bg-info/5 border-l-4 border-info p-3 rounded mb-3">
+                          <p className="text-sm text-klar-blue leading-relaxed">{(step as any).rejection_guide.emotional}</p>
+                        </div>
+
+                        {/* Legal disclaimer */}
+                        <p className="text-[10px] text-klar-gray-text italic">
+                          {(step as any).rejection_guide.disclaimer}
+                        </p>
+                      </div>
+                    )}
+
                     {/* Arrival guide (step 12) */}
                     {step.arrival_guide && (
                       <div className="mb-4">

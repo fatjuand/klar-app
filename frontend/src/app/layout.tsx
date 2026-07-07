@@ -82,6 +82,10 @@ export default function RootLayout({
         <Navbar />
         {children}
         <footer className="border-t border-klar-sand/30 mt-12 py-6 px-6 text-center">
+          <p className="text-[10px] text-klar-gray-text mb-2">
+            Klar es una guía informativa. No garantiza la aprobación de visas ni constituye asesoría legal o migratoria.
+            El resultado de tu proceso depende exclusivamente de la evaluación de la embajada alemana.
+          </p>
           <p className="text-xs text-klar-gray-text">
             © 2026 Juan David Betancur Molina. Todos los derechos reservados.
           </p>
