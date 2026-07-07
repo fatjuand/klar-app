@@ -5,6 +5,7 @@ import { getFinancePlan, type FinancePlan } from '@/services/api'
 import { SkeletonFinance } from '@/components/Skeleton'
 import MotivationCard from '@/components/MotivationCard'
 import ExploreMore from '@/components/ExploreMore'
+import PageHero from '@/components/PageHero'
 import Price from '@/components/Price'
 import Link from 'next/link'
 
@@ -56,12 +57,7 @@ export default function FinancePage() {
     <main className="min-h-screen px-6 py-12">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
-        <h1 className="text-3xl font-bold text-klar-blue mb-2">
-          Plan Financiero — Chancenkarte
-        </h1>
-        <p className="text-klar-gray-text mb-4">
-          Cuánto necesitas, cuándo, y cómo no quedarte sin liquidez.
-        </p>
+        <PageHero page="/finance" title="Plan Financiero — Chancenkarte" subtitle="Cuánto necesitas, cuándo, y cómo no quedarte sin liquidez." />
 
         {/* Credibility badge */}
         <div className="flex items-center gap-2 mb-6 text-xs text-klar-mint-strong">

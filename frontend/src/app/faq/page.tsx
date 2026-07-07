@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { getFaqs, searchFaqs, type Faq } from '@/services/api'
 import { SkeletonFaq } from '@/components/Skeleton'
 import ExploreMore from '@/components/ExploreMore'
+import PageHero from '@/components/PageHero'
 import Link from 'next/link'
 
 const CATEGORIES = [
@@ -105,12 +106,7 @@ export default function FaqPage() {
     <main className="min-h-screen px-6 py-12">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
-        <h1 className="text-3xl font-bold text-klar-blue mb-2">
-          Preguntas Frecuentes
-        </h1>
-        <p className="text-klar-gray-text mb-6">
-          40 respuestas claras. Sin lenguaje burocrático. Como preguntarle a un amigo que ya pasó por esto.
-        </p>
+        <PageHero page="/faq" title="Preguntas Frecuentes" subtitle="40 respuestas claras. Sin lenguaje burocrático. Como preguntarle a un amigo que ya pasó por esto." />
 
         {/* Highlighted FAQs — top 5 most asked */}
         {!searchQuery && !activeStage && activeCategory === 'all' && highlightedFaqs.length > 0 && (

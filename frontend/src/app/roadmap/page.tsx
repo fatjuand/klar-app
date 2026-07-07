@@ -6,6 +6,7 @@ import { useRoadmapProgress } from '@/hooks/useProgress'
 import { SkeletonRoadmap } from '@/components/Skeleton'
 import MotivationCard from '@/components/MotivationCard'
 import ExploreMore from '@/components/ExploreMore'
+import PageHero from '@/components/PageHero'
 import Link from 'next/link'
 
 export default function RoadmapPage() {
@@ -73,12 +74,7 @@ export default function RoadmapPage() {
     <main className="min-h-screen px-6 py-12">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
-        <h1 className="text-3xl font-bold text-klar-blue mb-2">
-          Tu Hoja de Ruta — Chancenkarte
-        </h1>
-        <p className="text-klar-gray-text mb-4">
-          12 pasos hasta Alemania. Marca los que vayas completando.
-        </p>
+        <PageHero page="/roadmap" title="Tu Hoja de Ruta — Chancenkarte" subtitle="12 pasos hasta Alemania. Marca los que vayas completando." />
 
         {/* Credibility badge */}
         <div className="flex items-center gap-2 mb-6 text-xs text-klar-mint-strong">
