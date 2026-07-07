@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { getRoadmapSteps, type Step } from '@/services/api'
 import { useRoadmapProgress } from '@/hooks/useProgress'
 import { SkeletonRoadmap } from '@/components/Skeleton'
@@ -12,6 +12,8 @@ export default function RoadmapPage() {
   const { completedSteps, toggleStep } = useRoadmapProgress()
   const [expandedStep, setExpandedStep] = useState<number | null>(null)
   const [loading, setLoading] = useState(true)
+  const stepsRef = useRef<Map<number, HTMLDivElement>>(new Map())
+  const hasScrolled = useRef(false)
 
   useEffect(() => {
     async function loadSteps() {
@@ -26,6 +28,24 @@ export default function RoadmapPage() {
     }
     loadSteps()
   }, [])
+
+  // Auto-scroll to first incomplete step when steps load
+  useEffect(() => {
+    if (steps.length === 0 || hasScrolled.current) return
+    if (completedSteps.size === 0) return // don't scroll if nothing completed
+
+    const firstIncomplete = steps.find(s => !completedSteps.has(s.id))
+    if (firstIncomplete) {
+      const el = stepsRef.current.get(firstIncomplete.id)
+      if (el) {
+        // Small delay to ensure DOM is settled
+        setTimeout(() => {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        }, 300)
+        hasScrolled.current = true
+      }
+    }
+  }, [steps, completedSteps])
 
   const toggleComplete = (stepId: number) => {
     toggleStep(stepId)
@@ -107,6 +127,7 @@ export default function RoadmapPage() {
             return (
               <div
                 key={step.id}
+                ref={(el) => { if (el) stepsRef.current.set(step.id, el) }}
                 className={`border rounded-klar transition-all ${
                   isCompleted
                     ? 'border-success/30 bg-success/5'
