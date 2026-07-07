@@ -52,7 +52,7 @@ const PLANS = [
   {
     id: 'premium',
     name: 'Pro',
-    price: '49.99€',
+    price: '69.99€',
     period: 'pago único',
     description: 'Acceso de por vida. La inversión más barata de todo tu proceso migratorio.',
     cta: 'Obtener Pro — de por vida',

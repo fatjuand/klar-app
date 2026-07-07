@@ -16,7 +16,7 @@ const PLANS = {
   pro: {
     name: 'Klar Pro — De por vida',
     description: 'Acceso total para siempre. Sin renovaciones. Incluye futuras actualizaciones.',
-    price: 4999, // €49.99 in cents
+    price: 6999, // €69.99 in cents
     mode: 'payment' as const,
     interval: null,
   },
