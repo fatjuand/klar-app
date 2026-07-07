@@ -975,3 +975,32 @@ cd44b71 feat: timeline with personalized countdown, milestones, and proactive al
 2. Resolver DNS soyklar.com (5 min en Porkbun + Vercel)
 3. Mandar app a 3-5 testers esta semana
 4. Preguntar: "¿Pagarías €19.99/mes por esto?"
+
+---
+
+### Sesión 9 (2026-07-07 ~01:00 - ~02:30)
+**Objetivo:** Implementar Stripe + monetización
+
+**92. Stripe implementado y funcionando**
+- Cuenta Stripe creada (sandbox, US)
+- API route `/api/checkout` — crea sesiones de Stripe Checkout
+- Plan Explorador: €19.99/mes (suscripción)
+- Plan Pro: €49.99 único (pago de por vida)
+- Botones en `/pricing` conectados a Stripe
+- Banner de éxito/cancelación post-pago
+- Variables en Vercel: STRIPE_SECRET_KEY + NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+- Checkout TEST funcional (probado con éxito)
+
+**Bug resuelto:**
+- apiVersion de Stripe desactualizada (TypeScript la rechazaba) → actualizada a '2026-06-24.dahlia'
+- Secret key equivocada en Vercel (era sk_live de otra cuenta) → corregida a sk_test del sandbox Klar
+
+**Estado monetización: ✅ FUNCIONAL (modo test)**
+- Para cobrar de verdad: cambiar keys test → live + completar verificación en Stripe
+
+**Progreso general del proyecto actualizado:**
+- 🟢 Producto: 97% ✅
+- 🟢 Monetización: 80% (funcional en test, falta live)
+- 🟡 DNS: pendiente
+- 🟡 SEO: 40% (código listo, GSC pendiente verificar)
+- 🔴 Distribución: 5%
