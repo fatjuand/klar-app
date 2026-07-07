@@ -117,6 +117,29 @@ function estimateNetSalary(grossAnnual: number): number {
   return netMonthly
 }
 
+type BudgetProfile = 'austero' | 'moderado' | 'comodo'
+
+const BUDGET_PROFILES: Record<BudgetProfile, { name: string; icon: string; desc: string; multipliers: Record<string, number> }> = {
+  austero: {
+    name: 'Austero',
+    icon: '💪',
+    desc: 'Cada euro cuenta. Cocino siempre, WG, bicicleta, sin lujos.',
+    multipliers: { rent: 0.8, food: 0.7, transport: 0.7, leisure: 0.4, personal: 0.6 },
+  },
+  moderado: {
+    name: 'Moderado',
+    icon: '⚖️',
+    desc: 'Equilibrado. Cocino pero salgo de vez en cuando. WG cómodo.',
+    multipliers: { rent: 1.0, food: 1.0, transport: 1.0, leisure: 1.0, personal: 1.0 },
+  },
+  comodo: {
+    name: 'Cómodo',
+    icon: '✨',
+    desc: 'Me gusta vivir bien. Apartamento solo, restaurantes, actividades.',
+    multipliers: { rent: 1.4, food: 1.4, transport: 1.0, leisure: 2.0, personal: 1.8 },
+  },
+}
+
 export default function CalculadoraPage() {
   const [visaType, setVisaType] = useState('chancenkarte')
   const [duration, setDuration] = useState<number>(6)
@@ -131,6 +154,13 @@ export default function CalculadoraPage() {
   const [result, setResult] = useState<CalcItem[] | null>(null)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [grossSalary, setGrossSalary] = useState<number>(0)
+  const [budgetProfile, setBudgetProfile] = useLocalStorage<BudgetProfile>('klar_budget_profile', 'moderado')
+
+  // Apply budget profile multipliers to base amounts
+  const getProfileAmount = (baseAmount: number, category: string): number => {
+    const multiplier = BUDGET_PROFILES[budgetProfile].multipliers[category] ?? 1.0
+    return Math.round(baseAmount * multiplier)
+  }
 
   const calculate = () => {
     const selectedCity = CITIES.find(c => c.id === city)!
@@ -345,6 +375,30 @@ export default function CalculadoraPage() {
 
         {/* Form */}
         <div className="space-y-6 mb-8">
+          {/* Budget Profile */}
+          <div>
+            <label className="block text-sm font-medium text-klar-blue mb-2">
+              ¿Qué tipo de presupuesto manejas?
+            </label>
+            <div className="grid grid-cols-3 gap-2">
+              {(Object.entries(BUDGET_PROFILES) as [BudgetProfile, typeof BUDGET_PROFILES['austero']][]).map(([key, profile]) => (
+                <button
+                  key={key}
+                  onClick={() => { setBudgetProfile(key); setCustomMonthly({}); setResult(null) }}
+                  className={`p-3 rounded-klar border text-center transition-colors ${
+                    budgetProfile === key
+                      ? 'border-klar-orange bg-klar-orange/5'
+                      : 'border-klar-sand/50 hover:border-klar-sand'
+                  }`}
+                >
+                  <p className="text-xl mb-1">{profile.icon}</p>
+                  <p className="text-xs font-medium text-klar-blue">{profile.name}</p>
+                  <p className="text-[10px] text-klar-gray-text mt-0.5 leading-tight">{profile.desc}</p>
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* Visa Type */}
           <div>
             <label className="block text-sm font-medium text-klar-blue mb-2">
@@ -642,14 +696,14 @@ export default function CalculadoraPage() {
                   const selectedCity = CITIES.find(c => c.id === city)!
                   const rent = selectedCity.rent
                   const defaultMonthlyItems = [
-                    { id: 'rent', label: '🏠 Alquiler (habitación o WG)', defaultAmount: rent, note: `Varía por barrio. WG = piso compartido (Wohngemeinschaft). Si prefieres vivir solo, suma 30-50% más (~€${Math.round(rent * 1.4)}).` },
-                    { id: 'utilities', label: '🔌 Servicios (luz, agua, internet, calefacción)', defaultAmount: Math.round(rent * 0.2), note: `A veces incluido en el alquiler (Warmmiete = alquiler "caliente" con servicios). Si no está incluido (Kaltmiete = alquiler "frío"), suma ~€${Math.round(rent * 0.2)}. Pregunta SIEMPRE si es Warm o Kalt.` },
-                    { id: 'food', label: '🛒 Comida y supermercado', defaultAmount: 250, note: 'Aldi y Lidl son los más baratos (€150-200/mes si cocinas siempre). Rewe y Edeka son más caros. Si compras orgánico o comes fuera seguido: €300-400.' },
-                    { id: 'transport', label: '🚇 Transporte (Deutschlandticket)', defaultAmount: 49, note: 'Transporte público ilimitado en TODA Alemania por €49/mes. Si solo necesitas tu ciudad, puede haber tickets locales más baratos (~€30-40). Si usas bicicleta: €0.' },
+                    { id: 'rent', label: '🏠 Alquiler (habitación o WG)', defaultAmount: getProfileAmount(rent, 'rent'), note: `Varía por barrio. WG = piso compartido (Wohngemeinschaft). Si prefieres vivir solo, suma 30-50% más (~€${Math.round(rent * 1.4)}).` },
+                    { id: 'utilities', label: '🔌 Servicios (luz, agua, internet, calefacción)', defaultAmount: Math.round(getProfileAmount(rent, 'rent') * 0.2), note: `A veces incluido en el alquiler (Warmmiete = alquiler "caliente" con servicios). Si no está incluido (Kaltmiete = alquiler "frío"), suma ~€${Math.round(rent * 0.2)}. Pregunta SIEMPRE si es Warm o Kalt.` },
+                    { id: 'food', label: '🛒 Comida y supermercado', defaultAmount: getProfileAmount(250, 'food'), note: 'Aldi y Lidl son los más baratos (€150-200/mes si cocinas siempre). Rewe y Edeka son más caros. Si compras orgánico o comes fuera seguido: €300-400.' },
+                    { id: 'transport', label: '🚇 Transporte (Deutschlandticket)', defaultAmount: getProfileAmount(49, 'transport'), note: 'Transporte público ilimitado en TODA Alemania por €49/mes. Si solo necesitas tu ciudad, puede haber tickets locales más baratos (~€30-40). Si usas bicicleta: €0.' },
                     { id: 'health', label: '🏥 Seguro médico público', defaultAmount: grossSalary > 0 ? 0 : 110, note: grossSalary > 0 ? 'Ya incluido en los descuentos de tu salario (~€300-400, tu empleador paga la mitad).' : 'Si estás buscando trabajo sin empleo. Con empleo se descuenta del salario automáticamente. Seguro privado puede ser más barato si eres joven y sano (~€80-150).' },
                     { id: 'phone', label: '📱 Celular (SIM prepago)', defaultAmount: 15, note: 'Aldi Talk (€8/mes, 3GB), Lidl Connect, O2. Si necesitas más datos: €15-25/mes. No necesitas contrato — prepago funciona perfecto.' },
-                    { id: 'leisure', label: '🍕 Ocio y restaurantes', defaultAmount: 150, note: 'Promedio conservador. Una comida afuera: €12-25. Cerveza en bar: €4-6. Cine: €12. Si sales seguido, sube a €200-300. Si eres austero y cocinas siempre: €50-80.' },
-                    { id: 'personal', label: '🧴 Productos personales y hogar', defaultAmount: 50, note: 'dm y Rossmann son las droguerías baratas. Productos de limpieza, shampoo, papel, etc. Si eres minimalista: €30. Si te gusta cuidarte: €70-100.' },
+                    { id: 'leisure', label: '🍕 Ocio y restaurantes', defaultAmount: getProfileAmount(150, 'leisure'), note: 'Promedio conservador. Una comida afuera: €12-25. Cerveza en bar: €4-6. Cine: €12. Si sales seguido, sube a €200-300. Si eres austero y cocinas siempre: €50-80.' },
+                    { id: 'personal', label: '🧴 Productos personales y hogar', defaultAmount: getProfileAmount(50, 'personal'), note: 'dm y Rossmann son las droguerías baratas. Productos de limpieza, shampoo, papel, etc. Si eres minimalista: €30. Si te gusta cuidarte: €70-100.' },
                     { id: 'tv_tax', label: '📺 Rundfunkbeitrag (impuesto de TV/radio)', defaultAmount: 18, note: 'Obligatorio por ley para toda persona con domicilio en Alemania. Se paga aunque no tengas TV ni radio. No hay forma de evitarlo. Son exactamente €18.36/mes.' },
                   ]
 
