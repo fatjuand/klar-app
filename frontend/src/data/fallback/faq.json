@@ -1,5 +1,5 @@
 {
-  "total": 24,
+  "total": 40,
   "faqs": [
     {
       "id": "faq_001",
@@ -192,6 +192,134 @@
       "category": "mascotas",
       "tips": ["Perro pequeño (<8kg): puede ir en cabina — tarifa ~€50-100", "Perro grande: va en bodega — tarifa ~€150-300", "Empieza el proceso veterinario 2 meses antes del vuelo"],
       "common_error": "No reservar el cupo de mascota con anticipación."
+    },
+    {
+      "id": "faq_025",
+      "question": "¿Qué es exactamente la Chancenkarte?",
+      "answer": "Es una visa de oportunidad (Chancenkarte = tarjeta de oportunidad) que te permite vivir en Alemania hasta 12 meses buscando trabajo. Funciona con un sistema de puntos: necesitas mínimo 6. Se obtienen por tu título, experiencia, idioma y edad.",
+      "category": "documentos",
+      "tips": ["Disponible desde junio 2024", "Reemplazó al antiguo Job Seeker Visa", "Puedes trabajar part-time (20h) mientras buscas empleo completo"],
+      "common_error": "Confundirla con una visa de trabajo. La Chancenkarte es para BUSCAR trabajo, no para trabajar directamente."
+    },
+    {
+      "id": "faq_026",
+      "question": "¿Puedo migrar a Alemania sin título universitario?",
+      "answer": "Sí, pero las opciones cambian. Sin título: visa de formación profesional (Ausbildung = programa dual de estudios + trabajo), visa de trabajo con experiencia demostrable (2+ años en tu área), o visa de freelance si tienes clientes.",
+      "category": "documentos",
+      "tips": ["La experiencia profesional (2+ años) puede compensar la falta de título en algunos casos", "Ausbildung = formación dual pagada (3 años) — ganas dinero mientras estudias", "Oficios manuales (electricista, mecánico, enfermería) tienen ALTA demanda"],
+      "common_error": "Pensar que sin título universitario es imposible. Alemania tiene muchas rutas."
+    },
+    {
+      "id": "faq_027",
+      "question": "¿Es muy caro vivir en Alemania comparado con LATAM?",
+      "answer": "Los gastos son más altos, pero los salarios también. Un programador junior en Alemania gana €3.500-4.500/mes neto — 5-8x más que en Colombia/México. La renta es el gasto más fuerte (€500-1.200 según la ciudad).",
+      "category": "finanzas",
+      "tips": ["Ciudades baratas: Leipzig, Dresden, Dortmund (~€500-700 renta)", "Transporte público: €49/mes por TODO el país (Deutschlandticket)", "Comida: cocinar es barato (€200-300/mes), restaurantes son caros"],
+      "common_error": "Comparar precios sin comparar salarios. El poder adquisitivo en Alemania es mucho mayor."
+    },
+    {
+      "id": "faq_028",
+      "question": "¿Necesito hablar alemán para conseguir trabajo?",
+      "answer": "Depende del sector. IT/programación: inglés suele ser suficiente (muchas empresas trabajan en inglés). Atención al público, salud, derecho: necesitas alemán B2-C1. En general, alemán B1 te abre 80% más puertas.",
+      "category": "empleo",
+      "tips": ["IT en Berlín: muchas empresas 100% en inglés", "Industria/fábricas: alemán A2-B1 mínimo", "Startups: generalmente más flexibles con idioma", "Empresas tradicionales (Mittelstand): casi siempre requieren alemán"],
+      "common_error": "Asumir que 'solo IT funciona en inglés'. Marketing digital, diseño y data science también tienen opciones en inglés."
+    },
+    {
+      "id": "faq_029",
+      "question": "¿Qué pasa si me niegan la visa?",
+      "answer": "No es el fin. Puedes: (1) pedir las razones por escrito, (2) apelar en 1 mes (Remonstration), (3) corregir lo que faltó y re-aplicar, (4) evaluar otro tipo de visa. No hay límite de intentos.",
+      "category": "embajada",
+      "tips": ["Pide SIEMPRE las razones por escrito (Bescheid)", "La apelación (Remonstration) tiene plazo de 1 mes", "Muchas personas son aprobadas en el segundo intento", "Considera contratar un abogado de migración para la apelación (~€500-1.500)"],
+      "common_error": "Rendirse después del primer rechazo. Es más común de lo que piensas y tiene solución."
+    },
+    {
+      "id": "faq_030",
+      "question": "¿Puedo llevar a mi pareja/familia con la Chancenkarte?",
+      "answer": "NO con la Chancenkarte directamente. Tu pareja necesita su propia visa (puede ser otra Chancenkarte si cumple puntos, visa de trabajo, o visa de estudiante). Una vez consigas empleo y cambies a visa de trabajo, puedes solicitar reagrupación familiar.",
+      "category": "pareja",
+      "tips": ["Si tu pareja también tiene título y experiencia, puede aplicar a su propia Chancenkarte", "La reagrupación familiar requiere: visa de trabajo + vivienda adecuada + ingresos suficientes", "El proceso de reagrupación toma 2-6 meses adicionales"],
+      "common_error": "Asumir que tu pareja puede acompañarte automáticamente con la Chancenkarte."
+    },
+    {
+      "id": "faq_031",
+      "question": "¿Qué es la apostilla y dónde la consigo?",
+      "answer": "La apostilla es un sello que certifica que tu documento es auténtico para uso internacional (Convención de La Haya). En Colombia: Cancillería (apostilla.cancilleria.gov.co). En México: SRE. En Perú: RREE.",
+      "category": "documentos",
+      "tips": ["En Colombia: 100% online en apostilla.cancilleria.gov.co (~COP 62.000)", "Demora: 1-5 días hábiles (Colombia online es rápido)", "Apostilla CADA documento por separado (diploma, acta, antecedentes)", "Después de apostillar: traducción jurada al alemán"],
+      "common_error": "Apostillar DESPUÉS de traducir. El orden correcto es: original → apostillar → traducir (el traductor traduce el documento CON la apostilla)."
+    },
+    {
+      "id": "faq_032",
+      "question": "¿Qué es una traducción jurada y dónde la hago?",
+      "answer": "Es una traducción oficial hecha por un traductor certificado (jurado/oficial). No cualquier persona puede hacerla — debe ser un traductor reconocido por la embajada o el gobierno alemán.",
+      "category": "documentos",
+      "tips": ["La embajada acepta: traductores certificados en tu país O traductores jurados en Alemania", "Precio: €30-80 por página (varía por país y traductor)", "El traductor pone su sello y firma — eso es lo que la hace 'jurada'", "Puedes buscar traductores en la página de tu embajada alemana local"],
+      "common_error": "Hacer la traducción con un amigo que habla alemán. Debe ser un traductor CERTIFICADO con sello."
+    },
+    {
+      "id": "faq_033",
+      "question": "¿Cuánto dinero necesito tener ahorrado para empezar?",
+      "answer": "Para la Chancenkarte 2026: mínimo ~€14.000-16.000 en total. Pero NO necesitas todo de golpe. El dinero se va necesitando en diferentes momentos a lo largo de 3-6 meses.",
+      "category": "finanzas",
+      "tips": ["Cuenta bloqueada (€11.904): el monto más grande, pero no se pierde — se libera mensualmente al llegar", "Vuelo: €400-800 (comprar solo con visa aprobada)", "Primeros gastos: €1.500-2.500 (depósito, muebles, registro)", "Si no tienes todo ahorrado: algunos bancos en LATAM dan préstamos personales con la cuenta bloqueada como destino"],
+      "common_error": "Pensar que necesitas €14.000 líquidos HOY. El proceso toma meses — puedes ir ahorrando."
+    },
+    {
+      "id": "faq_034",
+      "question": "¿Qué hago el primer día que llego a Alemania?",
+      "answer": "Día 1: (1) Ir al alojamiento temporal, (2) Comprar SIM card (Aldi Talk, Lidl Connect — en cualquier supermercado, €10-15), (3) Descargar apps esenciales (DB Navigator para trenes, Google Maps, DeepL para traducir).",
+      "category": "vida_diaria",
+      "tips": ["Lleva €300-500 en efectivo EUR (muchos comercios no aceptan tarjeta)", "Tu primer trámite oficial: agendar cita de Anmeldung en el Bürgeramt (= oficina de registro)", "Familiarízate con el transporte público — el Deutschlandticket (€49/mes) cubre todo el país", "Activa tu cuenta N26 o Wise si la abriste antes de llegar"],
+      "common_error": "No llevar efectivo. En Alemania muchos comercios pequeños, panaderías y restaurantes solo aceptan efectivo."
+    },
+    {
+      "id": "faq_035",
+      "question": "¿Puedo abrir una cuenta bancaria antes de llegar?",
+      "answer": "Sí, parcialmente. N26 y Wise te permiten abrir cuenta con tu pasaporte (sin necesitar dirección alemana). Pero para una cuenta bancaria tradicional (Deutsche Bank, Sparkasse) necesitas el Anmeldung = registro de domicilio.",
+      "category": "finanzas",
+      "tips": ["N26: abre desde tu país con pasaporte — funciona para recibir salario", "Wise: cuenta multi-divisa, excelente para transferencias internacionales", "Banco tradicional: después del Anmeldung — tu empleador a veces lo requiere"],
+      "common_error": "Intentar abrir Deutsche Bank o Sparkasse desde tu país — requieren dirección alemana."
+    },
+    {
+      "id": "faq_036",
+      "question": "¿Qué tan seguro es Alemania? ¿Hay discriminación?",
+      "answer": "Alemania es muy segura comparada con LATAM. La discriminación existe (como en todo país) pero es puntual y no sistémica. Las ciudades grandes (Berlín, Frankfurt, Múnich) son muy internacionales y multiculturales.",
+      "category": "vida_diaria",
+      "tips": ["Berlín es probablemente la ciudad más multicultural de Europa — te sentirás en casa", "Ciudades del este (Sajonia, Turingia) pueden ser menos diversas — investiga antes", "La barrera idiomática es lo que más dificulta la integración, no la nacionalidad", "Hay comunidades latinas grandes y activas en todas las ciudades principales"],
+      "common_error": "Temer que ser latino es un problema. En las ciudades grandes la diversidad es la norma."
+    },
+    {
+      "id": "faq_037",
+      "question": "¿Qué es el sistema de puntos de la Chancenkarte?",
+      "answer": "La Chancenkarte usa un sistema de puntos donde necesitas mínimo 6 para aplicar. Se obtienen por: título reconocido (4 pts), experiencia laboral 5+ años (3 pts), alemán B1+ (2 pts) o A1 (1 pt), inglés B2+ (1 pt), edad <35 (2 pts) o 35-40 (1 pt).",
+      "category": "documentos",
+      "tips": ["Usa el selector de visa de Klar para calcular tus puntos exactos en 2 minutos", "La forma más fácil de sumar puntos rápido: certificado de alemán (A1 = 1 pt, B1 = 2 pts)", "Experiencia laboral DEBE ser en tu campo profesional — no cuenta experiencia en áreas diferentes"],
+      "common_error": "Contar experiencia laboral que no está relacionada con tu título o campo profesional."
+    },
+    {
+      "id": "faq_038",
+      "question": "¿Qué diferencia hay entre el portal de citas y el portal digital?",
+      "answer": "Son DOS sistemas diferentes: (1) Portal de CITAS (service2.diplo.de): donde agendas fecha para ir a la embajada. (2) Portal DIGITAL (digital.diplo.de): donde subes documentos y haces el Submit de tu solicitud ANTES de la cita presencial.",
+      "category": "embajada",
+      "tips": ["Desde 2025 DEBES subir docs al portal digital Y hacer Submit ANTES de ir presencial", "La cita presencial es solo para biométricos y firma — NO para entregar documentos", "Si vas a la embajada sin haber hecho Submit, te devuelven", "Tu aplicación debe decir 'In preliminary review' antes de ir"],
+      "common_error": "Ir a la embajada sin haber hecho Submit en el portal digital. Te devuelven."
+    },
+    {
+      "id": "faq_039",
+      "question": "¿Puedo trabajar remoto para mi empresa en LATAM desde Alemania?",
+      "answer": "Técnicamente NO con la Chancenkarte (solo permite trabajo con empleador alemán, max 20h). Pero con visa de freelance SÍ puedes facturar a clientes en cualquier país. Con Blue Card: tu contrato debe ser con empresa alemana.",
+      "category": "empleo",
+      "tips": ["Si quieres trabajo remoto 'nómada': la visa de freelance es tu mejor opción", "Algunas empresas LATAM abren una entidad en Alemania para contratarte localmente", "Ojo con impuestos: si vives en Alemania >183 días, pagas impuestos ahí sin importar quién te pague"],
+      "common_error": "Asumir que puedes seguir en nómina de tu empresa en Colombia/México mientras vives en Alemania. Hay implicaciones fiscales serias."
+    },
+    {
+      "id": "faq_040",
+      "question": "¿Vale la pena migrar a Alemania en 2026?",
+      "answer": "Depende de tu situación. Ventajas: salarios altos (3-8x LATAM), calidad de vida, seguridad, sistema de salud. Desventajas: burocracia, clima frío, lejanía de la familia, barrera idiomática. Es una decisión personal — Klar te ayuda a tomarla informada.",
+      "category": "vida_diaria",
+      "tips": ["No idealices: el primer año es difícil (soledad, clima, idioma, burocracia)", "El sacrificio vale si tienes un plan claro y estás dispuesto a adaptarte", "Habla con latinos que ya están allá — sus experiencias son la mejor brújula", "No tienes que quedarte para siempre — mucha gente va 2-3 años y vuelve con experiencia internacional"],
+      "common_error": "Pensar que Alemania es la solución mágica a todos tus problemas. Es un intercambio: ganas unas cosas, pierdes otras."
     }
   ]
 }
