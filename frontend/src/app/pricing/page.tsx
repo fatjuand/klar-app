@@ -29,11 +29,12 @@ const PLANS = [
   {
     id: 'explorer',
     name: 'Explorador',
-    price: '9.99€',
+    price: '19.99€',
     period: '/mes',
     description: 'Para quienes ya decidieron migrar. Todo lo que necesitas, sin límites.',
     cta: 'Comenzar Explorador',
     ctaHref: '/auth',
+    stripePlan: 'explorador',
     highlighted: true,
     features: [
       { text: 'Todo lo del plan Gratis sin límites', included: true },
@@ -50,12 +51,13 @@ const PLANS = [
   },
   {
     id: 'premium',
-    name: 'Premium',
-    price: '29.99€',
+    name: 'Pro',
+    price: '49.99€',
     period: 'pago único',
     description: 'Acceso de por vida. La inversión más barata de todo tu proceso migratorio.',
-    cta: 'Obtener Premium',
+    cta: 'Obtener Pro — de por vida',
     ctaHref: '/auth',
+    stripePlan: 'pro',
     highlighted: false,
     features: [
       { text: 'Todo lo del plan Explorador — para siempre', included: true },
@@ -71,8 +73,26 @@ const PLANS = [
 ]
 
 export default function PricingPage() {
+  // Check URL params for payment result
+  const searchParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null
+  const paymentSuccess = searchParams?.get('success') === 'true'
+  const paymentCanceled = searchParams?.get('canceled') === 'true'
+
   return (
     <main className="min-h-screen px-6 py-12">
+
+      {/* Payment result banners */}
+      {paymentSuccess && (
+        <div className="max-w-2xl mx-auto mb-8 bg-success/10 border border-success/30 rounded-klar p-6 text-center">
+          <p className="text-lg font-semibold text-klar-blue">🎉 ¡Pago exitoso!</p>
+          <p className="text-sm text-klar-gray-text mt-1">Tu plan está activo. Ahora tienes acceso completo a todas las herramientas de Klar.</p>
+        </div>
+      )}
+      {paymentCanceled && (
+        <div className="max-w-2xl mx-auto mb-8 bg-warning/10 border border-warning/30 rounded-klar p-4 text-center">
+          <p className="text-sm text-klar-gray-text">El pago fue cancelado. Puedes intentarlo de nuevo cuando quieras.</p>
+        </div>
+      )}
       <div className="max-w-5xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
@@ -202,16 +222,45 @@ function PlanCard({ plan }: { plan: typeof PLANS[0] }) {
         ))}
       </ul>
 
-      <Link
-        href={plan.ctaHref}
-        className={`block w-full text-center font-medium py-3 rounded-lg transition-colors ${
-          plan.highlighted
-            ? 'bg-klar-orange text-white hover:bg-orange-600'
-            : 'bg-klar-sand/30 text-klar-blue hover:bg-klar-sand/50'
-        }`}
-      >
-        {plan.cta}
-      </Link>
+      {(plan as any).stripePlan ? (
+        <button
+          onClick={async () => {
+            try {
+              const res = await fetch('/api/checkout', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ plan: (plan as any).stripePlan }),
+              })
+              const data = await res.json()
+              if (data.url) {
+                window.location.href = data.url
+              } else {
+                alert('Error al iniciar el pago. Intenta de nuevo.')
+              }
+            } catch {
+              alert('Error de conexión. Intenta de nuevo.')
+            }
+          }}
+          className={`block w-full text-center font-medium py-3 rounded-lg transition-colors cursor-pointer ${
+            plan.highlighted
+              ? 'bg-klar-orange text-white hover:bg-orange-600'
+              : 'bg-klar-sand/30 text-klar-blue hover:bg-klar-sand/50'
+          }`}
+        >
+          {plan.cta}
+        </button>
+      ) : (
+        <Link
+          href={plan.ctaHref}
+          className={`block w-full text-center font-medium py-3 rounded-lg transition-colors ${
+            plan.highlighted
+              ? 'bg-klar-orange text-white hover:bg-orange-600'
+              : 'bg-klar-sand/30 text-klar-blue hover:bg-klar-sand/50'
+          }`}
+        >
+          {plan.cta}
+        </Link>
+      )}
     </div>
   )
 }
