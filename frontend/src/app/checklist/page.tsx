@@ -155,6 +155,59 @@ export default function ChecklistPage() {
             </p>
           </div>
         )}
+
+        {/* Footer navigation — always visible */}
+        <div className="mt-10 pt-8 border-t border-klar-sand/30">
+          <p className="text-sm font-medium text-klar-blue mb-4">¿Qué más necesitas?</p>
+          <div className="grid grid-cols-2 gap-3">
+            <Link
+              href="/roadmap"
+              className="flex items-center gap-2 p-3 bg-white border border-klar-sand/50 rounded-klar hover:border-klar-orange/50 transition-colors"
+            >
+              <span className="text-lg">📋</span>
+              <div>
+                <p className="text-xs font-medium text-klar-blue">Hoja de ruta</p>
+                <p className="text-[10px] text-klar-gray-text">12 pasos completos</p>
+              </div>
+            </Link>
+            <Link
+              href="/timeline"
+              className="flex items-center gap-2 p-3 bg-white border border-klar-sand/50 rounded-klar hover:border-klar-orange/50 transition-colors"
+            >
+              <span className="text-lg">⏱️</span>
+              <div>
+                <p className="text-xs font-medium text-klar-blue">Cuenta regresiva</p>
+                <p className="text-[10px] text-klar-gray-text">Según tu fecha de cita</p>
+              </div>
+            </Link>
+            <Link
+              href="/finance"
+              className="flex items-center gap-2 p-3 bg-white border border-klar-sand/50 rounded-klar hover:border-klar-orange/50 transition-colors"
+            >
+              <span className="text-lg">💰</span>
+              <div>
+                <p className="text-xs font-medium text-klar-blue">Plan financiero</p>
+                <p className="text-[10px] text-klar-gray-text">Cuándo gastar qué</p>
+              </div>
+            </Link>
+            <Link
+              href="/validar-diploma"
+              className="flex items-center gap-2 p-3 bg-white border border-klar-sand/50 rounded-klar hover:border-klar-orange/50 transition-colors"
+            >
+              <span className="text-lg">🎓</span>
+              <div>
+                <p className="text-xs font-medium text-klar-blue">Validar título</p>
+                <p className="text-[10px] text-klar-gray-text">¿Tu uni está reconocida?</p>
+              </div>
+            </Link>
+          </div>
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="w-full mt-4 text-center text-xs text-klar-gray-text hover:text-klar-orange py-2"
+          >
+            ↑ Volver arriba
+          </button>
+        </div>
       </div>
     </main>
   )
