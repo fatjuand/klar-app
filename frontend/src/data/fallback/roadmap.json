@@ -166,7 +166,7 @@
             "transfer_method": "Presencial en banco",
             "steps": [
               "Abre tu cuenta en Expatrio/Fintiba (online, 10 min)",
-              "Recibe los datos bancarios del Sperrkonto (IBAN, SWIFT/BIC, banco destino en Alemania)",
+              "Recibe los datos bancarios del Sperrkonto (= cuenta bloqueada: IBAN, SWIFT/BIC, banco destino en Alemania)",
               "Ve a tu banco en Colombia FÍSICAMENTE (Bancolombia, Davivienda, etc.)",
               "Registra la cuenta destino como beneficiario internacional (puede tomar 24-48h en aprobarse)",
               "Una vez aprobada, solicita la transferencia SWIFT por mín. €12.100 (monto + buffer por fees)",
@@ -187,7 +187,7 @@
             "transfer_method": "Online o presencial",
             "steps": [
               "Abre tu cuenta en Expatrio/Fintiba (online)",
-              "Recibe datos bancarios del Sperrkonto",
+              "Recibe datos bancarios del Sperrkonto (= cuenta bloqueada)",
               "BBVA México, Banorte y Citibanamex permiten transferencias internacionales por banca en línea",
               "Busca la opción 'Transferencia internacional' o 'SWIFT' en tu app bancaria",
               "Ingresa IBAN, BIC/SWIFT y monto en EUR (tu banco convierte de MXN)",
@@ -206,7 +206,7 @@
             "transfer_method": "Presencial (mayoría) u online (algunos bancos)",
             "steps": [
               "Abre tu cuenta en Expatrio/Fintiba (online)",
-              "Recibe datos bancarios del Sperrkonto",
+              "Recibe datos bancarios del Sperrkonto (= cuenta bloqueada)",
               "BCP e Interbank: generalmente requieren ir a agencia para transferencias internacionales",
               "BBVA Perú y Scotiabank: algunos permiten por banca digital (verificar con tu banco)",
               "Lleva DNI + datos completos del beneficiario (IBAN, BIC, nombre del banco en Alemania)",
@@ -225,7 +225,7 @@
             "transfer_method": "Online (mayoría de bancos)",
             "steps": [
               "Abre tu cuenta en Expatrio/Fintiba (online)",
-              "Recibe datos bancarios del Sperrkonto",
+              "Recibe datos bancarios del Sperrkonto (= cuenta bloqueada)",
               "Banco de Chile, BCI, Santander Chile permiten transferencias internacionales por banca web",
               "Ingresa datos SWIFT/IBAN en la sección de transferencias al exterior",
               "El monto se convierte de CLP a EUR automáticamente",
@@ -242,7 +242,7 @@
             "transfer_method": "Complejo — restricciones cambiarias",
             "steps": [
               "Abre tu cuenta en Expatrio/Fintiba (online)",
-              "Recibe datos bancarios del Sperrkonto",
+              "Recibe datos bancarios del Sperrkonto (= cuenta bloqueada)",
               "⚠️ IMPORTANTE: Las restricciones cambiarias (cepo) limitan la compra de dólares/euros",
               "Opción A: Transferencia SWIFT desde banco (si tienes acceso a divisas — límites mensuales de USD 200)",
               "Opción B: Wise desde Argentina (funciona con algunas restricciones)",
@@ -262,7 +262,7 @@
             "transfer_method": "Online (bancos grandes)",
             "steps": [
               "Abre tu cuenta en Expatrio/Fintiba (online)",
-              "Recibe datos bancarios del Sperrkonto",
+              "Recibe datos bancarios del Sperrkonto (= cuenta bloqueada)",
               "Itaú, Bradesco, Banco do Brasil y Nubank permiten transferencias internacionales por app/web",
               "Busca 'Câmbio' o 'Transferência internacional' en tu banco",
               "Necesitas CPF activo y cuenta corriente",
@@ -415,16 +415,16 @@
             "task": "Anmeldung (registro de domicilio)",
             "deadline": "14 días después de llegar",
             "what": "Registrarte en el Bürgeramt (oficina ciudadana) de tu ciudad con tu dirección",
-            "requires": ["Pasaporte con visa", "Contrato de alquiler o Wohnungsgeberbestätigung del casero", "Formulario Anmeldeformular (lo dan ahí o lo descargas)"],
+            "requires": ["Pasaporte con visa", "Contrato de alquiler o Wohnungsgeberbestätigung (= confirmación del casero)", "Formulario Anmeldeformular (= formulario de registro — lo dan ahí o lo descargas)"],
             "unlocks": ["Cuenta bancaria alemana", "Tax ID (Steueridentifikationsnummer)", "Seguro médico público", "Contrato de trabajo formal"],
-            "tip": "Pide cita online en tu Bürgeramt el mismo día que llegas — en ciudades grandes (Berlín, Múnich) la espera puede ser 2-4 semanas."
+            "tip": "Pide cita online en tu Bürgeramt (= oficina de registro ciudadano) el mismo día que llegas — en ciudades grandes (Berlín, Múnich) la espera puede ser 2-4 semanas."
           },
           {
             "order": 2,
             "task": "Abrir cuenta bancaria alemana",
             "deadline": "Lo antes posible (idealmente semana 1-2)",
             "what": "Necesitas cuenta alemana (IBAN DE) para recibir salario, pagar alquiler y contratar servicios",
-            "requires": ["Pasaporte", "Confirmación de Anmeldung (Meldebescheinigung)", "En algunos bancos: contrato de trabajo"],
+            "requires": ["Pasaporte", "Confirmación de Anmeldung (Meldebescheinigung = comprobante de registro de domicilio)", "En algunos bancos: contrato de trabajo"],
             "options": {
               "sin_anmeldung": ["N26 (app, sin cita)", "Wise (cuenta multi-divisa)", "Revolut (temporal)"],
               "con_anmeldung": ["Deutsche Bank", "Commerzbank", "Sparkasse (local)", "ING DiBa (online)", "N26 (completa)"]
@@ -449,13 +449,13 @@
             "deadline": "Llega por correo en 2-6 semanas después del Anmeldung",
             "what": "Número de identificación fiscal. Lo necesitas para que tu empleador te pague correctamente (sin él, te retienen el máximo de impuestos).",
             "requires": ["Haber hecho Anmeldung"],
-            "tip": "Si no llega en 4 semanas, puedes llamar al Finanzamt de tu ciudad o consultarlo en elster.de. Tu empleador puede usar un número provisional mientras tanto."
+            "tip": "Si no llega en 4 semanas, puedes llamar al Finanzamt (= oficina de impuestos) de tu ciudad o consultarlo en elster.de. Tu empleador puede usar un número provisional mientras tanto."
           },
           {
             "order": 5,
             "task": "Visita a la Ausländerbehörde (oficina de extranjería)",
             "deadline": "Según tu tipo de visa — generalmente dentro de los primeros 90 días",
-            "what": "Convertir tu visa de entrada (sticker en pasaporte) en un permiso de residencia electrónico (eAT card)",
+            "what": "Convertir tu visa de entrada (sticker en pasaporte) en un permiso de residencia electrónico (eAT card = tarjeta electrónica de residencia, tipo una cédula alemana)",
             "requires": ["Pasaporte", "Confirmación de Anmeldung", "Foto biométrica", "Seguro médico", "Contrato de trabajo (si aplica)", "Comprobante de medios financieros"],
             "tip": "La cita puede tardar MESES en ciudades grandes. Agenda el día que hagas tu Anmeldung."
           }
