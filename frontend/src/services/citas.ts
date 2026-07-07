@@ -29,22 +29,34 @@ export async function loadReports(embajada: string): Promise<CitaReport[]> {
 }
 
 /**
- * Submit a new report. Works for both authenticated and anonymous users.
+ * Submit a new report. Requires Supabase to be configured and table to exist.
  */
 export async function submitReport(embajada: string, message: string): Promise<boolean> {
   const supabase = createClient()
-  if (!supabase) return false
+  if (!supabase) {
+    console.error('Supabase client not available')
+    return false
+  }
 
-  const { data: { user } } = await supabase.auth.getUser()
+  try {
+    const { data: { user } } = await supabase.auth.getUser()
 
-  const { error } = await supabase
-    .from('cita_reports')
-    .insert({
-      embajada,
-      message,
-      author: user?.email?.split('@')[0] || 'Anónimo',
-      user_id: user?.id || null,
-    })
+    const { error } = await supabase
+      .from('cita_reports')
+      .insert({
+        embajada,
+        message,
+        author: user?.email?.split('@')[0] || 'Anónimo',
+        user_id: user?.id || null,
+      })
 
-  return !error
+    if (error) {
+      console.error('Error submitting report:', error.message)
+      return false
+    }
+    return true
+  } catch (err) {
+    console.error('Unexpected error submitting report:', err)
+    return false
+  }
 }

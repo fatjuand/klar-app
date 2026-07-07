@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { loadReports, submitReport, type CitaReport } from '@/services/citas'
+import { useAuth } from '@/hooks/useAuth'
 import Link from 'next/link'
 
 const EMBAJADAS = [
@@ -23,6 +24,8 @@ export default function CitasPage() {
   const [showForm, setShowForm] = useState(false)
   const [loading, setLoading] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [reportError, setReportError] = useState<string | null>(null)
+  const { user } = useAuth()
 
   // Load reports when embassy changes
   useEffect(() => {
@@ -37,6 +40,7 @@ export default function CitasPage() {
 
   const handleReport = async () => {
     if (!newReport.trim() || !selectedEmbajada) return
+    setReportError(null)
     setSubmitting(true)
 
     const success = await submitReport(selectedEmbajada, newReport.trim())
@@ -46,6 +50,8 @@ export default function CitasPage() {
       setReports(updated)
       setNewReport('')
       setShowForm(false)
+    } else {
+      setReportError('No se pudo publicar el reporte. Verifica tu conexión o inicia sesión e intenta de nuevo.')
     }
     setSubmitting(false)
   }
@@ -143,6 +149,13 @@ export default function CitasPage() {
             ) : (
               <div className="border border-klar-sand/50 rounded-klar p-4">
                 <p className="text-sm font-medium text-klar-blue mb-2">¿Qué viste?</p>
+                {!user && (
+                  <div className="bg-warning/5 border border-warning/20 rounded-lg p-3 mb-3">
+                    <p className="text-xs text-klar-gray-text">
+                      💡 <Link href="/auth" className="text-klar-orange font-medium hover:underline">Inicia sesión</Link> para publicar reportes. Tu nombre aparecerá como autor.
+                    </p>
+                  </div>
+                )}
                 <textarea
                   value={newReport}
                   onChange={(e) => setNewReport(e.target.value)}
@@ -150,16 +163,19 @@ export default function CitasPage() {
                   className="w-full px-3 py-2 border border-klar-sand/50 rounded-lg text-sm focus:outline-none focus:border-klar-orange resize-none"
                   rows={3}
                 />
+                {reportError && (
+                  <p className="text-xs text-critical mt-2">{reportError}</p>
+                )}
                 <div className="flex gap-2 mt-3">
                   <button
                     onClick={handleReport}
                     disabled={!newReport.trim() || submitting}
-                    className="bg-klar-orange text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-orange-600 disabled:opacity-50 transition-colors"
+                    className="bg-klar-orange text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-klar-orange-light disabled:bg-klar-sand disabled:text-klar-gray-text disabled:cursor-not-allowed transition-colors"
                   >
                     {submitting ? 'Publicando...' : 'Publicar reporte'}
                   </button>
                   <button
-                    onClick={() => setShowForm(false)}
+                    onClick={() => { setShowForm(false); setReportError(null) }}
                     className="text-sm text-klar-gray-text hover:text-klar-blue px-4 py-2"
                   >
                     Cancelar
