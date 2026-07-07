@@ -373,34 +373,50 @@ export default function RoadmapPage() {
                           ))}
                         </div>
 
-                        {/* By nationality */}
-                        <p className="text-xs font-semibold text-klar-blue uppercase mb-2">📋 Según tu nacionalidad</p>
-                        <div className="space-y-2">
-                          {step.arrival_guide.by_nationality.map((nat) => (
-                            <details key={nat.country} className="bg-klar-cream/50 border border-klar-sand/30 rounded-lg">
-                              <summary className="px-3 py-2 cursor-pointer text-sm font-medium text-klar-blue hover:bg-klar-sand/20 rounded-lg">
-                                {nat.country}
-                              </summary>
-                              <div className="px-3 pb-3 mt-2 space-y-2">
-                                <ul className="space-y-1">
-                                  {nat.specific_notes.map((note, i) => (
-                                    <li key={i} className="text-sm text-klar-gray-text flex gap-2">
-                                      <span className="text-klar-orange flex-shrink-0">•</span>
-                                      {note}
-                                    </li>
-                                  ))}
-                                </ul>
-                                <div className="bg-info/5 border-l-2 border-info p-2 rounded text-xs">
-                                  <p className="font-medium text-klar-blue mb-1">Seguridad social:</p>
-                                  <p className="text-klar-gray-text">{nat.social_security}</p>
-                                </div>
-                                <div className="bg-warning/5 border-l-2 border-warning p-2 rounded text-xs">
-                                  <p className="font-medium text-klar-blue mb-1">Impuestos:</p>
-                                  <p className="text-klar-gray-text">{nat.tax_implications}</p>
+                        {/* By nationality — user selects their country */}
+                        <div className="mb-4">
+                          <label className="text-xs font-semibold text-klar-blue uppercase mb-2 block">📋 Información para tu país</label>
+                          <select
+                            className="w-full px-3 py-2 border border-klar-sand/50 rounded-lg text-sm focus:outline-none focus:border-klar-orange bg-white mb-3"
+                            defaultValue=""
+                            onChange={(e) => {
+                              const el = document.getElementById(`nat-info-${step.id}`)
+                              if (el) el.dataset.selected = e.target.value
+                              // Force re-render by toggling a class
+                              el?.querySelectorAll('[data-nat]').forEach(n => {
+                                (n as HTMLElement).style.display = (n as HTMLElement).dataset.nat === e.target.value ? 'block' : 'none'
+                              })
+                            }}
+                          >
+                            <option value="" disabled>Selecciona tu nacionalidad</option>
+                            {step.arrival_guide.by_nationality.map((nat) => (
+                              <option key={nat.country} value={nat.country}>{nat.country}</option>
+                            ))}
+                          </select>
+                          <div id={`nat-info-${step.id}`}>
+                            {step.arrival_guide.by_nationality.map((nat) => (
+                              <div key={nat.country} data-nat={nat.country} style={{ display: 'none' }}>
+                                <div className="bg-klar-cream/50 border border-klar-sand/30 rounded-lg p-3 space-y-2">
+                                  <ul className="space-y-1">
+                                    {nat.specific_notes.map((note, i) => (
+                                      <li key={i} className="text-sm text-klar-gray-text flex gap-2">
+                                        <span className="text-klar-orange flex-shrink-0">•</span>
+                                        {note}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                  <div className="bg-info/5 border-l-2 border-info p-2 rounded text-xs">
+                                    <p className="font-medium text-klar-blue mb-1">Seguridad social:</p>
+                                    <p className="text-klar-gray-text">{nat.social_security}</p>
+                                  </div>
+                                  <div className="bg-warning/5 border-l-2 border-warning p-2 rounded text-xs">
+                                    <p className="font-medium text-klar-blue mb-1">Impuestos:</p>
+                                    <p className="text-klar-gray-text">{nat.tax_implications}</p>
+                                  </div>
                                 </div>
                               </div>
-                            </details>
-                          ))}
+                            ))}
+                          </div>
                         </div>
                       </div>
                     )}
