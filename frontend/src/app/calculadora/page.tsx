@@ -619,7 +619,7 @@ export default function CalculadoraPage() {
                     { label: '🚇 Transporte (Deutschlandticket)', amount: 49, note: 'El Deutschlandticket te da transporte público ilimitado en toda Alemania.' },
                     { label: '🏥 Seguro médico público', amount: grossSalary > 0 ? 0 : 110, note: grossSalary > 0 ? 'Ya incluido en los descuentos de tu salario.' : 'Si estás buscando trabajo. Con empleo, se descuenta del salario.' },
                     { label: '📱 Celular (SIM prepago)', amount: 15, note: 'Aldi Talk, Lidl Connect, o O2 — planes desde €8/mes.' },
-                    { label: '🍕 Ocio y restaurantes', amount: 100, note: 'Una cerveza: €4-6. Comer afuera: €12-20. Cine: €12.' },
+                    { label: '🍕 Ocio y restaurantes', amount: 150, note: 'Promedio conservador. Una comida afuera: €12-25. Cerveza en bar: €4-6. Cine: €12. Si sales seguido, sube a €200-300.' },
                     { label: '🧴 Productos personales y hogar', amount: 50, note: 'Droguería (dm, Rossmann), productos de limpieza, etc.' },
                     { label: '📺 Rundfunkbeitrag (impuesto de TV/radio)', amount: 18, note: 'Obligatorio para toda persona con domicilio en Alemania. Se paga aunque no tengas TV.' },
                   ]
