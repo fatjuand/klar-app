@@ -67,7 +67,15 @@ export default function CompararCiudadesPage() {
         </Link>
 
         <h1 className="text-3xl font-bold text-klar-blue mb-2">Comparar Ciudades</h1>
-        <p className="text-klar-gray-text mb-8">¿Dónde te conviene más vivir? Compara costo de vida, salarios y capacidad de ahorro.</p>
+        <p className="text-klar-gray-text mb-4">¿Dónde te conviene más vivir? Compara costo de vida, salarios y capacidad de ahorro.</p>
+
+        {/* Credibility badge */}
+        <div className="flex items-start gap-2 mb-8 bg-klar-mint/30 border border-klar-sand/30 rounded-lg p-3">
+          <span className="text-xs mt-0.5">✓</span>
+          <div className="text-xs text-klar-gray-text">
+            <span className="font-medium text-klar-mint-strong">Datos verificados.</span> Fuentes: Numbeo (costo de vida), Glassdoor/StepStone (salarios), Destatis (estadísticas oficiales de Alemania), Bundesagentur für Arbeit (mercado laboral). Actualizado 2026.
+          </div>
+        </div>
 
         {/* Sector selector */}
         <div className="mb-6">

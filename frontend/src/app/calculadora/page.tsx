@@ -342,9 +342,17 @@ export default function CalculadoraPage() {
         <h1 className="text-3xl font-bold text-klar-blue mb-2">
           Calculadora financiera
         </h1>
-        <p className="text-klar-gray-text mb-6">
-          Planifica tu vida en Alemania con números reales. Cada dato tiene fuente verificable.
+        <p className="text-klar-gray-text mb-4">
+          Planifica tu vida en Alemania con números reales.
         </p>
+
+        {/* Credibility badge */}
+        <div className="flex items-start gap-2 mb-6 bg-klar-mint/30 border border-klar-sand/30 rounded-lg p-3">
+          <span className="text-xs mt-0.5">✓</span>
+          <p className="text-xs text-klar-gray-text">
+            <span className="font-medium text-klar-mint-strong">Datos verificados 2026.</span> Fuentes: Auswärtiges Amt (requisitos visa), Numbeo (costo de vida), Glassdoor (salarios), Frankfurter API/BCE (tasas de cambio).
+          </p>
+        </div>
 
         {/* Tools hub */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-8">
