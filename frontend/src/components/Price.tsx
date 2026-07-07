@@ -1,27 +1,28 @@
 'use client'
 
 import { useLocalStorage } from '@/hooks/useLocalStorage'
+import { useExchangeRates } from '@/hooks/useExchangeRates'
 
-const CURRENCY_DATA: Record<string, { symbol: string; rate: number; code: string }> = {
-  CO: { symbol: '$', rate: 4200, code: 'COP' },
-  MX: { symbol: '$', rate: 19, code: 'MXN' },
-  PE: { symbol: 'S/', rate: 4.1, code: 'PEN' },
-  AR: { symbol: '$', rate: 950, code: 'ARS' },
-  CL: { symbol: '$', rate: 1020, code: 'CLP' },
-  BR: { symbol: 'R$', rate: 5.8, code: 'BRL' },
-  EC: { symbol: '$', rate: 1.1, code: 'USD' },
-  VE: { symbol: '$', rate: 1.1, code: 'USD' },
-  BO: { symbol: 'Bs', rate: 7.6, code: 'BOB' },
-  UY: { symbol: '$', rate: 43, code: 'UYU' },
-  PY: { symbol: '₲', rate: 8100, code: 'PYG' },
-  CR: { symbol: '₡', rate: 570, code: 'CRC' },
-  PA: { symbol: '$', rate: 1.1, code: 'USD' },
-  DO: { symbol: '$', rate: 65, code: 'DOP' },
-  GT: { symbol: 'Q', rate: 8.5, code: 'GTQ' },
-  HN: { symbol: 'L', rate: 27, code: 'HNL' },
-  SV: { symbol: '$', rate: 1.1, code: 'USD' },
-  CU: { symbol: '$', rate: 1.1, code: 'USD' },
-  ES: { symbol: '€', rate: 1, code: 'EUR' },
+const COUNTRY_CURRENCY: Record<string, { symbol: string; code: string }> = {
+  CO: { symbol: '$', code: 'COP' },
+  MX: { symbol: '$', code: 'MXN' },
+  PE: { symbol: 'S/', code: 'PEN' },
+  AR: { symbol: '$', code: 'ARS' },
+  CL: { symbol: '$', code: 'CLP' },
+  BR: { symbol: 'R$', code: 'BRL' },
+  EC: { symbol: '$', code: 'USD' },
+  VE: { symbol: '$', code: 'USD' },
+  BO: { symbol: 'Bs', code: 'BOB' },
+  UY: { symbol: '$', code: 'UYU' },
+  PY: { symbol: '₲', code: 'PYG' },
+  CR: { symbol: '₡', code: 'CRC' },
+  PA: { symbol: '$', code: 'USD' },
+  DO: { symbol: '$', code: 'DOP' },
+  GT: { symbol: 'Q', code: 'GTQ' },
+  HN: { symbol: 'L', code: 'HNL' },
+  SV: { symbol: '$', code: 'USD' },
+  CU: { symbol: '$', code: 'USD' },
+  ES: { symbol: '€', code: 'EUR' },
 }
 
 interface PriceProps {
@@ -33,17 +34,20 @@ interface PriceProps {
 
 /**
  * Displays a price in EUR with automatic local currency conversion.
+ * Uses live exchange rates from European Central Bank (updated daily).
  * Reads the user's country from localStorage (set in calculadora or profile).
  */
 export default function Price({ amount, className = '', size = 'md', showLocal = true }: PriceProps) {
   const [userCountry] = useLocalStorage<string>('klar_user_country', '')
+  const { rates, isLive } = useExchangeRates()
 
-  const currency = userCountry ? CURRENCY_DATA[userCountry] : null
-  const showConversion = showLocal && currency && currency.code !== 'EUR'
+  const currency = userCountry ? COUNTRY_CURRENCY[userCountry] : null
+  const rate = currency ? (rates[currency.code] || 0) : 0
+  const showConversion = showLocal && currency && currency.code !== 'EUR' && rate > 0
 
   const eurFormatted = `€${amount.toLocaleString()}`
   const localFormatted = showConversion
-    ? `${currency.symbol}${Math.round(amount * currency.rate).toLocaleString()} ${currency.code}`
+    ? `${currency.symbol}${Math.round(amount * rate).toLocaleString()} ${currency.code}`
     : null
 
   const sizeClasses = {
@@ -59,7 +63,7 @@ export default function Price({ amount, className = '', size = 'md', showLocal =
       </span>
       {localFormatted && (
         <span className="text-[11px] text-klar-gray-text">
-          ≈ {localFormatted}
+          ≈ {localFormatted} {isLive && <span title="Tasa en tiempo real (BCE)">⚡</span>}
         </span>
       )}
     </span>
