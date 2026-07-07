@@ -24,10 +24,35 @@ interface ValidationResult {
 }
 
 export default function ValidarDiplomaPage() {
+  const [mode, setMode] = useState<'search' | 'photo'>('search')
   const [result, setResult] = useState<ValidationResult | null>(null)
   const [loading, setLoading] = useState(false)
   const [preview, setPreview] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
+
+  // Search mode state
+  const [searchQuery, setSearchQuery] = useState('')
+  const [searchResults, setSearchResults] = useState<Array<{ name: string; city: string; status: string; status_label: string; notes: string }> | null>(null)
+  const [searchLoading, setSearchLoading] = useState(false)
+  const [searchTotal, setSearchTotal] = useState(0)
+
+  const handleSearch = async () => {
+    if (searchQuery.length < 2) return
+    setSearchLoading(true)
+    setSearchResults(null)
+    try {
+      const res = await fetch(`/api/anabin/search?q=${encodeURIComponent(searchQuery)}`)
+      if (res.ok) {
+        const data = await res.json()
+        setSearchResults(data.results)
+        setSearchTotal(data.total)
+      }
+    } catch {
+      setSearchResults([])
+    } finally {
+      setSearchLoading(false)
+    }
+  }
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
@@ -100,10 +125,127 @@ export default function ValidarDiplomaPage() {
           Valida tu título con IA
         </h1>
         <p className="text-klar-gray-text mb-8">
-          Sube una foto de tu diploma o acta de grado y te decimos si tu universidad está reconocida en Alemania. 
-          La IA extrae los datos automáticamente.
+          Verifica si tu universidad está reconocida en Alemania. Dos opciones:
         </p>
 
+        {/* Two routes selector */}
+        <div className="grid grid-cols-2 gap-3 mb-8">
+          <button
+            onClick={() => setMode('search')}
+            className={`p-4 rounded-klar border text-center transition-colors ${
+              mode === 'search'
+                ? 'border-klar-orange bg-klar-orange/5'
+                : 'border-klar-sand/50 hover:border-klar-sand'
+            }`}
+          >
+            <p className="text-2xl mb-1">🔍</p>
+            <p className="text-sm font-medium text-klar-blue">Buscar por nombre</p>
+            <p className="text-[11px] text-klar-gray-text">No necesitas foto</p>
+          </button>
+          <button
+            onClick={() => setMode('photo')}
+            className={`p-4 rounded-klar border text-center transition-colors ${
+              mode === 'photo'
+                ? 'border-klar-orange bg-klar-orange/5'
+                : 'border-klar-sand/50 hover:border-klar-sand'
+            }`}
+          >
+            <p className="text-2xl mb-1">📄</p>
+            <p className="text-sm font-medium text-klar-blue">Subir foto del diploma</p>
+            <p className="text-[11px] text-klar-gray-text">La IA extrae los datos</p>
+          </button>
+        </div>
+
+        {/* MODE: Search by name */}
+        {mode === 'search' && (
+          <div className="mb-8">
+            <div className="border border-klar-sand/50 rounded-klar p-5">
+              <label className="block text-sm font-medium text-klar-blue mb-2">
+                Escribe el nombre o siglas de tu universidad
+              </label>
+              <div className="flex gap-3">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === 'Enter') handleSearch() }}
+                  placeholder="ej: UPB, UNAM, Nacional, Andes..."
+                  className="flex-1 px-4 py-3 border border-klar-sand/50 rounded-klar focus:outline-none focus:border-klar-orange text-sm"
+                />
+                <button
+                  onClick={handleSearch}
+                  disabled={searchQuery.length < 2 || searchLoading}
+                  className="bg-klar-orange text-white font-medium px-6 py-3 rounded-klar hover:bg-orange-600 transition-colors disabled:opacity-50"
+                >
+                  {searchLoading ? '...' : 'Buscar'}
+                </button>
+              </div>
+              <p className="text-xs text-klar-gray-text mt-2">
+                Funciona con siglas (UPB, UNAM, UBA), nombre parcial (Nacional, Andes) o nombre completo.
+              </p>
+            </div>
+
+            {/* Search results */}
+            {searchResults && (
+              <div className="mt-4 space-y-3">
+                {searchResults.length === 0 ? (
+                  <div className="bg-warning/5 border border-warning/20 rounded-klar p-4">
+                    <p className="text-sm text-klar-blue">
+                      No encontramos &quot;{searchQuery}&quot; en nuestra base de datos Anabin ({searchTotal} resultados).
+                    </p>
+                    <p className="text-xs text-klar-gray-text mt-2">
+                      Esto NO significa que tu título no sea válido. Puede que necesites una evaluación formal por KMK. 
+                      <a href="https://anabin.kmk.org" target="_blank" rel="noopener noreferrer" className="text-klar-orange hover:underline ml-1">
+                        Buscar directamente en anabin.kmk.org ↗
+                      </a>
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <p className="text-xs text-klar-gray-text">{searchResults.length} resultado{searchResults.length > 1 ? 's' : ''} encontrado{searchResults.length > 1 ? 's' : ''}:</p>
+                    {searchResults.map((uni, i) => (
+                      <div key={i} className={`border rounded-klar p-4 ${
+                        uni.status === 'H+' ? 'border-success/30 bg-success/5' :
+                        uni.status === 'H+/-' ? 'border-warning/30 bg-warning/5' :
+                        'border-critical/30 bg-critical/5'
+                      }`}>
+                        <div className="flex justify-between items-start">
+                          <div>
+                            <p className="font-medium text-klar-blue">{uni.name}</p>
+                            <p className="text-xs text-klar-gray-text">{uni.city}</p>
+                          </div>
+                          <span className={`text-sm font-bold px-3 py-1 rounded-full ${
+                            uni.status === 'H+' ? 'bg-success/10 text-success' :
+                            uni.status === 'H+/-' ? 'bg-warning/10 text-warning' :
+                            'bg-critical/10 text-critical'
+                          }`}>{uni.status}</span>
+                        </div>
+                        <div className="mt-3 text-sm">
+                          {uni.status === 'H+' && (
+                            <p className="text-success">✅ <strong>Reconocida.</strong> Tu título de esta universidad es válido para la Chancenkarte (+4 puntos).</p>
+                          )}
+                          {uni.status === 'H+/-' && (
+                            <p className="text-warning">⚠️ <strong>Parcialmente reconocida.</strong> Algunos programas son válidos, otros requieren evaluación adicional por KMK.</p>
+                          )}
+                          {uni.status === 'H-' && (
+                            <p className="text-critical">❌ <strong>No reconocida como universitaria.</strong> Puede contar como formación técnica (vocational qualification) — requiere evaluación por ZAB.</p>
+                          )}
+                        </div>
+                        {uni.notes && (
+                          <p className="text-xs text-klar-gray-text mt-2 italic">{uni.notes}</p>
+                        )}
+                      </div>
+                    ))}
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* MODE: Photo upload */}
+        {mode === 'photo' && (
+          <>
         {/* Upload area */}
         <div
           onClick={() => fileInputRef.current?.click()}
@@ -202,6 +344,10 @@ export default function ValidarDiplomaPage() {
               Subir otra foto
             </button>
           </div>
+        )}
+
+        {/* Close photo mode wrapper */}
+        </>
         )}
 
         {/* Disclaimer */}
