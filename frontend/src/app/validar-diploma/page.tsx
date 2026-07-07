@@ -228,7 +228,7 @@ export default function ValidarDiplomaPage() {
                             <p className="text-warning">⚠️ <strong>Parcialmente reconocida.</strong> Algunos programas son válidos, otros requieren evaluación adicional por KMK.</p>
                           )}
                           {uni.status === 'H-' && (
-                            <p className="text-critical">❌ <strong>No reconocida como universitaria.</strong> Puede contar como formación técnica (vocational qualification) — requiere evaluación por ZAB.</p>
+                            <p className="text-critical">❌ <strong>No reconocida como universitaria.</strong> Puede contar como formación técnica (vocational qualification) — requiere evaluación por la ZAB (= Oficina Central de Educación Extranjera en Alemania, el organismo que evalúa títulos no universitarios).</p>
                           )}
                         </div>
                         {uni.notes && (
