@@ -303,3 +303,116 @@ Estas son tareas administrativas, legales y de negocio que NO se resuelven con c
 ---
 
 *Última actualización: 2026-07-07*
+
+---
+
+## 🎯 PLAN €1.000.000 — Ruta en 3-4 años
+
+### Mentalidad:
+> "El millón no viene de vender €69.99 uno a uno. Viene de expandir geografía, cobrar a empresas, y generar comisiones de partnerships."
+
+---
+
+### Año 1 (2026-2027): Validar + Sobrevivir — Meta: €30.000
+
+| Trimestre | Foco | Meta de ingreso |
+|-----------|------|-----------------|
+| Q3 2026 | Lanzar + primeros 100 usuarios + feedback | €1.000 |
+| Q4 2026 | SEO posicionado + Stripe live + 50 pagos | €5.000 |
+| Q1 2027 | Comunidad activa + YouTube + 100 pagos/mes | €10.000 |
+| Q2 2027 | Referidos + partnerships creadores + 150 pagos/mes | €15.000 |
+
+**Palancas Año 1:**
+- [ ] SEO dominando keywords en español (Chancenkarte, cuenta bloqueada, visa Alemania)
+- [ ] 3-5 YouTubers latinos como afiliados
+- [ ] Comunidad WhatsApp con 500+ miembros
+- [ ] Google Ads rentables (CPA < €10)
+
+---
+
+### Año 2 (2027-2028): Escalar + Expandir — Meta: €200.000
+
+| Palanca | Ingreso estimado |
+|---------|-----------------|
+| B2C Alemania (español) — base instalada | €60.000 |
+| + Canadá como destino (mismo modelo) | €40.000 |
+| + Países Bajos como destino | €30.000 |
+| + B2B empresas (€99-500/empleado) | €50.000 |
+| + Partnerships Expatrio/Fintiba (comisión por apertura) | €20.000 |
+
+**Palancas Año 2:**
+- [ ] App móvil (Expo) — duplica retención
+- [ ] Multi-idioma (inglés) — captura India, Filipinas, Nigeria
+- [ ] Panel B2B para empresas que recolocan empleados
+- [ ] Partnership con Expatrio (comisión €20-50 por cada cuenta abierta via Klar)
+- [ ] Partnership con Wise (comisión por primera transferencia)
+- [ ] Chat IA personalizado (justifica subida de precio)
+- [ ] Contratar 1 persona (community manager / contenido)
+
+---
+
+### Año 3 (2028-2029): Dominar + Multiplicar — Meta: €500.000
+
+| Palanca | Ingreso estimado |
+|---------|-----------------|
+| B2C multi-país (5 destinos × 3 idiomas) | €200.000 |
+| B2B corporativo (50 empresas × €5.000/año) | €250.000 |
+| Marketplace asesores (20% comisión) | €30.000 |
+| Partnerships financieros (bancos, seguros) | €50.000 |
+
+**Palancas Año 3:**
+- [ ] 5 países destino (Alemania, Canadá, Países Bajos, Australia, España)
+- [ ] 3 idiomas (español, inglés, portugués)
+- [ ] Marketplace de asesores certificados (Klar toma 20% de cada sesión)
+- [ ] "Klar for Business" — plan corporativo para HR
+- [ ] Equipo de 3-5 personas
+- [ ] Posible ronda de inversión ángel (€100-300K por 10-15% equity)
+
+---
+
+### Año 4 (2029-2030): El Millón — Meta: €400.000+ (acumulado ~€1M)
+
+| Palanca | Ingreso estimado |
+|---------|-----------------|
+| Todo lo anterior escalado | €300.000 |
+| Klar Card (partnership bancario para migrantes) | €50.000 |
+| Data insights (vender datos anonimizados a gobiernos) | €30.000 |
+| Cursos integrados (idiomas, certificaciones) | €40.000 |
+
+**Acumulado al final del Año 4: ~€1.000.000+**
+
+---
+
+### 📊 Resumen Visual
+
+```
+Año 1:  ██░░░░░░░░░░░░░░░░░░  €30K   (validar)
+Año 2:  ████████░░░░░░░░░░░░  €200K  (escalar)
+Año 3:  ██████████████░░░░░░  €500K  (dominar)
+Año 4:  ████████████████████  €1M+   (multiplicar)
+```
+
+---
+
+### 🔑 Las 5 decisiones que definen si llegas al millón:
+
+1. **¿Expandes a más países?** — Cada país es una nueva vertical de €50-100K/año
+2. **¿Cobras a empresas?** — B2B es donde está el dinero grande (€99-500/empleado)
+3. **¿Generas partnerships?** — Comisiones pasivas (Expatrio, Wise, seguros) escalan sin esfuerzo
+4. **¿Inviertes en equipo?** — Solo no puedes pasar de €200K/año. Con equipo sí.
+5. **¿No abandonas?** — El 90% de founders abandonan en el año 1. Si sigues, ganas.
+
+---
+
+### ⚡ Lo que haces MAÑANA que te acerca al millón:
+
+1. Resolver DNS (5 min)
+2. Mandar app a 3 grupos de WhatsApp (15 min)
+3. Publicar en Reddit respondiendo una pregunta de migración (10 min)
+
+**Cada uno de estos pasos parece pequeño. Pero son los primeros 3 ladrillos de un edificio de €1M.**
+
+---
+
+*Documento de visión — Juan David Betancur Molina, CEO Klar*
+*7 de julio de 2026, 3:00 AM — la noche que decidí ir por el millón.*

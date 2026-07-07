@@ -72,6 +72,11 @@ export default function RootLayout({
       <body className="bg-white text-klar-blue">
         <Navbar />
         {children}
+        <footer className="border-t border-klar-sand/30 mt-12 py-6 px-6 text-center">
+          <p className="text-xs text-klar-gray-text">
+            © 2026 Juan David Betancur Molina. Todos los derechos reservados.
+          </p>
+        </footer>
       </body>
     </html>
   )
