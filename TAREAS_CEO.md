@@ -230,7 +230,13 @@ Estas son tareas administrativas, legales y de negocio que NO se resuelven con c
 - **Ventaja:** La infraestructura ya está, solo cambia el contenido
 - **Estado:** ⬜ Pendiente (después de consolidar Alemania)
 
-### 15. Proyección financiera documentada
+### 15. Modo oscuro (dark mode)
+- **Qué:** Implementar tema oscuro completo en toda la app
+- **Por qué después:** La paleta actual está diseñada para modo claro (cream, sand, naranja). Dark mode requiere rediseñar colores, bordes, sombras por componente. No es bloqueante para lanzar.
+- **Implementación:** Tailwind `dark:` classes + toggle en navbar + preferencia guardada en localStorage
+- **Estado:** ⬜ Pendiente (post-lanzamiento, cuando usuarios lo pidan)
+
+### 16. Proyección financiera documentada
 - **Escenario conservador 5 años:** ~€376,000
 - **Escenario optimista 5 años:** ~€1,440,000
 - **Margen neto:** ~95% (no hay inventario, no hay empleados, costo marginal ≈ €0)

@@ -2,6 +2,44 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import Price from '@/components/Price'
+
+const PLATFORM_URLS: Record<string, string> = {
+  'LinkedIn': 'https://www.linkedin.com/jobs/search/?location=Germany',
+  'StepStone': 'https://www.stepstone.de',
+  'Berlin Startup Jobs': 'https://berlinstartupjobs.com',
+  'Stack Overflow Jobs': 'https://stackoverflow.com/jobs?l=Germany',
+  'Relocate.me': 'https://relocate.me/search?country=germany',
+  'Indeed.de': 'https://de.indeed.com',
+  'Ingenieur.de': 'https://www.ingenieur.de/karriere/stellenangebote/',
+  'Medi-Jobs.de': 'https://www.medi-jobs.de',
+  'Doctari': 'https://www.doctari.de',
+  'PraktischArzt': 'https://www.praktischarzt.de/stellenangebote/',
+  'eFinancialCareers': 'https://www.efinancialcareers.de',
+  'Glassdoor.de': 'https://www.glassdoor.de',
+  'Handwerkskammer': 'https://www.hwk.de/jobboerse/',
+  'Jobware': 'https://www.jobware.de',
+  'Arbeitsagentur': 'https://www.arbeitsagentur.de/jobsuche/',
+  'Dribbble Jobs': 'https://dribbble.com/jobs?location=Germany',
+  'The Dots': 'https://the-dots.com/jobs',
+  'Academics.de': 'https://www.academics.de/jobs',
+  'Euraxess': 'https://euraxess.ec.europa.eu/jobs/search/country/germany',
+  'ResearchGate Jobs': 'https://www.researchgate.net/jobs',
+  'Nature Careers': 'https://www.nature.com/naturecareers',
+  'Hogapage': 'https://www.hogapage.de/stellenmarkt/',
+  'Hotelcareer.de': 'https://www.hotelcareer.de',
+  'Gastrojobs.de': 'https://www.gastrojobs.de',
+  'BauNetz Jobs': 'https://www.baunetz.de/jobs/',
+  'Competitionline': 'https://www.competitionline.com/de/jobs',
+  'Legalhead': 'https://www.legalhead.de',
+  'Azur-Online': 'https://www.azur-online.de/stellenmarkt/',
+  'AgrarJobbörse': 'https://www.agrarjobboerse.de',
+  'Greenjobs.de': 'https://www.greenjobs.de',
+  'Salesjob.de': 'https://www.salesjob.de',
+  'WG-Gesucht': 'https://www.wg-gesucht.de',
+  'HousingAnywhere': 'https://housinganywhere.com',
+  'Wunderflats': 'https://wunderflats.com',
+}
 
 const SECTORS = [
   {
@@ -393,8 +431,8 @@ export default function EmpleoPage() {
                   }`}
                 >
                   <span className="font-medium text-klar-blue">{city.city}</span>
-                  <span className="text-klar-gray-text">€{city.avgSalary.toLocaleString()}</span>
-                  <span className="text-klar-gray-text">€{city.costOfLiving.toLocaleString()}/mes</span>
+                  <span><Price amount={city.avgSalary} size="sm" /></span>
+                  <span><Price amount={city.costOfLiving} size="sm" /></span>
                   <span>{city.ratio}</span>
                 </div>
               ))}
@@ -476,14 +514,27 @@ function SectorCard({
           <div className="mb-4">
             <p className="text-xs font-semibold text-klar-blue uppercase mb-2">Plataformas de empleo:</p>
             <div className="flex flex-wrap gap-2">
-              {sector.platforms.map((platform) => (
-                <span
-                  key={platform}
-                  className="bg-klar-gray-bg px-3 py-1 rounded-full text-xs text-klar-blue"
-                >
-                  {platform}
-                </span>
-              ))}
+              {sector.platforms.map((platform) => {
+                const url = PLATFORM_URLS[platform]
+                return url ? (
+                  <a
+                    key={platform}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-klar-gray-bg px-3 py-1 rounded-full text-xs text-klar-blue hover:bg-klar-orange/10 hover:text-klar-orange transition-colors"
+                  >
+                    {platform} ↗
+                  </a>
+                ) : (
+                  <span
+                    key={platform}
+                    className="bg-klar-gray-bg px-3 py-1 rounded-full text-xs text-klar-blue"
+                  >
+                    {platform}
+                  </span>
+                )
+              })}
             </div>
           </div>
 

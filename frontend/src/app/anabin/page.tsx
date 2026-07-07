@@ -65,7 +65,7 @@ export default function AnabinPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Escribe el nombre de tu universidad..."
+            placeholder="Nombre o siglas de tu universidad (ej: UPB, UNAM, UBA)"
             className="flex-1 px-4 py-3 border border-klar-sand/50 rounded-klar focus:outline-none focus:border-klar-orange text-sm"
           />
           <button
@@ -78,7 +78,7 @@ export default function AnabinPage() {
         </div>
 
         <p className="text-xs text-klar-gray-text mb-8">
-          Ejemplo: &quot;Nacional&quot;, &quot;Andes&quot;, &quot;EAFIT&quot;, &quot;Javeriana&quot;
+          Busca por nombre o siglas: &quot;UPB&quot;, &quot;UNAM&quot;, &quot;PUCP&quot;, &quot;UBA&quot;, &quot;Tec de Monterrey&quot;
         </p>
 
         {/* Results */}

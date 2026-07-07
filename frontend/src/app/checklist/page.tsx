@@ -222,7 +222,7 @@ function ChecklistItemCard({
           </button>
 
           {expanded && item.validation_criteria && (
-            <div className="mt-3 bg-klar-sand/30 p-3 rounded-lg">
+            <div className="mt-3 bg-klar-sand/30 p-3 rounded-lg space-y-3">
               <p className="text-xs font-semibold text-klar-blue mb-2">
                 Tu documento debe cumplir TODOS estos criterios:
               </p>
@@ -234,6 +234,34 @@ function ChecklistItemCard({
                   </li>
                 ))}
               </ul>
+
+              {/* Format examples */}
+              {(item as any).format_example && (
+                <>
+                  <div className="border-t border-klar-sand/50 pt-3">
+                    <p className="text-xs font-semibold text-success mb-1">✅ Así SÍ:</p>
+                    <ul className="space-y-0.5">
+                      {(item as any).format_example.correct.map((ex: string, i: number) => (
+                        <li key={i} className="text-xs text-klar-gray-text">{ex}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="text-xs font-semibold text-critical mb-1">❌ Así NO:</p>
+                    <ul className="space-y-0.5">
+                      {(item as any).format_example.incorrect.map((ex: string, i: number) => (
+                        <li key={i} className="text-xs text-klar-gray-text">{ex}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  {(item as any).format_example.where_to_get && (
+                    <div className="bg-info/5 border-l-2 border-info p-2 rounded">
+                      <p className="text-xs font-semibold text-klar-blue mb-0.5">📍 Dónde obtenerlo:</p>
+                      <p className="text-xs text-klar-gray-text">{(item as any).format_example.where_to_get}</p>
+                    </div>
+                  )}
+                </>
+              )}
             </div>
           )}
         </div>

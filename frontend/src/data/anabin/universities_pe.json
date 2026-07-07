@@ -6,21 +6,24 @@
   "disclaimer": "Información de referencia. Verifica siempre en anabin.kmk.org antes de tomar decisiones.",
   "universities": [
     {
-      "name": "Pontificia Universidad Católica del Perú (PUCP)",
+      "name": "Pontificia Universidad Católica del Perú",
+      "aliases": ["PUCP", "Católica"],
       "city": "Lima",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": "La más reconocida del Perú."
     },
     {
-      "name": "Universidad Nacional Mayor de San Marcos (UNMSM)",
+      "name": "Universidad Nacional Mayor de San Marcos",
+      "aliases": ["UNMSM", "San Marcos"],
       "city": "Lima",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": "La más antigua de América."
     },
     {
-      "name": "Universidad Nacional de Ingeniería (UNI)",
+      "name": "Universidad Nacional de Ingeniería",
+      "aliases": ["UNI"],
       "city": "Lima",
       "status": "H+",
       "status_label": "Reconocida",
@@ -28,6 +31,7 @@
     },
     {
       "name": "Universidad de Lima",
+      "aliases": ["ULima"],
       "city": "Lima",
       "status": "H+",
       "status_label": "Reconocida",
@@ -35,6 +39,7 @@
     },
     {
       "name": "Universidad del Pacífico",
+      "aliases": ["UP", "Pacífico"],
       "city": "Lima",
       "status": "H+",
       "status_label": "Reconocida",
@@ -42,6 +47,7 @@
     },
     {
       "name": "Universidad Peruana Cayetano Heredia",
+      "aliases": ["UPCH", "Cayetano"],
       "city": "Lima",
       "status": "H+",
       "status_label": "Reconocida",
@@ -49,6 +55,7 @@
     },
     {
       "name": "Universidad Nacional Agraria La Molina",
+      "aliases": ["UNALM", "La Molina"],
       "city": "Lima",
       "status": "H+",
       "status_label": "Reconocida",
@@ -56,13 +63,15 @@
     },
     {
       "name": "Universidad ESAN",
+      "aliases": ["ESAN"],
       "city": "Lima",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": "Fuerte en MBA y negocios."
     },
     {
-      "name": "Universidad Peruana de Ciencias Aplicadas (UPC)",
+      "name": "Universidad Peruana de Ciencias Aplicadas",
+      "aliases": ["UPC"],
       "city": "Lima",
       "status": "H+",
       "status_label": "Reconocida",
@@ -70,6 +79,7 @@
     },
     {
       "name": "Universidad Nacional de San Agustín de Arequipa",
+      "aliases": ["UNSA"],
       "city": "Arequipa",
       "status": "H+",
       "status_label": "Reconocida",

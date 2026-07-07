@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { getFinancePlan, type FinancePlan } from '@/services/api'
 import { SkeletonFinance } from '@/components/Skeleton'
 import MotivationCard from '@/components/MotivationCard'
+import Price from '@/components/Price'
 import Link from 'next/link'
 
 export default function FinancePage() {
@@ -67,6 +68,7 @@ export default function FinancePage() {
           <p className="text-3xl font-bold">
             €{plan.total_estimated_min.toLocaleString()} — €{plan.total_estimated_max.toLocaleString()}
           </p>
+          <Price amount={plan.total_estimated_max} size="sm" className="mt-1 [&>span]:text-white/70 [&>span:first-child]:hidden" />
           <div className="mt-4 flex items-center gap-3">
             <div className="flex-1 h-2 bg-white/20 rounded-full">
               <div
@@ -165,7 +167,7 @@ function FinanceItemCard({ item }: { item: { concept: string; name: string; amou
           <p className="font-medium text-sm text-klar-blue">{item.name}</p>
           <p className="text-xs text-klar-gray-text mt-0.5">{item.timing_advice}</p>
         </div>
-        <p className="font-bold text-klar-blue">€{item.amount_eur.toLocaleString()}</p>
+        <Price amount={item.amount_eur} size="sm" />
       </div>
 
       {/* Expand for tips */}

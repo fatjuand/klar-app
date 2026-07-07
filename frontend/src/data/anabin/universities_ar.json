@@ -6,7 +6,8 @@
   "disclaimer": "Información de referencia. Verifica siempre en anabin.kmk.org antes de tomar decisiones.",
   "universities": [
     {
-      "name": "Universidad de Buenos Aires (UBA)",
+      "name": "Universidad de Buenos Aires",
+      "aliases": ["UBA"],
       "city": "Buenos Aires",
       "status": "H+",
       "status_label": "Reconocida",
@@ -14,6 +15,7 @@
     },
     {
       "name": "Universidad Nacional de La Plata",
+      "aliases": ["UNLP"],
       "city": "La Plata",
       "status": "H+",
       "status_label": "Reconocida",
@@ -21,13 +23,15 @@
     },
     {
       "name": "Universidad Nacional de Córdoba",
+      "aliases": ["UNC"],
       "city": "Córdoba",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": "Universidad más antigua de Argentina."
     },
     {
-      "name": "Instituto Tecnológico de Buenos Aires (ITBA)",
+      "name": "Instituto Tecnológico de Buenos Aires",
+      "aliases": ["ITBA"],
       "city": "Buenos Aires",
       "status": "H+",
       "status_label": "Reconocida",
@@ -35,6 +39,7 @@
     },
     {
       "name": "Universidad Nacional de Rosario",
+      "aliases": ["UNR"],
       "city": "Rosario",
       "status": "H+",
       "status_label": "Reconocida",
@@ -42,6 +47,7 @@
     },
     {
       "name": "Universidad Nacional del Litoral",
+      "aliases": ["UNL"],
       "city": "Santa Fe",
       "status": "H+",
       "status_label": "Reconocida",
@@ -49,6 +55,7 @@
     },
     {
       "name": "Universidad Austral",
+      "aliases": ["UA"],
       "city": "Buenos Aires / Pilar",
       "status": "H+",
       "status_label": "Reconocida",
@@ -56,6 +63,7 @@
     },
     {
       "name": "Universidad Torcuato Di Tella",
+      "aliases": ["UTDT", "Di Tella"],
       "city": "Buenos Aires",
       "status": "H+",
       "status_label": "Reconocida",
@@ -63,6 +71,7 @@
     },
     {
       "name": "Universidad de San Andrés",
+      "aliases": ["UdeSA", "San Andrés"],
       "city": "Buenos Aires",
       "status": "H+",
       "status_label": "Reconocida",
@@ -70,6 +79,7 @@
     },
     {
       "name": "Universidad Nacional de Tucumán",
+      "aliases": ["UNT"],
       "city": "San Miguel de Tucumán",
       "status": "H+",
       "status_label": "Reconocida",
@@ -77,6 +87,7 @@
     },
     {
       "name": "Universidad Nacional del Sur",
+      "aliases": ["UNS"],
       "city": "Bahía Blanca",
       "status": "H+",
       "status_label": "Reconocida",
@@ -84,6 +95,7 @@
     },
     {
       "name": "Universidad de Palermo",
+      "aliases": ["UP"],
       "city": "Buenos Aires",
       "status": "H+",
       "status_label": "Reconocida",
@@ -91,20 +103,23 @@
     },
     {
       "name": "Universidad Nacional de Cuyo",
+      "aliases": ["UNCuyo", "UNCU"],
       "city": "Mendoza",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidad Católica Argentina (UCA)",
+      "name": "Universidad Católica Argentina",
+      "aliases": ["UCA"],
       "city": "Buenos Aires",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidad del Salvador (USAL)",
+      "name": "Universidad del Salvador",
+      "aliases": ["USAL"],
       "city": "Buenos Aires",
       "status": "H+/-",
       "status_label": "Parcialmente reconocida",

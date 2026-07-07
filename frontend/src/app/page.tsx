@@ -15,7 +15,7 @@ export default function LandingPage() {
           Klar
         </h1>
         <p className="text-xl md:text-2xl text-klar-blue/80 mb-2 max-w-lg">
-          Migra a Alemania sin sorpresas.
+          Tu camino a Alemania, sin sorpresas.
         </p>
         <p className="text-base md:text-lg text-klar-gray-text mb-10 md:mb-12 italic">
           Cada paso, bien hecho.

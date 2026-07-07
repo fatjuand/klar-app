@@ -45,7 +45,8 @@
       "tips": [
         "Alemán A1 es suficiente para la Chancenkarte — no necesitas B1 para esta visa",
         "Si ya tienes inglés B2+ certificado, eso también suma puntos",
-        "El examen Goethe A1 se puede preparar en 2-3 meses con estudio constante"
+        "El examen Goethe A1 se puede preparar en 2-3 meses con estudio constante",
+        "💡 Marca este paso cuando ya tengas tu examen aprobado o agendado. Si aún no lo tienes, avanza con los otros pasos mientras te preparas"
       ],
       "common_mistakes": [
         "Presentar certificado vencido (algunos tienen validez de 2 años)",
@@ -58,6 +59,15 @@
       "description": "Prepara todos los documentos necesarios: pasaporte, título apostillado, traducción jurada, CV formato alemán, foto biométrica.",
       "estimated_days": 21,
       "depends_on": 2,
+      "sub_items": [
+        { "id": "4a", "label": "Pasaporte vigente (mín. 6 meses)", "critical": true },
+        { "id": "4b", "label": "Título universitario apostillado", "critical": true },
+        { "id": "4c", "label": "Traducción jurada del título (al alemán)", "critical": true },
+        { "id": "4d", "label": "Certificado de idioma (original)", "critical": true },
+        { "id": "4e", "label": "CV en formato alemán (máx 2 págs, con foto)", "critical": false },
+        { "id": "4f", "label": "Foto biométrica 3.5×4.5cm (fondo blanco, sin lentes)", "critical": true },
+        { "id": "4g", "label": "Carta de motivación (según embajada)", "critical": false }
+      ],
       "tips": [
         "Apostillar en tu país de origen (Cancillería/Ministerio de Relaciones Exteriores)",
         "La traducción jurada debe ser por traductor certificado (no Google Translate)",
@@ -77,6 +87,46 @@
       "description": "Reserva tu cita en el portal de la embajada alemana de tu país. Disponibilidad promedio: 4-8 semanas de espera.",
       "estimated_days": 42,
       "depends_on": null,
+      "appointment_guide": {
+        "intro": "El proceso varía según tu país. Aquí te explicamos paso a paso:",
+        "portals": [
+          {
+            "country": "Colombia (Bogotá)",
+            "platform": "digital.diplo.de",
+            "steps": [
+              "Entra a digital.diplo.de y crea una cuenta",
+              "Selecciona: Embajada Bogotá → Visa nacional → Chancenkarte/Opportunity Card",
+              "Sube TODOS los documentos escaneados (PDF, máx 2MB cada uno)",
+              "Haz clic en 'Submit application' — SIN ESTO no te asignan cita",
+              "Espera email de confirmación con fecha asignada (4-8 semanas)"
+            ],
+            "tip": "⚠️ Desde 2025 es obligatorio subir documentos ANTES. No hay citas presenciales sin submit previo."
+          },
+          {
+            "country": "México (CDMX)",
+            "platform": "mexiko.diplo.de / digital.diplo.de",
+            "steps": [
+              "Visita la sección de citas en mexiko.diplo.de",
+              "Algunos trámites ya migraron a digital.diplo.de — verifica cuál aplica",
+              "Selecciona categoría de visa correcta (Chancenkarte = 'Erwerbstätigkeit')",
+              "Llena formulario con datos personales y fecha deseada",
+              "Confirma por email el slot asignado"
+            ],
+            "tip": "Revisa ambos portales. México está en transición al sistema digital nuevo."
+          },
+          {
+            "country": "Perú (Lima)",
+            "platform": "digital.diplo.de",
+            "steps": [
+              "Crea cuenta en digital.diplo.de",
+              "Selecciona: Embajada Lima → Visa nacional",
+              "Sube documentos y haz submit",
+              "Espera asignación de cita por email"
+            ],
+            "tip": "Similar al proceso de Colombia. El portal es el mismo."
+          }
+        ]
+      },
       "tips": [
         "La plataforma de citas se cae frecuentemente — intenta en madrugada (hora CET)",
         "Ten toda tu información lista en un bloc de notas para copiar y pegar rápido",
@@ -94,6 +144,140 @@
       "description": "Abre una cuenta bloqueada (Sperrkonto) con Expatrio o Fintiba. Monto 2026: €11.904. Solo cuando tengas cita confirmada.",
       "estimated_days": 7,
       "depends_on": 5,
+      "blocked_account_guide": {
+        "intro": "El proceso de abrir la cuenta es igual para todos (Expatrio o Fintiba, 100% digital). Lo que cambia es CÓMO envías el dinero desde tu país:",
+        "providers": [
+          {
+            "name": "Expatrio",
+            "description": "Proceso 100% digital. Verificación por video. 3-5 días hábiles.",
+            "url": "https://www.expatrio.com",
+            "fee": "~€49 apertura"
+          },
+          {
+            "name": "Fintiba",
+            "description": "Similar a Expatrio. Ligeramente más barato. Proceso digital.",
+            "url": "https://www.fintiba.com",
+            "fee": "~€89 apertura (incluye seguro)"
+          }
+        ],
+        "by_country": [
+          {
+            "country": "Colombia 🇨🇴",
+            "transfer_method": "Presencial en banco",
+            "steps": [
+              "Abre tu cuenta en Expatrio/Fintiba (online, 10 min)",
+              "Recibe los datos bancarios del Sperrkonto (IBAN, SWIFT/BIC, banco destino en Alemania)",
+              "Ve a tu banco en Colombia FÍSICAMENTE (Bancolombia, Davivienda, etc.)",
+              "Registra la cuenta destino como beneficiario internacional (puede tomar 24-48h en aprobarse)",
+              "Una vez aprobada, solicita la transferencia SWIFT por mín. €12.100 (monto + buffer por fees)",
+              "Pide el comprobante SWIFT sellado — lo necesitas como respaldo",
+              "El dinero tarda 2-5 días hábiles en llegar a la cuenta bloqueada",
+              "Verifica en tu dashboard de Expatrio/Fintiba que el saldo llegó completo"
+            ],
+            "warnings": [
+              "⚠️ La mayoría de bancos colombianos NO permiten transferencias internacionales por app/web",
+              "⚠️ Necesitas llevar tu cédula + datos completos del beneficiario (IBAN, BIC, dirección del banco)",
+              "⚠️ Algunos bancos cobran $50-$80 USD de comisión por transferencia SWIFT",
+              "⚠️ El banco puede pedir 'motivo de la transferencia' — di: apertura de cuenta bloqueada para visa"
+            ],
+            "tip": "Alternativa: Wise o Remitly pueden ser más baratos y rápidos que el banco tradicional, pero verifica que Expatrio/Fintiba acepten transferencias desde estos servicios."
+          },
+          {
+            "country": "México 🇲🇽",
+            "transfer_method": "Online o presencial",
+            "steps": [
+              "Abre tu cuenta en Expatrio/Fintiba (online)",
+              "Recibe datos bancarios del Sperrkonto",
+              "BBVA México, Banorte y Citibanamex permiten transferencias internacionales por banca en línea",
+              "Busca la opción 'Transferencia internacional' o 'SWIFT' en tu app bancaria",
+              "Ingresa IBAN, BIC/SWIFT y monto en EUR (tu banco convierte de MXN)",
+              "Confirma y guarda el comprobante digital",
+              "Si tu banco no tiene la opción online, ve a sucursal con tus datos"
+            ],
+            "warnings": [
+              "⚠️ Verifica los límites de transferencia diarios de tu banco (algunos tienen tope de $10,000 USD/día)",
+              "⚠️ La conversión MXN→EUR la hace tu banco — revisa el tipo de cambio antes",
+              "⚠️ Comisión promedio: $30-$50 USD por transferencia SWIFT"
+            ],
+            "tip": "BBVA México tiene de las mejores opciones para transferencias internacionales online. Si tienes cuenta ahí, es la ruta más fácil."
+          },
+          {
+            "country": "Perú 🇵🇪",
+            "transfer_method": "Presencial (mayoría) u online (algunos bancos)",
+            "steps": [
+              "Abre tu cuenta en Expatrio/Fintiba (online)",
+              "Recibe datos bancarios del Sperrkonto",
+              "BCP e Interbank: generalmente requieren ir a agencia para transferencias internacionales",
+              "BBVA Perú y Scotiabank: algunos permiten por banca digital (verificar con tu banco)",
+              "Lleva DNI + datos completos del beneficiario (IBAN, BIC, nombre del banco en Alemania)",
+              "Solicita transferencia SWIFT en USD o EUR",
+              "Guarda el voucher de transferencia"
+            ],
+            "warnings": [
+              "⚠️ Muchos bancos peruanos solo procesan SWIFT en ventanilla",
+              "⚠️ Comisiones pueden ser altas ($40-$70 USD)",
+              "⚠️ El proceso puede tomar 3-5 días hábiles adicionales en Perú"
+            ],
+            "tip": "Wise es una alternativa popular en Perú para envíos internacionales. Más barato que bancos tradicionales."
+          },
+          {
+            "country": "Chile 🇨🇱",
+            "transfer_method": "Online (mayoría de bancos)",
+            "steps": [
+              "Abre tu cuenta en Expatrio/Fintiba (online)",
+              "Recibe datos bancarios del Sperrkonto",
+              "Banco de Chile, BCI, Santander Chile permiten transferencias internacionales por banca web",
+              "Ingresa datos SWIFT/IBAN en la sección de transferencias al exterior",
+              "El monto se convierte de CLP a EUR automáticamente",
+              "Confirma con tu clave dinámica y guarda comprobante"
+            ],
+            "warnings": [
+              "⚠️ Comisión promedio: $25-$50 USD",
+              "⚠️ Algunos bancos requieren tener la cuenta corriente (no cuenta vista) para envíos internacionales"
+            ],
+            "tip": "Chile tiene menos restricciones para transferencias internacionales que otros países LATAM. La mayoría se puede hacer 100% online."
+          },
+          {
+            "country": "Argentina 🇦🇷",
+            "transfer_method": "Complejo — restricciones cambiarias",
+            "steps": [
+              "Abre tu cuenta en Expatrio/Fintiba (online)",
+              "Recibe datos bancarios del Sperrkonto",
+              "⚠️ IMPORTANTE: Las restricciones cambiarias (cepo) limitan la compra de dólares/euros",
+              "Opción A: Transferencia SWIFT desde banco (si tienes acceso a divisas — límites mensuales de USD 200)",
+              "Opción B: Wise desde Argentina (funciona con algunas restricciones)",
+              "Opción C: Si tienes ahorros en USD/EUR fuera de Argentina, transfiere directo desde esa cuenta",
+              "Opción D: Western Union o servicio de envío con destino en Alemania (verificar que acepten)"
+            ],
+            "warnings": [
+              "⚠️ El cepo cambiario puede impedir transferir el monto completo de una sola vez",
+              "⚠️ Planifica con MUCHA anticipación — puede tomar semanas reunir y transferir €12,000+",
+              "⚠️ Consulta con un contador las implicaciones impositivas de enviar divisas al exterior",
+              "⚠️ Las regulaciones cambian frecuentemente — verifica la situación actual del BCRA"
+            ],
+            "tip": "Si tienes la posibilidad de ahorrar en EUR/USD fuera del sistema bancario argentino (ej: cuenta en Uruguay, Wise, o crypto → EUR), ese es el camino más directo."
+          },
+          {
+            "country": "Brasil 🇧🇷",
+            "transfer_method": "Online (bancos grandes)",
+            "steps": [
+              "Abre tu cuenta en Expatrio/Fintiba (online)",
+              "Recibe datos bancarios del Sperrkonto",
+              "Itaú, Bradesco, Banco do Brasil y Nubank permiten transferencias internacionales por app/web",
+              "Busca 'Câmbio' o 'Transferência internacional' en tu banco",
+              "Necesitas CPF activo y cuenta corriente",
+              "El banco reporta la operación al Banco Central (BACEN) automáticamente",
+              "Confirma y guarda comprobante"
+            ],
+            "warnings": [
+              "⚠️ Necesitas declarar la finalidad: 'Manutenção de residente no exterior' o 'Depósito em conta no exterior'",
+              "⚠️ IOF (impuesto): 1.1% sobre el monto transferido",
+              "⚠️ Spread del banco puede ser alto — compara con Wise o Remessa Online"
+            ],
+            "tip": "Remessa Online y Wise suelen tener mejor tipo de cambio que los bancos tradicionales brasileños. Ambos son regulados por BACEN."
+          }
+        ]
+      },
       "tips": [
         "NO abrir antes de tener cita confirmada — el dinero queda congelado",
         "Transferir €100-200 extra por encima del mínimo (fees bancarios pueden reducir el saldo)",
@@ -109,18 +293,21 @@
     {
       "id": 7,
       "title": "Contratar seguro médico de viaje",
-      "description": "Contrata un seguro médico que cubra tu estancia. Cobertura mínima requerida por la embajada.",
+      "description": "Contrata un seguro médico que cubra tu estancia en Alemania. Es requisito obligatorio para la visa.",
       "estimated_days": 3,
       "depends_on": 5,
       "tips": [
         "El seguro debe cubrir desde tu fecha de llegada a Alemania",
-        "Cobertura mínima: €30.000",
-        "Opciones: DR-Walter, MAWISTA, Care Concept (aceptados por embajadas)"
+        "Cobertura mínima exigida: €30.000",
+        "Debe cubrir específicamente Alemania (no solo 'Europa' genérico)",
+        "Busca opciones que sean aceptadas por embajadas alemanas — confirma directamente con tu embajada",
+        "Compara precios y coberturas antes de elegir — no te quedes con el primero que encuentres"
       ],
       "common_mistakes": [
         "Seguro que no cubre Alemania específicamente",
         "Fecha de inicio del seguro anterior a la fecha de viaje",
-        "No tener el documento impreso el día de la cita"
+        "No tener el documento impreso el día de la cita",
+        "Cobertura menor a €30.000 (te rechazan en la embajada)"
       ]
     },
     {
@@ -182,10 +369,10 @@
       "tips": [
         "Compra vuelo solo después de tener la visa pegada en tu pasaporte",
         "Busca alojamiento temporal (1-3 meses): Airbnb, WG-Gesucht, Wunderflats",
-        "Asegúrate de que tu alojamiento pueda darte Wohnungsgeberbestätigung"
+        "Asegúrate de que tu alojamiento pueda darte la Wohnungsgeberbestätigung (= confirmación del arrendador — un papel que tu casero firma declarando que vives ahí. Sin esto NO puedes registrarte)"
       ],
       "common_mistakes": [
-        "Alojamiento Airbnb que no da confirmación de dirección para Anmeldung",
+        "Alojamiento Airbnb que no da confirmación de dirección para el Anmeldung (= registro de domicilio obligatorio)",
         "No llevar suficiente efectivo"
       ]
     },
@@ -195,14 +382,142 @@
       "description": "Al llegar: registrarte (Anmeldung), abrir cuenta bancaria, activar seguro, esperar Tax ID. Todo en los primeros 14 días.",
       "estimated_days": 30,
       "depends_on": 11,
+      "arrival_guide": {
+        "intro": "Los primeros 30 días en Alemania son críticos. Hay trámites que tienen plazo legal y otros que desbloquean todo lo demás. El orden importa.",
+        "universal_steps": [
+          {
+            "order": 1,
+            "task": "Anmeldung (registro de domicilio)",
+            "deadline": "14 días después de llegar",
+            "what": "Registrarte en el Bürgeramt (oficina ciudadana) de tu ciudad con tu dirección",
+            "requires": ["Pasaporte con visa", "Contrato de alquiler o Wohnungsgeberbestätigung del casero", "Formulario Anmeldeformular (lo dan ahí o lo descargas)"],
+            "unlocks": ["Cuenta bancaria alemana", "Tax ID (Steueridentifikationsnummer)", "Seguro médico público", "Contrato de trabajo formal"],
+            "tip": "Pide cita online en tu Bürgeramt el mismo día que llegas — en ciudades grandes (Berlín, Múnich) la espera puede ser 2-4 semanas."
+          },
+          {
+            "order": 2,
+            "task": "Abrir cuenta bancaria alemana",
+            "deadline": "Lo antes posible (idealmente semana 1-2)",
+            "what": "Necesitas cuenta alemana (IBAN DE) para recibir salario, pagar alquiler y contratar servicios",
+            "requires": ["Pasaporte", "Confirmación de Anmeldung (Meldebescheinigung)", "En algunos bancos: contrato de trabajo"],
+            "options": {
+              "sin_anmeldung": ["N26 (app, sin cita)", "Wise (cuenta multi-divisa)", "Revolut (temporal)"],
+              "con_anmeldung": ["Deutsche Bank", "Commerzbank", "Sparkasse (local)", "ING DiBa (online)", "N26 (completa)"]
+            },
+            "tip": "Abre N26 o Wise el día 1 como solución temporal. Cuando tengas Anmeldung, puedes abrir un banco tradicional si tu empleador lo requiere."
+          },
+          {
+            "order": 3,
+            "task": "Contratar seguro médico definitivo (Krankenversicherung)",
+            "deadline": "Antes de empezar a trabajar",
+            "what": "En Alemania el seguro médico es OBLIGATORIO. Si trabajas, tu empleador te inscribe. Si no, debes contratar uno tú mismo.",
+            "options": {
+              "empleado": "Tu empleador te inscribe en un seguro público (TK, AOK, Barmer, DAK). Tú solo eliges cuál.",
+              "freelance_alto_ingreso": "Puedes elegir seguro privado (PKV) si ganas >€69.300/año",
+              "buscando_trabajo": "Debes tener al menos un seguro de viaje activo. Al conseguir empleo, te inscriben."
+            },
+            "tip": "TK (Techniker Krankenkasse) es el más popular entre expats — buena app, atención en inglés, mismo precio que los demás."
+          },
+          {
+            "order": 4,
+            "task": "Esperar Tax ID (Steueridentifikationsnummer)",
+            "deadline": "Llega por correo en 2-6 semanas después del Anmeldung",
+            "what": "Número de identificación fiscal. Lo necesitas para que tu empleador te pague correctamente (sin él, te retienen el máximo de impuestos).",
+            "requires": ["Haber hecho Anmeldung"],
+            "tip": "Si no llega en 4 semanas, puedes llamar al Finanzamt de tu ciudad o consultarlo en elster.de. Tu empleador puede usar un número provisional mientras tanto."
+          },
+          {
+            "order": 5,
+            "task": "Visita a la Ausländerbehörde (oficina de extranjería)",
+            "deadline": "Según tu tipo de visa — generalmente dentro de los primeros 90 días",
+            "what": "Convertir tu visa de entrada (sticker en pasaporte) en un permiso de residencia electrónico (eAT card)",
+            "requires": ["Pasaporte", "Confirmación de Anmeldung", "Foto biométrica", "Seguro médico", "Contrato de trabajo (si aplica)", "Comprobante de medios financieros"],
+            "tip": "La cita puede tardar MESES en ciudades grandes. Agenda el día que hagas tu Anmeldung."
+          }
+        ],
+        "by_nationality": [
+          {
+            "country": "Colombia 🇨🇴",
+            "specific_notes": [
+              "Tu visa Chancenkarte te permite estar en Alemania hasta 1 año buscando trabajo",
+              "Al conseguir empleo, debes cambiar tu estatus migratorio en la Ausländerbehörde → permiso de trabajo",
+              "NO puedes trabajar freelance con Chancenkarte (solo empleo dependiente)",
+              "El consulado colombiano en Alemania puede apostillar documentos adicionales si los necesitas",
+              "Cédula colombiana NO sirve como ID en Alemania — siempre lleva tu pasaporte"
+            ],
+            "social_security": "No hay convenio bilateral de seguridad social CO-DE. Tus aportes en Colombia no se transfieren.",
+            "tax_implications": "Al residir en Alemania >183 días/año, eres residente fiscal alemán. Debes declarar ingresos mundiales."
+          },
+          {
+            "country": "México 🇲🇽",
+            "specific_notes": [
+              "México tiene convenio bilateral con Alemania para evitar doble tributación",
+              "Tu CURP y RFC mexicanos no aplican en Alemania — usarás tu Tax ID alemán",
+              "Si tienes INE vigente, NO sirve como ID en Alemania — solo pasaporte",
+              "El consulado mexicano en Alemania puede ayudarte con poderes notariales si necesitas trámites en MX"
+            ],
+            "social_security": "Existe convenio MX-DE de seguridad social. Periodos cotizados en IMSS pueden contarse para pensión alemana (bajo ciertas condiciones).",
+            "tax_implications": "Convenio para evitar doble imposición vigente. Consulta con un Steuerberater para optimizar."
+          },
+          {
+            "country": "Perú 🇵🇪",
+            "specific_notes": [
+              "No hay convenio bilateral de seguridad social PE-DE",
+              "DNI peruano no sirve como ID en Alemania — solo pasaporte",
+              "El consulado peruano en Frankfurt y Berlín puede apostillar documentos",
+              "Si necesitas poderes para trámites en Perú, el consulado los gestiona"
+            ],
+            "social_security": "No hay convenio. Cotizaciones en ONP/AFP no se transfieren a la pensión alemana.",
+            "tax_implications": "Al residir >183 días en Alemania, eres residente fiscal alemán."
+          },
+          {
+            "country": "Chile 🇨🇱",
+            "specific_notes": [
+              "Chile tiene convenio bilateral de seguridad social con Alemania (vigente desde 1995)",
+              "Periodos cotizados en AFP chilena pueden contarse para pensión alemana y viceversa",
+              "Existe convenio para evitar doble tributación CL-DE",
+              "RUT chileno no aplica en Alemania — usarás Tax ID alemán"
+            ],
+            "social_security": "✅ Convenio vigente CL-DE. Puedes sumar periodos de cotización entre ambos países para la pensión.",
+            "tax_implications": "Convenio para evitar doble imposición vigente. Beneficio real si tienes ingresos en ambos países."
+          },
+          {
+            "country": "Argentina 🇦🇷",
+            "specific_notes": [
+              "⚠️ Si tienes ciudadanía italiana o española, tu situación cambia COMPLETAMENTE — no necesitas visa de trabajo (eres ciudadano UE)",
+              "Si solo tienes pasaporte argentino, aplican las mismas reglas que a otros latinoamericanos",
+              "Argentina NO tiene convenio de seguridad social con Alemania",
+              "DNI argentino no sirve como ID — solo pasaporte (argentino o europeo si lo tienes)",
+              "El consulado argentino en Berlín/Frankfurt puede legalizar documentos"
+            ],
+            "social_security": "No hay convenio AR-DE. Aportes a ANSES no se transfieren.",
+            "tax_implications": "Al residir >183 días en Alemania, eres residente fiscal alemán. Argentina también grava residentes fiscales (potencial doble tributación sin convenio)."
+          },
+          {
+            "country": "Brasil 🇧🇷",
+            "specific_notes": [
+              "Brasil tiene convenio bilateral de seguridad social con Alemania",
+              "Periodos cotizados en INSS pueden contarse para pensión alemana",
+              "Existe convenio para evitar doble tributación BR-DE",
+              "CPF brasileño no aplica en Alemania — usarás Tax ID alemán",
+              "El consulado brasileño puede apostillar documentos según la Convención de la Haya"
+            ],
+            "social_security": "✅ Convenio vigente BR-DE. Periodos de cotización en INSS se pueden sumar para pensión alemana.",
+            "tax_implications": "Convenio para evitar doble imposición vigente. Brasil exonera ingresos ya gravados en Alemania (bajo ciertas condiciones)."
+          }
+        ]
+      },
       "tips": [
         "Anmeldung: obligatorio en los primeros 14 días",
         "Sin Anmeldung no puedes: abrir cuenta bancaria, recibir Tax ID, ni contratar seguro regular",
-        "Cuenta bancaria: N26 o Wise no requieren Anmeldung (solución temporal)"
+        "Cuenta bancaria: N26 o Wise no requieren Anmeldung (solución temporal)",
+        "Agenda cita en Ausländerbehörde el mismo día que hagas Anmeldung — la espera es larga"
       ],
       "common_mistakes": [
         "No hacer Anmeldung a tiempo (multa posible)",
-        "No tener Wohnungsgeberbestätigung del casero"
+        "No tener Wohnungsgeberbestätigung del casero",
+        "No agendar Ausländerbehörde temprano (esperas de 2-4 meses en ciudades grandes)",
+        "Asumir que tu documento de identidad nacional (cédula, DNI, INE) sirve como ID en Alemania"
       ]
     }
   ]

@@ -7,6 +7,7 @@
   "universities": [
     {
       "name": "Universidad Nacional de Colombia",
+      "aliases": ["UNAL", "Nacional", "La Nacho"],
       "city": "Bogotá / Medellín / Manizales",
       "status": "H+",
       "status_label": "Reconocida",
@@ -14,6 +15,7 @@
     },
     {
       "name": "Universidad de los Andes",
+      "aliases": ["Uniandes", "Los Andes", "Andes"],
       "city": "Bogotá",
       "status": "H+",
       "status_label": "Reconocida",
@@ -21,6 +23,7 @@
     },
     {
       "name": "Universidad de Antioquia",
+      "aliases": ["UdeA"],
       "city": "Medellín",
       "status": "H+",
       "status_label": "Reconocida",
@@ -28,6 +31,7 @@
     },
     {
       "name": "Pontificia Universidad Javeriana",
+      "aliases": ["Javeriana", "PUJ"],
       "city": "Bogotá / Cali",
       "status": "H+",
       "status_label": "Reconocida",
@@ -35,6 +39,7 @@
     },
     {
       "name": "Universidad del Valle",
+      "aliases": ["Univalle"],
       "city": "Cali",
       "status": "H+",
       "status_label": "Reconocida",
@@ -42,6 +47,7 @@
     },
     {
       "name": "Universidad EAFIT",
+      "aliases": ["EAFIT"],
       "city": "Medellín",
       "status": "H+",
       "status_label": "Reconocida",
@@ -49,6 +55,7 @@
     },
     {
       "name": "Universidad del Rosario",
+      "aliases": ["Rosario", "URosario"],
       "city": "Bogotá",
       "status": "H+",
       "status_label": "Reconocida",
@@ -56,6 +63,7 @@
     },
     {
       "name": "Universidad Pontificia Bolivariana",
+      "aliases": ["UPB", "Bolivariana"],
       "city": "Medellín / Bucaramanga",
       "status": "H+",
       "status_label": "Reconocida",
@@ -63,6 +71,7 @@
     },
     {
       "name": "Universidad Industrial de Santander",
+      "aliases": ["UIS"],
       "city": "Bucaramanga",
       "status": "H+",
       "status_label": "Reconocida",
@@ -70,6 +79,7 @@
     },
     {
       "name": "Universidad del Norte",
+      "aliases": ["Uninorte"],
       "city": "Barranquilla",
       "status": "H+",
       "status_label": "Reconocida",
@@ -77,6 +87,7 @@
     },
     {
       "name": "Universidad de Medellín",
+      "aliases": ["UdeM"],
       "city": "Medellín",
       "status": "H+",
       "status_label": "Reconocida",
@@ -84,6 +95,7 @@
     },
     {
       "name": "Universidad Tecnológica de Pereira",
+      "aliases": ["UTP"],
       "city": "Pereira",
       "status": "H+",
       "status_label": "Reconocida",
@@ -91,6 +103,7 @@
     },
     {
       "name": "Universidad del Cauca",
+      "aliases": ["Unicauca"],
       "city": "Popayán",
       "status": "H+",
       "status_label": "Reconocida",
@@ -98,6 +111,7 @@
     },
     {
       "name": "Universidad Distrital Francisco José de Caldas",
+      "aliases": ["UD", "Distrital", "UDFJC"],
       "city": "Bogotá",
       "status": "H+",
       "status_label": "Reconocida",
@@ -105,6 +119,7 @@
     },
     {
       "name": "Universidad Externado de Colombia",
+      "aliases": ["Externado"],
       "city": "Bogotá",
       "status": "H+",
       "status_label": "Reconocida",
@@ -112,13 +127,15 @@
     },
     {
       "name": "Universidad de la Sabana",
+      "aliases": ["Sabana", "Unisabana"],
       "city": "Chía (Bogotá)",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidad Autónoma de Bucaramanga (UNAB)",
+      "name": "Universidad Autónoma de Bucaramanga",
+      "aliases": ["UNAB"],
       "city": "Bucaramanga",
       "status": "H+",
       "status_label": "Reconocida",
@@ -126,6 +143,7 @@
     },
     {
       "name": "Universidad de Caldas",
+      "aliases": ["Ucaldas"],
       "city": "Manizales",
       "status": "H+",
       "status_label": "Reconocida",
@@ -133,6 +151,7 @@
     },
     {
       "name": "Universidad Militar Nueva Granada",
+      "aliases": ["UMNG", "Militar"],
       "city": "Bogotá",
       "status": "H+",
       "status_label": "Reconocida",
@@ -140,6 +159,7 @@
     },
     {
       "name": "Universidad Santo Tomás",
+      "aliases": ["USTA", "Santo Tomás"],
       "city": "Bogotá / Bucaramanga",
       "status": "H+",
       "status_label": "Reconocida",
@@ -147,6 +167,7 @@
     },
     {
       "name": "Universidad EAN",
+      "aliases": ["EAN"],
       "city": "Bogotá",
       "status": "H+",
       "status_label": "Reconocida",
@@ -154,13 +175,15 @@
     },
     {
       "name": "Tecnológico de Antioquia",
+      "aliases": ["TdeA"],
       "city": "Medellín",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": "Institución Universitaria. Verificado en Anabin 2026."
     },
     {
-      "name": "Corporación Universitaria Minuto de Dios (UNIMINUTO)",
+      "name": "Corporación Universitaria Minuto de Dios",
+      "aliases": ["UNIMINUTO", "Minuto de Dios"],
       "city": "Bogotá / varias sedes",
       "status": "H+/-",
       "status_label": "Parcialmente reconocida",
@@ -168,6 +191,7 @@
     },
     {
       "name": "Universidad Cooperativa de Colombia",
+      "aliases": ["UCC"],
       "city": "Varias sedes",
       "status": "H+/-",
       "status_label": "Parcialmente reconocida",
@@ -175,6 +199,7 @@
     },
     {
       "name": "Fundación Universitaria del Área Andina",
+      "aliases": ["Areandina"],
       "city": "Bogotá / Pereira",
       "status": "H+/-",
       "status_label": "Parcialmente reconocida",
@@ -182,6 +207,7 @@
     },
     {
       "name": "SENA (Servicio Nacional de Aprendizaje)",
+      "aliases": ["SENA"],
       "city": "Nacional",
       "status": "H-",
       "status_label": "No reconocida como universitaria",

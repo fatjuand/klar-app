@@ -17,7 +17,12 @@
         "description": "Fondo blanco, sin lentes, rostro centrado, reciente (menos de 6 meses).",
         "is_critical": true,
         "warning": "SIN ESTO TE DEVUELVEN. No sirve foto tamaño pasaporte colombiano (3x4). Debe ser 3.5x4.5.",
-        "validation_criteria": ["Tamaño exacto: 3.5 x 4.5 cm", "Fondo blanco (no gris, no azul)", "Sin lentes (ni de sol ni formulados)", "Rostro centrado, expresión neutral", "Tomada hace menos de 6 meses", "Impresa en papel fotográfico"]
+        "validation_criteria": ["Tamaño exacto: 3.5 x 4.5 cm", "Fondo blanco (no gris, no azul)", "Sin lentes (ni de sol ni formulados)", "Rostro centrado, expresión neutral", "Tomada hace menos de 6 meses", "Impresa en papel fotográfico"],
+        "format_example": {
+          "correct": ["Tamaño 3.5 × 4.5 cm (NO 3×4 que es el estándar colombiano/mexicano)", "Fondo 100% blanco", "Rostro ocupa 70-80% del alto de la foto", "Ojos abiertos, boca cerrada, sin sonrisa", "Sin lentes ni accesorios", "Impresa en papel fotográfico brillante o mate", "Tomada en los últimos 6 meses"],
+          "incorrect": ["❌ Foto 3×4 cm (tamaño pasaporte colombiano — NO SIRVE)", "❌ Fondo azul o gris (solo blanco)", "❌ Con lentes o gafas de sol", "❌ Selfie o foto recortada de otra imagen", "❌ Foto impresa en papel normal (no fotográfico)", "❌ Foto con más de 6 meses de antigüedad"],
+          "where_to_get": "Ve a un estudio fotográfico y pide ESPECÍFICAMENTE: 'foto biométrica 3.5 por 4.5 centímetros, fondo blanco, para visa alemana'. Si dicen que no tienen ese tamaño, busca otro estudio. Costo: $5.000-$15.000 COP / $50-$150 MXN."
+        }
       },
       {
         "id": "a3",
@@ -25,7 +30,12 @@
         "description": "Formulario nacional de visa descargado del sitio oficial, completado y firmado a mano.",
         "is_critical": true,
         "warning": "Descargar SIEMPRE la versión más reciente del sitio de la embajada.",
-        "validation_criteria": ["Versión actualizada del formulario (del sitio oficial de la embajada)", "Todos los campos completados (no dejar vacíos)", "Firmado a mano con bolígrafo azul o negro", "Datos coinciden exactamente con el pasaporte", "Fecha de firma: día de la cita o un día antes"]
+        "validation_criteria": ["Versión actualizada del formulario (del sitio oficial de la embajada)", "Todos los campos completados (no dejar vacíos)", "Firmado a mano con bolígrafo azul o negro", "Datos coinciden exactamente con el pasaporte", "Fecha de firma: día de la cita o un día antes"],
+        "format_example": {
+          "correct": ["Descargado del sitio oficial de TU embajada (no de Google genérico)", "Impreso a una cara", "Llenado a computador (idealmente) o a mano con letra legible", "Firmado con bolígrafo azul o negro", "Fecha de firma = día de la cita o el día anterior", "Todos los campos completados (si no aplica, escribir 'N/A')"],
+          "incorrect": ["❌ Formulario de versión vieja (la embajada lo rechaza)", "❌ Sin firma (lo rechazan automáticamente)", "❌ Firmado con fecha antigua (de hace semanas)", "❌ Campos vacíos sin explicación", "❌ Impreso a doble cara (algunas embajadas lo rechazan)", "❌ Formulario de otro país (cada embajada tiene el suyo)"],
+          "where_to_get": "Descárgalo directamente del sitio web de la embajada alemana de TU PAÍS. Busca: 'Embajada Alemana [tu país] formulario visa nacional'. El archivo suele ser PDF rellenable."
+        }
       },
       {
         "id": "a4",
@@ -54,7 +64,12 @@
         "description": "Diploma original con Apostilla de La Haya + traducción jurada al alemán.",
         "is_critical": true,
         "warning": "Debe ser el DIPLOMA, no el certificado de notas. Con apostilla Y traducción jurada.",
-        "validation_criteria": ["Es el diploma (no acta de grado ni certificado de notas)", "Tiene Apostilla de La Haya", "Traducción jurada al alemán", "Nombre coincide EXACTAMENTE con el pasaporte", "Sin tachones ni correcciones visibles"]
+        "validation_criteria": ["Es el diploma (no acta de grado ni certificado de notas)", "Tiene Apostilla de La Haya", "Traducción jurada al alemán", "Nombre coincide EXACTAMENTE con el pasaporte", "Sin tachones ni correcciones visibles"],
+        "format_example": {
+          "correct": ["El DIPLOMA original (el documento que dice 'confiere el título de...')", "Con sello de Apostilla de La Haya pegado/grapado al documento", "Traducción jurada al ALEMÁN (hecha por traductor oficial certificado)", "Nombre en el diploma = nombre en el pasaporte (si difiere, necesitas acta de cambio de nombre)", "Lleva el original + 1 copia"],
+          "incorrect": ["❌ Acta de grado (no es lo mismo que el diploma)", "❌ Certificado de notas (no reemplaza al diploma)", "❌ Diploma sin apostilla (la necesitas sí o sí)", "❌ Traducción 'simple' o por amigo que habla alemán (debe ser JURADA por traductor oficial)", "❌ Traducción al inglés en vez de alemán (debe ser al alemán para visa)", "❌ Nombre diferente al pasaporte sin documento que explique el cambio"],
+          "where_to_get": "Apostilla: Cancillería/Ministerio de Relaciones Exteriores de tu país (CO: cancilleria.gov.co). Traducción jurada: busca 'traductor jurado alemán' en tu ciudad o por internet (precio: €150-€400 dependiendo del documento)."
+        }
       },
       {
         "id": "b2",

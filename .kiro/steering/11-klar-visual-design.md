@@ -39,6 +39,11 @@ Cuando Juan David pida aplicar mejoras visuales, cambios de color, o implementar
 - Textos principales: text-klar-blue
 - Textos secundarios: text-klar-gray-text
 
+## Lenguaje prohibido:
+- **NUNCA usar la palabra "migra"** (connotación negativa en LATAM — asociada a policía migratoria)
+- Usar siempre "migración" (completa), "tu camino", "tu proceso", "tu viaje"
+- "Migrante" como sustantivo es aceptable (se refiere a la persona)
+
 ## Contexto del equipo:
 - **Juan David** — CEO + Dev (ABAP senior, programador rock/alternativo, tatuajes)
 - **La Novia** — UX Tester + Directora de Arte (tatuadora, ilustradora, está aprendiendo Figma)

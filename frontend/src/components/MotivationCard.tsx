@@ -71,7 +71,7 @@ export default function MotivationCard({ context = 'general', className = '' }: 
     <div className={`bg-gradient-to-r from-klar-blue/5 to-klar-orange/5 border border-klar-blue/10 rounded-klar p-5 relative ${className}`}>
       <button
         onClick={() => setDismissed(true)}
-        className="absolute top-2 right-3 text-klar-gray-text hover:text-klar-blue text-xs"
+        className="absolute top-3 right-3 w-7 h-7 flex items-center justify-center rounded-full text-klar-gray-text hover:text-klar-blue hover:bg-klar-sand/50 text-base transition-colors"
         aria-label="Cerrar"
       >
         ✕

@@ -257,6 +257,69 @@ export interface VisaEvaluationResponse {
   country_target: string
 }
 
+export interface ArrivalStep {
+  order: number
+  task: string
+  deadline: string
+  what: string
+  requires?: string[]
+  unlocks?: string[]
+  options?: Record<string, string | string[]>
+  tip: string
+}
+
+export interface NationalityGuide {
+  country: string
+  specific_notes: string[]
+  social_security: string
+  tax_implications: string
+}
+
+export interface ArrivalGuide {
+  intro: string
+  universal_steps: ArrivalStep[]
+  by_nationality: NationalityGuide[]
+}
+
+export interface BlockedAccountProvider {
+  name: string
+  description: string
+  url: string
+  fee: string
+}
+
+export interface BlockedAccountCountryGuide {
+  country: string
+  transfer_method: string
+  steps: string[]
+  warnings: string[]
+  tip: string
+}
+
+export interface BlockedAccountGuide {
+  intro: string
+  providers: BlockedAccountProvider[]
+  by_country: BlockedAccountCountryGuide[]
+}
+
+export interface AppointmentPortal {
+  country: string
+  platform: string
+  steps: string[]
+  tip: string
+}
+
+export interface AppointmentGuide {
+  intro: string
+  portals: AppointmentPortal[]
+}
+
+export interface SubItem {
+  id: string
+  label: string
+  critical: boolean
+}
+
 export interface Step {
   id: number
   title: string
@@ -266,6 +329,10 @@ export interface Step {
   tips: string[]
   common_mistakes: string[]
   critical_warning?: string
+  sub_items?: SubItem[]
+  appointment_guide?: AppointmentGuide
+  blocked_account_guide?: BlockedAccountGuide
+  arrival_guide?: ArrivalGuide
 }
 
 export interface RoadmapResponse {

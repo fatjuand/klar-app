@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { useLocalStorage } from '@/hooks/useLocalStorage'
 
 const VISA_TYPES = [
   { id: 'chancenkarte', name: 'Chancenkarte', icon: '🎯', desc: 'Buscar empleo en Alemania' },
@@ -45,26 +46,26 @@ const CITIES = [
 ]
 
 const COUNTRIES = [
-  { id: 'CO', name: 'Colombia', flight: 800, currency: 'COP', symbol: '$', rate: 4200 },
-  { id: 'MX', name: 'México', flight: 900, currency: 'MXN', symbol: '$', rate: 19 },
-  { id: 'PE', name: 'Perú', flight: 850, currency: 'PEN', symbol: 'S/', rate: 4.1 },
-  { id: 'AR', name: 'Argentina', flight: 950, currency: 'ARS', symbol: '$', rate: 950 },
-  { id: 'CL', name: 'Chile', flight: 900, currency: 'CLP', symbol: '$', rate: 1020 },
-  { id: 'BR', name: 'Brasil', flight: 750, currency: 'BRL', symbol: 'R$', rate: 5.8 },
-  { id: 'EC', name: 'Ecuador', flight: 850, currency: 'USD', symbol: '$', rate: 1.1 },
-  { id: 'VE', name: 'Venezuela', flight: 900, currency: 'USD', symbol: '$', rate: 1.1 },
-  { id: 'BO', name: 'Bolivia', flight: 900, currency: 'BOB', symbol: 'Bs', rate: 7.6 },
-  { id: 'UY', name: 'Uruguay', flight: 950, currency: 'UYU', symbol: '$', rate: 43 },
-  { id: 'PY', name: 'Paraguay', flight: 950, currency: 'PYG', symbol: '₲', rate: 8100 },
-  { id: 'CR', name: 'Costa Rica', flight: 850, currency: 'CRC', symbol: '₡', rate: 570 },
-  { id: 'PA', name: 'Panamá', flight: 800, currency: 'USD', symbol: '$', rate: 1.1 },
-  { id: 'DO', name: 'República Dominicana', flight: 750, currency: 'DOP', symbol: '$', rate: 65 },
-  { id: 'GT', name: 'Guatemala', flight: 900, currency: 'GTQ', symbol: 'Q', rate: 8.5 },
-  { id: 'HN', name: 'Honduras', flight: 900, currency: 'HNL', symbol: 'L', rate: 27 },
-  { id: 'SV', name: 'El Salvador', flight: 900, currency: 'USD', symbol: '$', rate: 1.1 },
-  { id: 'CU', name: 'Cuba', flight: 800, currency: 'USD', symbol: '$', rate: 1.1 },
-  { id: 'ES', name: 'España', flight: 150, currency: 'EUR', symbol: '€', rate: 1 },
-  { id: 'OTHER', name: 'Otro país', flight: 900, currency: 'USD', symbol: '$', rate: 1.1 },
+  { id: 'CO', name: 'Colombia', flight: 800, currency: 'COP', symbol: '$', rate: 4200, apostilleSource: 'Cancillería Colombia', apostilleUrl: 'https://www.cancilleria.gov.co/apostilla', embassyUrl: 'https://bogota.diplo.de' },
+  { id: 'MX', name: 'México', flight: 900, currency: 'MXN', symbol: '$', rate: 19, apostilleSource: 'Secretaría de Relaciones Exteriores (SRE)', apostilleUrl: 'https://www.gob.mx/sre', embassyUrl: 'https://mexiko.diplo.de' },
+  { id: 'PE', name: 'Perú', flight: 850, currency: 'PEN', symbol: 'S/', rate: 4.1, apostilleSource: 'Ministerio de Relaciones Exteriores Perú', apostilleUrl: 'https://www.gob.pe/rree', embassyUrl: 'https://lima.diplo.de' },
+  { id: 'AR', name: 'Argentina', flight: 950, currency: 'ARS', symbol: '$', rate: 950, apostilleSource: 'Cancillería Argentina', apostilleUrl: 'https://www.cancilleria.gob.ar', embassyUrl: 'https://buenosaires.diplo.de' },
+  { id: 'CL', name: 'Chile', flight: 900, currency: 'CLP', symbol: '$', rate: 1020, apostilleSource: 'Ministerio de RR.EE. Chile', apostilleUrl: 'https://www.minrel.gob.cl', embassyUrl: 'https://santiago.diplo.de' },
+  { id: 'BR', name: 'Brasil', flight: 750, currency: 'BRL', symbol: 'R$', rate: 5.8, apostilleSource: 'Cartório de Registro Civil', apostilleUrl: 'https://www.cnj.jus.br/poder-judiciario/relacoes-internacionais/convencao-da-apostila-da-haia/', embassyUrl: 'https://brasilia.diplo.de' },
+  { id: 'EC', name: 'Ecuador', flight: 850, currency: 'USD', symbol: '$', rate: 1.1, apostilleSource: 'Cancillería Ecuador', apostilleUrl: 'https://www.cancilleria.gob.ec', embassyUrl: 'https://quito.diplo.de' },
+  { id: 'VE', name: 'Venezuela', flight: 900, currency: 'USD', symbol: '$', rate: 1.1, apostilleSource: 'Cancillería Venezuela', apostilleUrl: 'https://mppre.gob.ve', embassyUrl: 'https://caracas.diplo.de' },
+  { id: 'BO', name: 'Bolivia', flight: 900, currency: 'BOB', symbol: 'Bs', rate: 7.6, apostilleSource: 'Cancillería Bolivia', apostilleUrl: 'https://www.cancilleria.gob.bo', embassyUrl: 'https://lapaz.diplo.de' },
+  { id: 'UY', name: 'Uruguay', flight: 950, currency: 'UYU', symbol: '$', rate: 43, apostilleSource: 'Ministerio de RR.EE. Uruguay', apostilleUrl: 'https://www.gub.uy/ministerio-relaciones-exteriores', embassyUrl: 'https://montevideo.diplo.de' },
+  { id: 'PY', name: 'Paraguay', flight: 950, currency: 'PYG', symbol: '₲', rate: 8100, apostilleSource: 'Cancillería Paraguay', apostilleUrl: 'https://www.mre.gov.py', embassyUrl: 'https://asuncion.diplo.de' },
+  { id: 'CR', name: 'Costa Rica', flight: 850, currency: 'CRC', symbol: '₡', rate: 570, apostilleSource: 'Cancillería Costa Rica', apostilleUrl: 'https://www.rree.go.cr', embassyUrl: 'https://sanjose.diplo.de' },
+  { id: 'PA', name: 'Panamá', flight: 800, currency: 'USD', symbol: '$', rate: 1.1, apostilleSource: 'Ministerio de RR.EE. Panamá', apostilleUrl: 'https://mire.gob.pa', embassyUrl: 'https://panama.diplo.de' },
+  { id: 'DO', name: 'República Dominicana', flight: 750, currency: 'DOP', symbol: '$', rate: 65, apostilleSource: 'Cancillería Rep. Dominicana', apostilleUrl: 'https://mirex.gob.do', embassyUrl: 'https://santo-domingo.diplo.de' },
+  { id: 'GT', name: 'Guatemala', flight: 900, currency: 'GTQ', symbol: 'Q', rate: 8.5, apostilleSource: 'Ministerio de RR.EE. Guatemala', apostilleUrl: 'https://www.minex.gob.gt', embassyUrl: 'https://guatemala.diplo.de' },
+  { id: 'HN', name: 'Honduras', flight: 900, currency: 'HNL', symbol: 'L', rate: 27, apostilleSource: 'Cancillería Honduras', apostilleUrl: 'https://www.sre.gob.hn', embassyUrl: 'https://tegucigalpa.diplo.de' },
+  { id: 'SV', name: 'El Salvador', flight: 900, currency: 'USD', symbol: '$', rate: 1.1, apostilleSource: 'Cancillería El Salvador', apostilleUrl: 'https://rree.gob.sv', embassyUrl: 'https://sansalvador.diplo.de' },
+  { id: 'CU', name: 'Cuba', flight: 800, currency: 'USD', symbol: '$', rate: 1.1, apostilleSource: 'MINREX Cuba', apostilleUrl: 'https://www.minrex.gob.cu', embassyUrl: 'https://havanna.diplo.de' },
+  { id: 'ES', name: 'España', flight: 150, currency: 'EUR', symbol: '€', rate: 1, apostilleSource: 'Ministerio de Justicia', apostilleUrl: 'https://www.mjusticia.gob.es', embassyUrl: 'https://madrid.diplo.de' },
+  { id: 'OTHER', name: 'Otro país', flight: 900, currency: 'USD', symbol: '$', rate: 1.1, apostilleSource: 'Cancillería de tu país', apostilleUrl: '', embassyUrl: 'https://www.auswaertiges-amt.de' },
 ]
 
 interface CalcItem {
@@ -78,21 +79,62 @@ interface CalcItem {
   lastVerified: string
 }
 
+/**
+ * Estimate German income tax rate based on gross annual salary.
+ * Simplified progressive tax (Steuerklasse I — single, no children).
+ * Rates are approximations for 2026.
+ */
+function getIncomeTaxRate(grossAnnual: number): number {
+  if (grossAnnual <= 11784) return 0          // Grundfreibetrag (tax-free)
+  if (grossAnnual <= 17005) return 0.14       // Entry zone ~14%
+  if (grossAnnual <= 66760) return 0.24       // Progressive zone ~24% effective
+  if (grossAnnual <= 277825) return 0.32      // Higher zone ~32% effective
+  return 0.38                                  // Top zone ~38% effective
+}
+
+/**
+ * Estimate monthly net salary in Germany (Steuerklasse I).
+ * Deductions: income tax + social contributions (~20.4% employee share).
+ */
+function estimateNetSalary(grossAnnual: number): number {
+  const monthlyGross = grossAnnual / 12
+
+  // Social contributions (employee share)
+  const healthInsurance = monthlyGross * 0.081     // 7.3% + ~0.8% additional
+  const pensionInsurance = monthlyGross * 0.093    // 9.3%
+  const unemploymentIns = monthlyGross * 0.013     // 1.3%
+  const careInsurance = monthlyGross * 0.017       // 1.7% (childless surcharge)
+  const totalSocial = healthInsurance + pensionInsurance + unemploymentIns + careInsurance
+
+  // Income tax (simplified)
+  const taxRate = getIncomeTaxRate(grossAnnual)
+  const incomeTax = monthlyGross * taxRate
+
+  // Solidaritätszuschlag (~5.5% of income tax, but only for higher incomes)
+  const soli = grossAnnual > 66760 ? incomeTax * 0.055 : incomeTax * 0.03
+
+  const netMonthly = Math.round(monthlyGross - totalSocial - incomeTax - soli)
+  return netMonthly
+}
+
 export default function CalculadoraPage() {
   const [visaType, setVisaType] = useState('chancenkarte')
   const [duration, setDuration] = useState<number>(6)
-  const [country, setCountry] = useState('CO')
+  const [country, setCountry] = useLocalStorage<string>('klar_user_country', 'CO')
   const [city, setCity] = useState('berlin')
   const [numTranslations, setNumTranslations] = useState(3)
   const [hasInsurance, setHasInsurance] = useState(false)
+  const [customFlight, setCustomFlight] = useState<number>(900)
+  const [customRate, setCustomRate] = useState<number>(1.1)
   const [result, setResult] = useState<CalcItem[] | null>(null)
   const [editingId, setEditingId] = useState<string | null>(null)
+  const [grossSalary, setGrossSalary] = useState<number>(0)
 
   const calculate = () => {
     const selectedCity = CITIES.find(c => c.id === city)!
     const selectedCountry = COUNTRIES.find(c => c.id === country)!
     const rent = selectedCity.rent
-    const flight = selectedCountry.flight
+    const flight = country === 'OTHER' ? customFlight : selectedCountry.flight
     const translations = numTranslations * 80
     const apostilles = numTranslations * 50
     const insurance = hasInsurance ? 0 : 120
@@ -170,8 +212,8 @@ export default function CalculadoraPage() {
       name: `Apostillas (${numTranslations} docs)`,
       amount: apostilles,
       note: '~€50 por documento',
-      source: selectedCountry.id === 'CO' ? 'Cancillería Colombia' : 'Cancillería / SRE',
-      sourceUrl: selectedCountry.id === 'CO' ? 'https://www.cancilleria.gov.co/apostilla' : 'https://www.gob.mx/sre',
+      source: selectedCountry.apostilleSource,
+      sourceUrl: selectedCountry.apostilleUrl,
       editable: true,
       lastVerified: '2026-07-06',
     })
@@ -183,8 +225,8 @@ export default function CalculadoraPage() {
       name: 'Tasa de visa (embajada)',
       amount: visaFee,
       note: 'Se paga el día de la cita — generalmente en efectivo',
-      source: 'Embajada Alemana',
-      sourceUrl: selectedCountry.id === 'CO' ? 'https://bogota.diplo.de' : 'https://mexiko.diplo.de',
+      source: `Embajada Alemana en ${selectedCountry.name}`,
+      sourceUrl: selectedCountry.embassyUrl,
       editable: false,
       lastVerified: '2026-07-06',
     })
@@ -240,7 +282,8 @@ export default function CalculadoraPage() {
 
   const total = result?.reduce((sum, item) => sum + item.amount, 0) ?? 0
   const selectedCountry = COUNTRIES.find(c => c.id === country)!
-  const localTotal = Math.round(total * selectedCountry.rate)
+  const effectiveRate = country === 'OTHER' ? customRate : selectedCountry.rate
+  const localTotal = Math.round(total * effectiveRate)
   const localSymbol = selectedCountry.symbol
   const localCurrency = selectedCountry.currency
   const blockedItem = result?.find(i => i.id === 'blocked')
@@ -350,6 +393,42 @@ export default function CalculadoraPage() {
             </select>
           </div>
 
+          {/* Custom inputs for "Otro país" */}
+          {country === 'OTHER' && (
+            <div className="bg-klar-cream/50 border border-klar-sand/30 rounded-klar p-4 space-y-4">
+              <p className="text-xs text-klar-gray-text">
+                Como seleccionaste &quot;Otro país&quot;, necesitamos que ajustes estos valores para darte un cálculo preciso:
+              </p>
+              <div>
+                <label className="block text-xs font-medium text-klar-blue mb-1">
+                  Costo estimado de tu vuelo a Alemania (EUR)
+                </label>
+                <input
+                  type="number"
+                  value={customFlight}
+                  onChange={(e) => setCustomFlight(Number(e.target.value) || 900)}
+                  className="w-full px-3 py-2 border border-klar-sand/50 rounded-klar text-sm focus:outline-none focus:border-klar-orange"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-klar-blue mb-1">
+                  Tasa de cambio: ¿cuántas unidades de tu moneda equivalen a 1 EUR?
+                </label>
+                <input
+                  type="number"
+                  step="0.01"
+                  value={customRate}
+                  onChange={(e) => setCustomRate(Number(e.target.value) || 1.1)}
+                  placeholder="ej: 4200 para COP, 19 para MXN"
+                  className="w-full px-3 py-2 border border-klar-sand/50 rounded-klar text-sm focus:outline-none focus:border-klar-orange"
+                />
+                <p className="text-[10px] text-klar-gray-text mt-1">
+                  Si tu moneda es USD, pon 1.1 (1 EUR ≈ 1.10 USD). Busca &quot;EUR to [tu moneda]&quot; en Google.
+                </p>
+              </div>
+            </div>
+          )}
+
           {/* City */}
           <div>
             <label className="block text-sm font-medium text-klar-blue mb-2">
@@ -400,6 +479,27 @@ export default function CalculadoraPage() {
             </label>
           </div>
 
+          {/* Salary estimate — optional */}
+          <div>
+            <label className="block text-sm font-medium text-klar-blue mb-2">
+              Salario bruto anual esperado en Alemania (opcional)
+            </label>
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-klar-gray-text">€</span>
+              <input
+                type="number"
+                value={grossSalary || ''}
+                onChange={(e) => setGrossSalary(Number(e.target.value) || 0)}
+                placeholder="ej: 55000"
+                className="flex-1 px-4 py-3 border border-klar-sand/50 rounded-klar text-sm focus:outline-none focus:border-klar-orange"
+              />
+              <span className="text-sm text-klar-gray-text">/año</span>
+            </div>
+            <p className="text-xs text-klar-gray-text mt-1">
+              Si lo sabes, te mostramos cuánto puedes ahorrar cada mes después de impuestos y gastos.
+            </p>
+          </div>
+
           {/* Calculate button */}
           <button
             onClick={calculate}
@@ -428,7 +528,7 @@ export default function CalculadoraPage() {
               )}
               {localCurrency !== 'EUR' && (
                 <p className="text-xs opacity-50 mt-1">
-                  Tasa referencia: 1 EUR = {localSymbol}{selectedCountry.rate.toLocaleString()} {localCurrency}
+                  Tasa referencia: 1 EUR = {localSymbol}{effectiveRate.toLocaleString()} {localCurrency}
                 </p>
               )}
             </div>
@@ -473,7 +573,7 @@ export default function CalculadoraPage() {
                       )}
                       {localCurrency !== 'EUR' && (
                         <p className="text-[10px] text-klar-gray-text mt-0.5">
-                          {localSymbol}{Math.round(item.amount * selectedCountry.rate).toLocaleString()}
+                          {localSymbol}{Math.round(item.amount * effectiveRate).toLocaleString()}
                         </p>
                       )}
                     </div>
@@ -503,6 +603,139 @@ export default function CalculadoraPage() {
                 </p>
               </div>
             )}
+
+            {/* Monthly living expenses breakdown */}
+            <div className="border border-klar-sand/30 rounded-klar p-5 mb-6">
+              <p className="text-sm font-semibold text-klar-blue mb-1">📊 Gastos mensuales estimados en {CITIES.find(c => c.id === city)?.name}</p>
+              <p className="text-xs text-klar-gray-text mb-4">Así se distribuye tu dinero mes a mes una vez que llegas:</p>
+              <div className="space-y-3">
+                {(() => {
+                  const selectedCity = CITIES.find(c => c.id === city)!
+                  const rent = selectedCity.rent
+                  const monthlyItems = [
+                    { label: '🏠 Alquiler (habitación o WG)', amount: rent, note: 'Varía por barrio. WG = piso compartido (Wohngemeinschaft).' },
+                    { label: '🔌 Servicios (luz, agua, internet, calefacción)', amount: Math.round(rent * 0.2), note: 'A veces incluido en el alquiler (Warmmiete). Si no, suma ~20% extra.' },
+                    { label: '🛒 Comida y supermercado', amount: 250, note: 'Aldi, Lidl, Rewe. Cocinar en casa es muy económico en Alemania.' },
+                    { label: '🚇 Transporte (Deutschlandticket)', amount: 49, note: 'El Deutschlandticket te da transporte público ilimitado en toda Alemania.' },
+                    { label: '🏥 Seguro médico público', amount: grossSalary > 0 ? 0 : 110, note: grossSalary > 0 ? 'Ya incluido en los descuentos de tu salario.' : 'Si estás buscando trabajo. Con empleo, se descuenta del salario.' },
+                    { label: '📱 Celular (SIM prepago)', amount: 15, note: 'Aldi Talk, Lidl Connect, o O2 — planes desde €8/mes.' },
+                    { label: '🍕 Ocio y restaurantes', amount: 100, note: 'Una cerveza: €4-6. Comer afuera: €12-20. Cine: €12.' },
+                    { label: '🧴 Productos personales y hogar', amount: 50, note: 'Droguería (dm, Rossmann), productos de limpieza, etc.' },
+                    { label: '📺 Rundfunkbeitrag (impuesto de TV/radio)', amount: 18, note: 'Obligatorio para toda persona con domicilio en Alemania. Se paga aunque no tengas TV.' },
+                  ]
+                  const monthlyTotal = monthlyItems.reduce((sum, i) => sum + i.amount, 0)
+                  return (
+                    <>
+                      {monthlyItems.map((item, i) => (
+                        <div key={i} className="flex items-start justify-between gap-2">
+                          <div className="flex-1">
+                            <p className="text-sm text-klar-blue">{item.label}</p>
+                            <p className="text-[11px] text-klar-gray-text">{item.note}</p>
+                          </div>
+                          <p className="text-sm font-medium text-klar-blue flex-shrink-0">€{item.amount}</p>
+                        </div>
+                      ))}
+                      <div className="border-t border-klar-sand/50 pt-3 flex justify-between">
+                        <p className="text-sm font-semibold text-klar-blue">Total gastos mensuales</p>
+                        <p className="text-sm font-bold text-klar-orange">€{monthlyTotal.toLocaleString()}/mes</p>
+                      </div>
+                      {localCurrency !== 'EUR' && (
+                        <p className="text-xs text-klar-gray-text text-right">
+                          ≈ {localSymbol}{Math.round(monthlyTotal * effectiveRate).toLocaleString()} {localCurrency}/mes
+                        </p>
+                      )}
+
+                      {/* Salary net + savings — only if user entered salary */}
+                      {grossSalary > 0 && (() => {
+                        const netMonthly = estimateNetSalary(grossSalary)
+                        const savings = netMonthly - monthlyTotal
+                        return (
+                          <div className="border-t border-klar-sand/50 pt-4 mt-4 space-y-3">
+                            <p className="text-xs font-semibold text-klar-blue uppercase">💶 Tu salario vs tus gastos</p>
+
+                            <div className="bg-klar-cream/50 rounded-lg p-3 space-y-2">
+                              <div className="flex justify-between">
+                                <span className="text-sm text-klar-gray-text">Salario bruto anual</span>
+                                <span className="text-sm font-medium text-klar-blue">€{grossSalary.toLocaleString()}</span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-sm text-klar-gray-text">Salario bruto mensual</span>
+                                <span className="text-sm text-klar-blue">€{Math.round(grossSalary / 12).toLocaleString()}</span>
+                              </div>
+                              <div className="border-t border-klar-sand/30 pt-2 space-y-1">
+                                <p className="text-xs text-klar-gray-text font-medium">Descuentos (~40% aprox):</p>
+                                <div className="flex justify-between">
+                                  <span className="text-xs text-klar-gray-text">• Impuesto sobre la renta (Lohnsteuer)</span>
+                                  <span className="text-xs text-critical">-€{Math.round(grossSalary * getIncomeTaxRate(grossSalary) / 12).toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-xs text-klar-gray-text">• Seguro médico (~7.3% + 0.8% adicional)</span>
+                                  <span className="text-xs text-critical">-€{Math.round(grossSalary * 0.081 / 12).toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-xs text-klar-gray-text">• Seguro de pensión (~9.3%)</span>
+                                  <span className="text-xs text-critical">-€{Math.round(grossSalary * 0.093 / 12).toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-xs text-klar-gray-text">• Seguro de desempleo (~1.3%)</span>
+                                  <span className="text-xs text-critical">-€{Math.round(grossSalary * 0.013 / 12).toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-xs text-klar-gray-text">• Seguro de cuidados (~1.7%)</span>
+                                  <span className="text-xs text-critical">-€{Math.round(grossSalary * 0.017 / 12).toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-xs text-klar-gray-text">• Solidaritätszuschlag (~0-5.5% del impuesto)</span>
+                                  <span className="text-xs text-critical">-€{Math.round(grossSalary * getIncomeTaxRate(grossSalary) * 0.03 / 12).toLocaleString()}</span>
+                                </div>
+                              </div>
+                              <div className="border-t border-klar-sand/30 pt-2 flex justify-between">
+                                <span className="text-sm font-semibold text-klar-blue">Salario neto mensual (estimado)</span>
+                                <span className="text-sm font-bold text-success">€{netMonthly.toLocaleString()}</span>
+                              </div>
+                            </div>
+
+                            {/* Savings calculation */}
+                            <div className={`rounded-lg p-4 text-center ${savings > 0 ? 'bg-success/10 border border-success/30' : 'bg-warning/10 border border-warning/30'}`}>
+                              <p className="text-xs text-klar-gray-text mb-1">Tu capacidad de ahorro mensual</p>
+                              <p className={`text-2xl font-bold ${savings > 0 ? 'text-success' : 'text-warning'}`}>
+                                €{savings.toLocaleString()}/mes
+                              </p>
+                              {localCurrency !== 'EUR' && (
+                                <p className="text-sm text-klar-gray-text">
+                                  ≈ {localSymbol}{Math.round(savings * effectiveRate).toLocaleString()} {localCurrency}
+                                </p>
+                              )}
+                              <p className="text-xs text-klar-gray-text mt-2">
+                                = €{netMonthly.toLocaleString()} (neto) - €{monthlyTotal.toLocaleString()} (gastos)
+                              </p>
+                              {savings > 0 && (
+                                <p className="text-xs text-success mt-1">
+                                  En 1 año puedes ahorrar ~€{(savings * 12).toLocaleString()} ({localCurrency !== 'EUR' ? `${localSymbol}${Math.round(savings * 12 * effectiveRate).toLocaleString()} ${localCurrency}` : ''})
+                                </p>
+                              )}
+                            </div>
+
+                            <p className="text-[10px] text-klar-gray-text">
+                              ⚠️ Estimación simplificada (clase fiscal I — soltero sin hijos). El cálculo real depende de tu situación. 
+                              Usa brutto-netto-rechner.info para un cálculo exacto. Fuente de tasas: Bundesfinanzministerium 2026.
+                            </p>
+                          </div>
+                        )
+                      })()}
+
+                      {!grossSalary && (
+                        <p className="text-xs text-klar-gray-text mt-2">
+                          💡 La cuenta bloqueada libera €992/mes. {monthlyTotal <= 992 
+                            ? 'Con tus gastos estimados, la cuenta bloqueada cubre tus necesidades básicas.' 
+                            : `Te faltarían ~€${monthlyTotal - 992}/mes adicionales (buscar ingreso o reducir gastos).`}
+                        </p>
+                      )}
+                    </>
+                  )
+                })()}
+              </div>
+            </div>
 
             {/* Share */}
             <button

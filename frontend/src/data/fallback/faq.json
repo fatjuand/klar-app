@@ -62,8 +62,8 @@
       "question": "¿Qué es el Anmeldung y por qué es tan importante?",
       "answer": "Es el registro obligatorio de tu dirección en Alemania. Debes hacerlo en los primeros 14 días. Sin Anmeldung no puedes abrir cuenta bancaria ni recibir Tax ID.",
       "category": "vida_diaria",
-      "tips": ["Necesitas: pasaporte + Wohnungsgeberbestätigung (papel del casero)", "Agendar cita en el Bürgeramt lo antes posible", "Algunos Airbnb NO dan el papel necesario — confirmar ANTES"],
-      "common_error": "Reservar alojamiento que no da Wohnungsgeberbestätigung."
+      "tips": ["Necesitas: pasaporte + Wohnungsgeberbestätigung (= confirmación de tu casero/arrendador de que vives ahí — él firma un formulario simple)", "Agendar cita en el Bürgeramt (= oficina ciudadana, donde haces trámites de registro) lo antes posible", "Algunos Airbnb NO dan este papel — confirmar ANTES de reservar"],
+      "common_error": "Reservar alojamiento que no da la confirmación del arrendador (Wohnungsgeberbestätigung)."
     },
     {
       "id": "faq_009",
@@ -110,7 +110,7 @@
       "question": "¿Cómo encuentro vivienda desde mi país?",
       "answer": "Para los primeros 1-3 meses usa alojamiento temporal: Wunderflats, HousingAnywhere, o Airbnb (confirmar que den papel para Anmeldung).",
       "category": "vivienda",
-      "tips": ["NUNCA pagues depósito sin ver el lugar o sin contrato", "Confirma que den Wohnungsgeberbestätigung ANTES de reservar", "Wunderflats es seguro y da el papel"],
+      "tips": ["NUNCA pagues depósito sin ver el lugar o sin contrato", "Confirma que den Wohnungsgeberbestätigung (= papel del arrendador que confirma tu dirección) ANTES de reservar", "Wunderflats es seguro y siempre da este documento"],
       "common_error": "Pagar por adelantado a anuncios en Facebook — alto riesgo de estafa."
     },
     {

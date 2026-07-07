@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://klar-app-tawny.vercel.app/sitemap.xml
+Sitemap: https://www.soyklar.com/sitemap.xml
 
 # Block internal/API routes from indexing
 Disallow: /api/

@@ -660,3 +660,155 @@ cd44b71 feat: timeline with personalized countdown, milestones, and proactive al
 2. Mandar app a 3-5 testers (novia + colegas + alguien que quiera migrar)
 3. Preguntarles: "¿Pagarías €10/mes?"
 4. Si sí → implementar Stripe en la próxima sesión
+
+---
+
+### Sesión 8 (2026-07-06 ~20:00 - ~21:30)
+**Objetivo:** Revisión QA completa de la app con feedback real del CEO — corregir bugs, mejorar UX, enriquecer contenido
+
+**50. Fix botón cerrar MotivationCard**
+- La X era demasiado pequeña para tocar en móvil (text-xs)
+- Ahora: w-7 h-7, rounded-full, con hover visible, área táctil de 28×28px
+
+**51. Dark mode → pendiente post-lanzamiento**
+- Agregado como ítem #15 en TAREAS_CEO
+- Razón: paleta diseñada para modo claro, no bloqueante para lanzar
+
+**52. Links contextuales en roadmap (paso 2)**
+- "🔍 Buscar mi universidad en Anabin →" dentro del paso 2 expandido
+- "📄 Validar mi diploma con IA →" — el usuario los encuentra donde los necesita
+
+**53. Tip de cuándo marcar paso 3 (certificado idioma)**
+- Nuevo tip: "Marca este paso cuando ya tengas tu examen aprobado o agendado. Avanza con los otros mientras te preparas."
+
+**54. Sub-checklist en paso 4 (Reunir documentos)**
+- 7 documentos listados como sub-items con badge ⚠️ para los críticos
+- Link a checklist completa al final
+
+**55. Guía de citas por país (paso 5)**
+- Colombia: digital.diplo.de paso a paso + warning submit obligatorio
+- México: en transición entre portales
+- Perú: mismo sistema digital
+- UI con `<details>` colapsable por país
+- Link a página /citas
+
+**56. Guía de cuenta bloqueada por país (paso 6)**
+- 6 países con pasos exactos para transferir el dinero
+- Colombia: presencial en banco, registrar beneficiario, SWIFT
+- México: online (BBVA, Banorte)
+- Argentina: cepo cambiario, alternativas (Wise, crypto)
+- Providers (Expatrio, Fintiba) con links y fees
+- Warnings y tips específicos por país
+
+**57. Seguro médico — sin recomendaciones de marca**
+- Eliminadas marcas específicas (DR-Walter, MAWISTA, Care Concept)
+- Solo requisitos objetivos: €30.000 cobertura, cubre Alemania, fecha correcta
+- Reservado para futuro partnership
+
+**58. Dependencias en roadmap — pasos bloqueados**
+- Paso 8 no se puede marcar sin completar pasos 4, 6, 7
+- Visual: candado 🔒, texto "⏳ Requiere pasos X, Y", opacity reducida
+- Aplica a todos los pasos con depends_on
+
+**59. Mensaje de completado mejorado (100% roadmap)**
+- Antes: solo "Checklist completa."
+- Ahora: 5 cards con acciones (finance, empleo, checklist, FAQ, calculadora)
+- El usuario nunca se queda sin actividad
+
+**60. Timeline "Ver mi plan" — arreglado**
+- Bug: llamaba a /api/timeline/ que no existía (backend Python desactivado)
+- Fix: creada API route serverless con lógica completa
+- 8 hitos calculados relativo a la fecha de cita
+- Fases automáticas, alertas, próxima acción
+
+**61. Format examples en checklist (foto, formulario, título)**
+- "¿Cómo verifico que está correcto?" ahora muestra:
+  - ✅ Así SÍ (formato correcto)
+  - ❌ Así NO (errores comunes)
+  - 📍 Dónde obtenerlo (con precios por país)
+- Implementado para los 3 docs más confusos: foto biométrica, formulario, título apostillado
+
+**62. Traducciones y apostillas — guía por país**
+- Qué es un "traductor jurado" explicado claramente
+- Dónde encontrar uno en cada país (entidad + nombre exacto)
+- Costos en moneda local por país
+- Orden correcto: primero apostilla, LUEGO traducción
+
+**63. Palabras alemanas explicadas**
+- Wohnungsgeberbestätigung (= confirmación del arrendador)
+- Bürgeramt (= oficina ciudadana)
+- Anmeldung (= registro de domicilio obligatorio)
+- Patrón: término alemán + (= explicación en español)
+
+**64. Reserva de emergencia — Wise/Revolut explicados**
+- Qué son (apps financieras con tarjeta)
+- Cómo funcionan (se abren en 10 min desde LATAM)
+- Por qué NO usar tarjeta bancaria local (comisiones 3-8%)
+- Cuánto efectivo llevar (€300-500)
+
+**65. Búsqueda por siglas en Anabin**
+- Campo `aliases` agregado a las 93 universidades de 6 países
+- CO: UNAL, UPB, UIS, EAFIT, UdeA, Uniandes...
+- MX: UNAM, ITESM/Tec, IPN, UANL, UAM...
+- PE: PUCP, UNMSM, UNI, UPC...
+- CL: PUC, USACH, UTFSM, UDP...
+- AR: UBA, ITBA, UNC, UNLP...
+- BR: USP, UNICAMP, UFRJ, FGV...
+- Búsqueda matchea contra nombre + city + aliases
+- Sorting: exact alias match primero
+- Placeholder actualizado: "Nombre o siglas (ej: UPB, UNAM, UBA)"
+
+**66. Google OAuth ocultado (error 400 resuelto)**
+- Error: "Unsupported provider: provider is not enabled"
+- Fix: botón "Continuar con Google" solo aparece si NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED=true
+- Login por email funciona normal
+
+**67. Open Graph image + meta tags (previews WhatsApp)**
+- Creada opengraph-image.tsx (Next.js dynamic OG image generation)
+- Imagen: azul profundo + naranja + branding Klar
+- metadataBase → soyklar.com
+- sitemap + robots.txt actualizados a soyklar.com
+
+**68. Palabra "migra" eliminada de toda la app**
+- Connotación negativa en LATAM (policía migratoria)
+- Reemplazada por "Tu camino a Alemania" en landing, OG, Twitter
+- Regla agregada al steering visual: NUNCA usar "migra"
+
+**69. Guía de llegada por nacionalidad (paso 12)**
+- 5 trámites universales con deadlines y qué desbloquean
+- 6 guías por nacionalidad con:
+  - Notas específicas (ej: Argentina → doble ciudadanía cambia todo)
+  - Convenios de seguridad social (Chile ✅, Brasil ✅, Colombia ❌)
+  - Implicaciones fiscales
+- UI con details colapsables
+
+**70. Gastos mensuales detallados en calculadora**
+- 9 conceptos: alquiler, servicios, comida, transporte, seguro, celular, ocio, productos, Rundfunkbeitrag
+- Dinámico por ciudad seleccionada
+- Total con conversión a moneda local
+- Insight: "la cuenta bloqueada cubre/no cubre tus gastos"
+
+**71. Calculadora de salario neto + capacidad de ahorro**
+- Campo opcional: salario bruto anual esperado
+- Desglose completo: impuesto renta, seguro médico, pensión, desempleo, cuidados, Soli
+- Tasas progresivas reales (Steuerklasse I, 2026)
+- Resultado: salario neto mensual estimado
+- Capacidad de ahorro = neto - gastos mensuales
+- Proyección anual de ahorro en EUR + moneda local
+- Disclaimer: estimación simplificada, referencia a brutto-netto-rechner.info
+
+**Estado al cierre sesión 8:**
+- **16 páginas en producción** (mejoradas significativamente)
+- **Roadmap:** guías por país en pasos 5, 6, 12 + dependencias + sub-checklists
+- **Calculadora:** gastos mensuales + salario neto + ahorro (herramienta única en español)
+- **Anabin:** búsqueda por siglas (93 unis, 6 países)
+- **Checklist:** format examples con "Así SÍ / Así NO"
+- **Timeline:** funcionando (bug fix API route)
+- **OG Image:** previews profesionales en WhatsApp
+- **DNS soyklar.com:** pendiente (no propaga aún)
+- **Cambios pendientes de push a GitHub**
+
+**Próximo paso:**
+1. Push a main → auto-deploy en Vercel
+2. Resolver DNS soyklar.com (verificar Porkbun + Vercel domains)
+3. Compartir con testers

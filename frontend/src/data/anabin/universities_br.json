@@ -6,105 +6,120 @@
   "disclaimer": "Información de referencia. Verifica siempre en anabin.kmk.org antes de tomar decisiones.",
   "universities": [
     {
-      "name": "Universidade de São Paulo (USP)",
+      "name": "Universidade de São Paulo",
+      "aliases": ["USP"],
       "city": "São Paulo",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": "Top 1 de Latinoamérica en la mayoría de rankings."
     },
     {
-      "name": "Universidade Estadual de Campinas (UNICAMP)",
+      "name": "Universidade Estadual de Campinas",
+      "aliases": ["UNICAMP"],
       "city": "Campinas",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidade Federal do Rio de Janeiro (UFRJ)",
+      "name": "Universidade Federal do Rio de Janeiro",
+      "aliases": ["UFRJ"],
       "city": "Río de Janeiro",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidade Federal de Minas Gerais (UFMG)",
+      "name": "Universidade Federal de Minas Gerais",
+      "aliases": ["UFMG"],
       "city": "Belo Horizonte",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidade Federal do Rio Grande do Sul (UFRGS)",
+      "name": "Universidade Federal do Rio Grande do Sul",
+      "aliases": ["UFRGS"],
       "city": "Porto Alegre",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidade de Brasília (UnB)",
+      "name": "Universidade de Brasília",
+      "aliases": ["UnB"],
       "city": "Brasília",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidade Federal de Santa Catarina (UFSC)",
+      "name": "Universidade Federal de Santa Catarina",
+      "aliases": ["UFSC"],
       "city": "Florianópolis",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidade Federal do Paraná (UFPR)",
+      "name": "Universidade Federal do Paraná",
+      "aliases": ["UFPR"],
       "city": "Curitiba",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidade Estadual Paulista (UNESP)",
+      "name": "Universidade Estadual Paulista",
+      "aliases": ["UNESP"],
       "city": "São Paulo (múltiples campus)",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Pontifícia Universidade Católica do Rio de Janeiro (PUC-Rio)",
+      "name": "Pontifícia Universidade Católica do Rio de Janeiro",
+      "aliases": ["PUC-Rio", "PUC Rio"],
       "city": "Río de Janeiro",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Pontifícia Universidade Católica de São Paulo (PUC-SP)",
+      "name": "Pontifícia Universidade Católica de São Paulo",
+      "aliases": ["PUC-SP", "PUC SP"],
       "city": "São Paulo",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidade Federal de Pernambuco (UFPE)",
+      "name": "Universidade Federal de Pernambuco",
+      "aliases": ["UFPE"],
       "city": "Recife",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidade Federal da Bahia (UFBA)",
+      "name": "Universidade Federal da Bahia",
+      "aliases": ["UFBA"],
       "city": "Salvador",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Fundação Getulio Vargas (FGV)",
+      "name": "Fundação Getulio Vargas",
+      "aliases": ["FGV"],
       "city": "São Paulo / Río de Janeiro",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": "Referente en economía y administración."
     },
     {
-      "name": "Instituto Tecnológico de Aeronáutica (ITA)",
+      "name": "Instituto Tecnológico de Aeronáutica",
+      "aliases": ["ITA"],
       "city": "São José dos Campos",
       "status": "H+",
       "status_label": "Reconocida",

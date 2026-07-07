@@ -40,25 +40,39 @@ export async function GET(request: NextRequest) {
     filtered = filtered.filter(u => u.country_code === country)
   }
 
-  // Search by name or city
+  // Search by name, city, or aliases
   let results = filtered.filter(uni => {
     const nameLower = uni.name.toLowerCase()
     const cityLower = (uni.city || '').toLowerCase()
-    return nameLower.includes(queryLower) || cityLower.includes(queryLower)
+    const aliases = (uni as any).aliases as string[] | undefined
+    const aliasMatch = aliases?.some(
+      alias => alias.toLowerCase().includes(queryLower) || queryLower.includes(alias.toLowerCase())
+    ) ?? false
+    return nameLower.includes(queryLower) || cityLower.includes(queryLower) || aliasMatch
   })
 
-  // Fuzzy fallback: match by individual words
+  // Fuzzy fallback: match by individual words (in name or aliases)
   if (results.length === 0) {
-    const queryWords = queryLower.split(/\s+/).filter(w => w.length > 3)
+    const queryWords = queryLower.split(/\s+/).filter(w => w.length > 2)
     results = filtered.filter(uni => {
       const nameLower = uni.name.toLowerCase()
-      return queryWords.some(word => nameLower.includes(word))
+      const aliases = (uni as any).aliases as string[] | undefined
+      const nameMatch = queryWords.some(word => nameLower.includes(word))
+      const aliasMatch = aliases?.some(
+        alias => queryWords.some(word => alias.toLowerCase().includes(word))
+      ) ?? false
+      return nameMatch || aliasMatch
     })
   }
 
-  // Sort: exact prefix matches first, then by status (H+ > H+/- > H-)
+  // Sort: exact alias matches first, then prefix matches, then by status (H+ > H+/- > H-)
   const statusOrder: Record<string, number> = { 'H+': 0, 'H+/-': 1, 'H-': 2 }
   results.sort((a, b) => {
+    const aAliases = (a as any).aliases as string[] | undefined
+    const bAliases = (b as any).aliases as string[] | undefined
+    const aExactAlias = aAliases?.some(alias => alias.toLowerCase() === queryLower) ? 0 : 1
+    const bExactAlias = bAliases?.some(alias => alias.toLowerCase() === queryLower) ? 0 : 1
+    if (aExactAlias !== bExactAlias) return aExactAlias - bExactAlias
     const aExact = a.name.toLowerCase().startsWith(queryLower) ? 0 : 1
     const bExact = b.name.toLowerCase().startsWith(queryLower) ? 0 : 1
     if (aExact !== bExact) return aExact - bExact

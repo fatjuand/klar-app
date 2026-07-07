@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { evaluateVisa, type VisaQuestionAnswer, type VisaEvaluationResponse } from '@/services/api'
 import { useVisaProgress } from '@/hooks/useProgress'
+import Price from '@/components/Price'
 
 function evaluateLocally(answers: VisaQuestionAnswer[]): VisaEvaluationResponse {
   const getAnswer = (id: string) => answers.find(a => a.question_id === id)?.answer
@@ -347,7 +348,7 @@ function ResultView({ result, onRestart }: { result: VisaEvaluationResponse; onR
               </div>
               <div>
                 <p className="text-klar-gray-text">Costo estimado (6 meses)</p>
-                <p className="font-medium">desde €{primary.estimated_cost_eur.toLocaleString()}</p>
+                <p className="font-medium">desde <Price amount={primary.estimated_cost_eur} size="sm" /></p>
               </div>
             </div>
           </div>

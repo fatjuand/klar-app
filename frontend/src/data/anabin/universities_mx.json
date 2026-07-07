@@ -6,21 +6,24 @@
   "disclaimer": "Información de referencia. Verifica siempre en anabin.kmk.org antes de tomar decisiones.",
   "universities": [
     {
-      "name": "Universidad Nacional Autónoma de México (UNAM)",
+      "name": "Universidad Nacional Autónoma de México",
+      "aliases": ["UNAM"],
       "city": "Ciudad de México",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": "Una de las más reconocidas de Latinoamérica."
     },
     {
-      "name": "Instituto Tecnológico y de Estudios Superiores de Monterrey (ITESM/Tec de Monterrey)",
+      "name": "Instituto Tecnológico y de Estudios Superiores de Monterrey",
+      "aliases": ["ITESM", "Tec de Monterrey", "Tec", "TEC"],
       "city": "Monterrey / múltiples campus",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": "Todos los campus reconocidos."
     },
     {
-      "name": "Instituto Politécnico Nacional (IPN)",
+      "name": "Instituto Politécnico Nacional",
+      "aliases": ["IPN", "Poli"],
       "city": "Ciudad de México",
       "status": "H+",
       "status_label": "Reconocida",
@@ -28,20 +31,23 @@
     },
     {
       "name": "Universidad de Guadalajara",
+      "aliases": ["UdeG", "UDG"],
       "city": "Guadalajara",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidad Autónoma de Nuevo León (UANL)",
+      "name": "Universidad Autónoma de Nuevo León",
+      "aliases": ["UANL"],
       "city": "Monterrey",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidad Autónoma Metropolitana (UAM)",
+      "name": "Universidad Autónoma Metropolitana",
+      "aliases": ["UAM"],
       "city": "Ciudad de México",
       "status": "H+",
       "status_label": "Reconocida",
@@ -49,20 +55,23 @@
     },
     {
       "name": "Universidad Iberoamericana",
+      "aliases": ["Ibero", "UIA"],
       "city": "Ciudad de México / Puebla",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidad Autónoma de México Estado (UAEMEX)",
+      "name": "Universidad Autónoma del Estado de México",
+      "aliases": ["UAEMEX", "UAEMex"],
       "city": "Toluca",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Benemérita Universidad Autónoma de Puebla (BUAP)",
+      "name": "Benemérita Universidad Autónoma de Puebla",
+      "aliases": ["BUAP"],
       "city": "Puebla",
       "status": "H+",
       "status_label": "Reconocida",
@@ -70,13 +79,15 @@
     },
     {
       "name": "Universidad Autónoma de San Luis Potosí",
+      "aliases": ["UASLP"],
       "city": "San Luis Potosí",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": ""
     },
     {
-      "name": "Universidad de las Américas Puebla (UDLAP)",
+      "name": "Universidad de las Américas Puebla",
+      "aliases": ["UDLAP"],
       "city": "Puebla",
       "status": "H+",
       "status_label": "Reconocida",
@@ -84,6 +95,7 @@
     },
     {
       "name": "Universidad Panamericana",
+      "aliases": ["UP"],
       "city": "Ciudad de México / Guadalajara",
       "status": "H+",
       "status_label": "Reconocida",
@@ -91,6 +103,7 @@
     },
     {
       "name": "Universidad Anáhuac",
+      "aliases": ["Anáhuac"],
       "city": "Ciudad de México / múltiples campus",
       "status": "H+",
       "status_label": "Reconocida",
@@ -98,6 +111,7 @@
     },
     {
       "name": "Universidad Veracruzana",
+      "aliases": ["UV"],
       "city": "Xalapa / Veracruz",
       "status": "H+",
       "status_label": "Reconocida",
@@ -105,6 +119,7 @@
     },
     {
       "name": "Universidad Autónoma de Querétaro",
+      "aliases": ["UAQ"],
       "city": "Querétaro",
       "status": "H+",
       "status_label": "Reconocida",

@@ -24,15 +24,34 @@
       "amount_eur": 300,
       "is_mandatory": true,
       "timing_advice": "Hacer durante la preparación de documentos. Pueden tomar 1-2 semanas.",
-      "tips": ["Precio promedio: €50-100 por documento", "Buscar traductor jurado certificado por el gobierno"]
+      "tips": [
+        "Precio promedio: €50-100 por documento (diploma, certificados)",
+        "Un 'traductor jurado' es un profesional autorizado por un gobierno para dar fe de que la traducción es fiel al original. Su firma y sello le dan validez legal.",
+        "🇨🇴 Colombia: busca 'traductor oficial' certificado ante el Ministerio de Relaciones Exteriores (lista en cancilleria.gov.co)",
+        "🇲🇽 México: busca 'perito traductor' certificado por el Tribunal Superior de Justicia de tu estado",
+        "🇵🇪 Perú: busca 'traductor público juramentado' registrado ante el Ministerio de Relaciones Exteriores",
+        "🇨🇱 Chile: busca 'traductor oficial' en el Registro del Ministerio de RR.EE.",
+        "🇦🇷 Argentina: busca 'traductor público' matriculado ante el Colegio de Traductores de tu provincia",
+        "🇧🇷 Brasil: busca 'tradutor juramentado' registrado en la Junta Comercial de tu estado",
+        "También puedes contratar traductores jurados en Alemania (buscar 'beeidigter Übersetzer') o por internet — el requisito es que esté certificado en cualquier país"
+      ]
     },
     {
       "concept": "apostille",
       "name": "Apostillas",
       "amount_eur": 150,
       "is_mandatory": true,
-      "timing_advice": "Antes de la traducción. Apostilla va sobre el documento original.",
-      "tips": ["En Colombia: Cancillería. En México: SRE", "Puede tomar 1-3 semanas"]
+      "timing_advice": "ANTES de la traducción. La apostilla va pegada/grapada al documento original. El traductor traduce el documento CON la apostilla incluida.",
+      "tips": [
+        "🇨🇴 Colombia: Cancillería (cancilleria.gov.co) — online o presencial. Costo: ~COP 31.000 por documento",
+        "🇲🇽 México: Secretaría de Relaciones Exteriores (SRE). Costo: ~MXN 730 por documento",
+        "🇵🇪 Perú: Ministerio de Relaciones Exteriores. Costo: ~PEN 40 por documento",
+        "🇨🇱 Chile: Ministerio de Relaciones Exteriores. Costo: ~CLP 5.500 por documento",
+        "🇦🇷 Argentina: Cancillería Argentina (puede ser online). Costo: ~ARS 5.000 por documento",
+        "🇧🇷 Brasil: Cartório de Registro Civil o Cartório de Notas (no es la Cancillería). Costo: ~BRL 100 por documento",
+        "Puede tomar 1-3 semanas dependiendo del país",
+        "⚠️ Orden correcto: primero apostillas, LUEGO traducción (el traductor debe traducir también la apostilla)"
+      ]
     },
     {
       "concept": "health_insurance_travel",
@@ -56,15 +75,23 @@
       "amount_eur": 900,
       "is_mandatory": true,
       "timing_advice": "Reservar alojamiento temporal (1-3 meses) antes de volar.",
-      "tips": ["Airbnb, Wunderflats, HousingAnywhere, WG-Gesucht", "CONFIRMAR que el casero firma Wohnungsgeberbestätigung (necesaria para registro)", "Presupuesto varía por ciudad: Berlín ~€800, Munich ~€1200, Dresden ~€500"]
+      "tips": ["Airbnb, Wunderflats, HousingAnywhere, WG-Gesucht", "CONFIRMAR que el casero firme la Wohnungsgeberbestätigung (= confirmación del arrendador — un papel que tu casero firma para decir 'sí, esta persona vive aquí'). Sin este documento NO puedes hacer tu registro de domicilio al llegar.", "Presupuesto varía por ciudad: Berlín ~€800, Munich ~€1200, Dresden ~€500"]
     },
     {
       "concept": "emergency_reserve",
       "name": "Reserva de emergencia (primeros días)",
       "amount_eur": 500,
       "is_mandatory": false,
-      "timing_advice": "Llevar en efectivo + tarjeta internacional.",
-      "tips": ["La cuenta bloqueada libera €992/mes — pero el primer desembolso puede tardar 2-3 semanas", "Tarjeta Wise o Revolut funciona bien en Alemania", "Llevar €300-500 en efectivo como backup"]
+      "timing_advice": "Tener lista antes de volar: una parte en efectivo y otra accesible con tarjeta.",
+      "tips": [
+        "La cuenta bloqueada libera €992/mes — pero el primer desembolso puede tardar 2-3 semanas después de tu Anmeldung (= registro de domicilio)",
+        "Necesitas dinero accesible para sobrevivir esas primeras semanas: transporte, comida, SIM card, depósito de alojamiento",
+        "Llevar €300-500 en efectivo (EUR). En Alemania muchos comercios pequeños NO aceptan tarjeta.",
+        "Tarjetas internacionales recomendadas: Wise o Revolut — son apps financieras que te dan una tarjeta Visa/Mastercard con la que puedes pagar y retirar en EUR sin comisiones abusivas. Las abres desde tu país en 10 minutos, cargas dinero, y funcionan en toda Europa.",
+        "¿Qué es Wise? Una app de transferencias y pagos internacionales. Te da una tarjeta física o virtual que funciona como débito en cualquier país. Tipo de cambio real, sin fees ocultos. Disponible en toda LATAM.",
+        "¿Qué es Revolut? Similar a Wise. App financiera con tarjeta que funciona globalmente. Buena para pagos en EUR sin comisión. También disponible en LATAM.",
+        "⚠️ NO dependas solo de la tarjeta de tu banco local (Bancolombia, BBVA, etc.) — las comisiones por uso en el extranjero pueden ser del 3-8% por transacción"
+      ]
     }
   ],
   "timeline": [

@@ -7,6 +7,7 @@
   "universities": [
     {
       "name": "Universidad de Chile",
+      "aliases": ["UCH", "La Chile"],
       "city": "Santiago",
       "status": "H+",
       "status_label": "Reconocida",
@@ -14,6 +15,7 @@
     },
     {
       "name": "Pontificia Universidad Católica de Chile",
+      "aliases": ["PUC", "UC", "Católica"],
       "city": "Santiago",
       "status": "H+",
       "status_label": "Reconocida",
@@ -21,6 +23,7 @@
     },
     {
       "name": "Universidad de Concepción",
+      "aliases": ["UdeC", "UDEC"],
       "city": "Concepción",
       "status": "H+",
       "status_label": "Reconocida",
@@ -28,13 +31,15 @@
     },
     {
       "name": "Universidad Técnica Federico Santa María",
+      "aliases": ["USM", "UTFSM", "Santa María"],
       "city": "Valparaíso",
       "status": "H+",
       "status_label": "Reconocida",
       "notes": "Fuerte en ingeniería y tecnología."
     },
     {
-      "name": "Universidad de Santiago de Chile (USACH)",
+      "name": "Universidad de Santiago de Chile",
+      "aliases": ["USACH"],
       "city": "Santiago",
       "status": "H+",
       "status_label": "Reconocida",
@@ -42,6 +47,7 @@
     },
     {
       "name": "Universidad Austral de Chile",
+      "aliases": ["UACh"],
       "city": "Valdivia",
       "status": "H+",
       "status_label": "Reconocida",
@@ -49,6 +55,7 @@
     },
     {
       "name": "Universidad Católica de Valparaíso",
+      "aliases": ["PUCV", "UCV"],
       "city": "Valparaíso",
       "status": "H+",
       "status_label": "Reconocida",
@@ -56,6 +63,7 @@
     },
     {
       "name": "Universidad de Talca",
+      "aliases": ["UTalca"],
       "city": "Talca",
       "status": "H+",
       "status_label": "Reconocida",
@@ -63,6 +71,7 @@
     },
     {
       "name": "Universidad Diego Portales",
+      "aliases": ["UDP"],
       "city": "Santiago",
       "status": "H+",
       "status_label": "Reconocida",
@@ -70,6 +79,7 @@
     },
     {
       "name": "Universidad Adolfo Ibáñez",
+      "aliases": ["UAI"],
       "city": "Santiago / Viña del Mar",
       "status": "H+",
       "status_label": "Reconocida",
@@ -77,6 +87,7 @@
     },
     {
       "name": "Universidad de los Andes (Chile)",
+      "aliases": ["UANDES"],
       "city": "Santiago",
       "status": "H+",
       "status_label": "Reconocida",
@@ -84,6 +95,7 @@
     },
     {
       "name": "Universidad del Desarrollo",
+      "aliases": ["UDD"],
       "city": "Santiago / Concepción",
       "status": "H+/-",
       "status_label": "Parcialmente reconocida",

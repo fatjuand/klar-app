@@ -3,6 +3,7 @@ import '@/styles/globals.css'
 import Navbar from '@/components/Navbar'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.soyklar.com'),
   title: 'Klar — Cada paso, bien hecho.',
   description: 'Guía migratoria paso a paso para Alemania. Clara, verificada, sin sorpresas. Selector de visa, roadmap, checklists, plan financiero.',
   keywords: ['migrar Alemania', 'Chancenkarte', 'visa Alemania', 'cuenta bloqueada', 'migración', 'expat'],
@@ -12,16 +13,16 @@ export const metadata: Metadata = {
   },
   manifest: '/manifest.json',
   openGraph: {
-    title: 'Klar — Migra a Alemania sin sorpresas',
-    description: 'Guía paso a paso para latinos. Selector de visa gratis, checklist de la embajada, plan financiero. Creado por un migrante.',
+    title: 'Klar — Tu camino a Alemania, sin sorpresas',
+    description: 'Guía paso a paso para latinos. Selector de visa gratis, checklist de la embajada, plan financiero. Creado por alguien que ya pasó por esto.',
     type: 'website',
     locale: 'es_ES',
     siteName: 'Klar',
-    url: 'https://klar-app-tawny.vercel.app',
+    url: 'https://www.soyklar.com',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Klar — Migra a Alemania sin sorpresas',
+    title: 'Klar — Tu camino a Alemania, sin sorpresas',
     description: 'Selector de visa gratis. Descubre en 2 minutos qué visa te corresponde.',
   },
 }
