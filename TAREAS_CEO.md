@@ -6,9 +6,10 @@
 
 | Métrica | Valor |
 |---------|-------|
-| **Páginas en producción** | 15 |
+| **Páginas en producción** | 15+ (con headers visuales) |
 | **Tests pasando** | 64 (34 backend + 30 frontend) |
 | **Universidades en Anabin** | 93 (6 países: CO, MX, PE, CL, AR, BR) |
+| **FAQ** | 40 preguntas (con filtro por etapa) |
 | **Idioma** | 100% español |
 | **Carga** | Instantánea (offline mode) |
 | **Auth** | ✅ Funcionando (email + password) |
@@ -187,7 +188,8 @@ Estas son tareas administrativas, legales y de negocio que NO se resuelven con c
 - ✅ Confirm email desactivado en Supabase
 - ✅ Railway auto-deploy desactivado
 - ✅ Dominio soyklar.com comprado en Porkbun
-- ✅ Nameservers apuntados a Vercel
+- ✅ DNS configurado (A + CNAME → Vercel)
+- ✅ Primera sesión de QA real con tester (novia) — 21 hallazgos reportados y resueltos en tiempo real
 
 ---
 

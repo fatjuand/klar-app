@@ -1044,3 +1044,142 @@ cd44b71 feat: timeline with personalized countdown, milestones, and proactive al
 - 🟢 DNS: ✅ RESUELTO — https://www.soyklar.com live
 - 🟡 SEO: 40% (código listo, GSC pendiente verificar)
 - 🔴 Distribución: 5%
+
+---
+
+### Sesión 10 — Parte 2: QA con Tester Real (2026-07-07 ~10:30 - ~13:00)
+**Tester:** "Nene" (novia del CEO — rol UX/QA)
+**Método:** Envío de hallazgos por WhatsApp en tiempo real con screenshots + comentarios
+
+**Esta fue la sesión de QA más productiva del proyecto. 21 fixes/features implementados en una sola sesión basándose en feedback real de una usuaria no-técnica.**
+
+**96. Botón "Buscar" disabled arreglado**
+- Problema: el botón se veía "salmón descolorido" con `opacity-50` cuando disabled
+- Solución: disabled ahora usa `bg-klar-sand text-klar-gray-text` (gris claro, claramente inactivo)
+- Páginas: `/anabin` + `/validar-diploma`
+
+**97. Compresión de imagen para validador IA**
+- Problema: fotos de iPhone daban error 413 (archivo muy grande para Vercel, límite 4.5MB)
+- Solución: `fileToBase64()` ahora redimensiona a max 1200px + JPEG 80% antes de enviar
+- Resultado: fotos de 8MB quedan en ~300KB — IA lee sin problemas
+
+**98. Leyenda de estados duplicada removida**
+- Problema: `/anabin` mostraba la leyenda H+/H+/-/H- dos veces (componente + hardcoded)
+- Solución: eliminada la sección hardcodeada, solo queda `<AnabinLegend>` component
+
+**99. Roadmap auto-scroll al paso actual**
+- Problema: al volver al roadmap siempre quedaba arriba, no donde el usuario estaba
+- Solución: `useEffect` + refs que hacen scroll suave al primer paso no completado al cargar
+
+**100. Disclaimer legal en /citas — genérico todos los países**
+- Problema: sección de alertas de citas podía atraer "gestores" ilegales
+- Solución: disclaimer rojo prominente: comprar/vender citas es ilegal + Klar no intermedia
+- Aplicable a todas las embajadas (no solo Colombia)
+
+**101. "Publicar reporte" muestra error + pide login**
+- Problema: botón no hacía nada visible cuando fallaba (Supabase RLS o tabla no existe)
+- Solución: mensaje de error visible + prompt de login si no está autenticado
+
+**102. Disclaimer no-afiliación en links Expatrio/Fintiba**
+- Problema: links a proveedores externos podían implicar partnership
+- Solución: texto 10px: "Klar no tiene afiliación comercial con estos proveedores"
+
+**103. Badges de credibilidad — fuentes oficiales**
+- Problema: tester sugirió reforzar confianza con mención de fuentes oficiales
+- Solución: badges en verde menta "✓ Información basada en fuentes oficiales del gobierno alemán"
+- Páginas: `/roadmap` + `/finance`
+
+**104. Roadmap — lógica de dependencias arreglada**
+- Problema: se podían marcar pasos sin tener dependencias completas (ej: paso 8 sin paso 4)
+- Solución: `isBlocked` ya no se anula por `isCompleted`. Pasos completados "ilegalmente" se muestran en amarillo con warning
+- Se puede desmarcar un paso completado pero bloqueado
+
+**105. Checklist accordion**
+- Problema: múltiples verificaciones "¿Cómo verifico que está correcto?" abiertas a la vez
+- Solución: estado de expandido movido al padre (solo una verificación abierta a la vez)
+
+**106. Barra de progreso sticky en checklist**
+- Problema: al scrollear, el usuario perdía de vista cuántos documentos llevaba
+- Solución: barra de progreso `sticky top-16` — siempre visible debajo del navbar
+
+**107. Componente ExploreMore — páginas no huérfanas**
+- Problema: varias páginas terminaban solo con el footer copyright (sin navegación)
+- Solución: componente reutilizable `ExploreMore` con 4 sugerencias de herramientas Klar
+- Agregado a: `/faq`, `/finance`, `/timeline`, `/citas`, `/anabin`, `/roadmap`
+
+**108. Guía de rechazo de visa + disclaimer global**
+- Problema: "¿Qué pasa si niegan la visa?" — no había guía ni protección legal
+- Solución paso 10: sección "¿Y si me rechazan?" con 4 opciones concretas + mensaje empático
+- Solución global: disclaimer en footer de TODAS las páginas: "No garantiza aprobación de visas"
+
+**109. Términos alemanes explicados**
+- Problema: Sperrkonto, Bürgeramt, Finanzamt, Meldebescheinigung sin traducción
+- Solución: patrón consistente `Término (= explicación en español)` en todo el JSON
+
+**110. Nacionalidad — solo mostrar país seleccionado**
+- Problema: sección "Según tu nacionalidad" mostraba TODOS los países expandibles a la vez
+- Solución: dropdown "Selecciona tu nacionalidad" → solo muestra info del país elegido
+
+**111. FAQ expandido de 24 a 40 preguntas**
+- Nuevas preguntas básicas: ¿Qué es Chancenkarte?, ¿Puedo sin título?, ¿Es caro?
+- Nuevas prácticas: apostilla, traducción jurada, portal digital vs citas
+- Nuevas avanzadas: primer día, cuenta bancaria, trabajo remoto, seguridad
+
+**112. FAQ mejorado — UX completa**
+- ⭐ Preguntas destacadas (top 5 más preguntadas como cards)
+- 🎯 Filtro por etapa: "Apenas empiezo" / "Preparando docs" / "Esperando" / "Ya llegué"
+- Sugerencias de búsqueda (chips clickeables con temas populares)
+- "¿No encontraste lo que buscas?" con links a otras secciones
+
+**113. Avatar + dropdown de usuario en navbar**
+- Problema: "Salir" era un texto plano sin opciones
+- Solución: círculo naranja con inicial + dropdown con: nombre, email, Mi Proceso, Mi Plan, Cerrar sesión
+
+**114. PageHero visual con fotos temáticas**
+- Problema: headers de páginas se veían planos y genéricos
+- Solución: componente `PageHero` con fotos de Unsplash (gratis) como fondo sutil
+- Overlay blanco gradiente para legibilidad
+- 10 fotos temáticas: pasaportes, caminos, oficinas, universidades, etc.
+- Implementado en: `/roadmap`, `/faq`, `/finance`
+
+**Commits de la sesión:**
+```
+6c2eca8  fix: OG image con colores de marca
+c75a457  docs: sesion 10 - DNS resuelto
+b110fad  fix: boton Buscar disabled
+4e729f2  fix: comprimir imagen antes de enviar a IA
+8bd0fcd  fix: remover leyenda duplicada
+09d9d09  feat: roadmap auto-scroll al paso actual
+81a6aa3  feat: disclaimer legal en /citas
+a1f51dc  fix: disclaimer generico todos los paises
+c8bebdd  fix: publicar reporte muestra error + login
+bfb1ebd  legal: disclaimer no-afiliacion Expatrio/Fintiba
+6c421cf  feat: badges credibilidad fuentes oficiales
+04c7c7e  fix: roadmap dependencias + warning visual
+2c0e460  fix: checklist accordion
+a15ae0c  feat: barra progreso sticky
+a59fe0e  feat: ExploreMore en paginas huerfanas
+e8d738c  feat: guia rechazo visa + disclaimer global
+9217061  fix: terminos alemanes explicados
+9933a89  fix: nacionalidad solo pais seleccionado
+240590e  fix: ExploreMore siempre visible
+ace556e  feat: FAQ 24→40 preguntas
+239c5d3  feat: FAQ mejorado - etapas, destacadas, sugerencias
+ac56b7d  feat: avatar + dropdown navbar
+583798e  feat: PageHero visual con fotos Alemania
+```
+
+**Estado al cierre sesión 10:**
+- 🟢 Producto: 99% ✅ (solo falta Stripe live + Google OAuth)
+- 🟢 Monetización: 80% (Stripe test funcional)
+- 🟢 DNS: ✅ live
+- 🟢 UX: significativamente mejorada (21 fixes de una tester real)
+- 🟡 SEO: 40%
+- 🔴 Distribución: 5% — **SIGUIENTE PRIORIDAD**
+
+**Aprendizajes de la sesión:**
+1. Una tester real encuentra 10x más problemas que el desarrollador
+2. Los "detalles" (botones disabled, páginas huérfanas, scroll position) son lo que separa un MVP de un producto profesional
+3. El feedback en tiempo real por WhatsApp es extremadamente efectivo
+4. Implementar fixes inmediatamente mientras la tester prueba mantiene el momentum
+5. La novia como tester UX fue la mejor decisión — ojo no-técnico + honestidad brutal
