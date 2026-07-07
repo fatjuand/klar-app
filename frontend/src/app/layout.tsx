@@ -40,6 +40,34 @@ export default function RootLayout({
           rel="stylesheet"
         />
         <script defer src="/_vercel/insights/script.js"></script>
+        {/* Structured Data — helps Google understand what Klar is */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebApplication",
+              "name": "Klar",
+              "alternateName": "Soy Klar",
+              "url": "https://www.soyklar.com",
+              "description": "Plataforma financiera migratoria para latinos que quieren vivir en Alemania. Calculadora de gastos, selector de visa, comparador de ciudades, simulador de salario neto.",
+              "applicationCategory": "FinanceApplication",
+              "operatingSystem": "Web",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "EUR",
+                "description": "Plan gratis disponible. Planes pagos desde €14.99/mes."
+              },
+              "author": {
+                "@type": "Person",
+                "name": "Juan David Betancur"
+              },
+              "inLanguage": "es",
+              "keywords": "Chancenkarte, visa Alemania, migración Alemania, cuenta bloqueada, Sperrkonto, costo de vida Alemania, salario neto Alemania, remesas, colombianos en Alemania, latinos en Alemania"
+            })
+          }}
+        />
       </head>
       <body className="bg-white text-klar-blue">
         <Navbar />
