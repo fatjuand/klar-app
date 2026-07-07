@@ -879,3 +879,56 @@ cd44b71 feat: timeline with personalized countdown, milestones, and proactive al
 7. `d9d6af9` — fix: KMK en timeline API
 8. `35eff71` — fix: ocio €100 → €150
 9. `1ebae0a` — feat: notas realistas + consejos según holgura
+
+---
+
+### Sesión 8 — Parte 3 (2026-07-06 ~23:00 - ~23:45)
+**Objetivo:** Expandir calculadora a suite financiera completa + tasas en tiempo real
+
+**82. Calculadora expandida — 4 nuevas herramientas**
+- `/calculadora/comparar` — Comparar 2 ciudades side by side (salarios, gastos, ahorro, clima, comunidad latina, tiempos trámites, inglés)
+- `/calculadora/meta-ahorro` — "Quiero ahorrar €X en Y meses" → calcula bruto necesario + gráfica de progreso mes a mes
+- `/calculadora/remesas` — Neto - gastos - ahorro = cuánto recibe tu familia. Comisiones, tips, proyección anual
+- `/calculadora/escenarios` — Hasta 4 escenarios personalizables (nombre, salario, ciudad). Tabla comparativa + ganador automático
+
+**83. Comparar ciudades — factores extra**
+- 🌡️ Clima
+- 🇨🇴 Tamaño de comunidad latina
+- 🗣️ Si puedes vivir con inglés
+- 📋 Tiempo espera Anmeldung
+- 🏛️ Tiempo espera Ausländerbehörde
+
+**84. Escenarios — persistencia localStorage**
+- Los escenarios se guardan y no se pierden al cerrar el browser
+
+**85. Meta de ahorro — gráfica visual**
+- Barras de progreso mes a mes hasta alcanzar la meta
+- Verde cuando llega al 100%
+
+**86. Tasas de cambio en tiempo real**
+- API Route `/api/exchange-rates` → consulta Frankfurter API (datos Banco Central Europeo)
+- Gratis, sin API key, sin límites prácticos
+- Cache 1 hora en servidor + sessionStorage en browser
+- Fallback a tasas hardcodeadas si API falla
+- Hook `useExchangeRates()` reutilizable
+- Componente `<Price>` actualizado con ⚡ cuando es tasa live
+
+**87. Leyendas de íconos**
+- `/anabin` + `/validar-diploma` → leyenda H+/H+/-/H- con explicación completa
+- `/roadmap` → leyenda colapsable de ✓, ○, 🔒, ⚠️, ✗, •
+- Componente reutilizable `<AnabinLegend>`
+
+**88. Perfil de presupuesto (austero/moderado/cómodo)**
+- 3 perfiles con multiplicadores que ajustan todos los gastos automáticamente
+- Austero: WG barato, solo cocinar, bici (×0.7-0.8)
+- Moderado: equilibrado, valores base (×1.0)
+- Cómodo: apartamento solo, restaurantes, actividades (×1.4-2.0)
+- Se guarda en localStorage
+- El usuario puede seguir editando individualmente después del perfil
+
+**Estado acumulado sesión 8 (3 partes):**
+- **~15 commits** a main
+- **5 nuevas páginas** (comparar, meta-ahorro, remesas, escenarios, exchange-rates API)
+- **3 nuevos componentes** (Price, AnabinLegend, exchange-rates hook)
+- **Calculadora es ahora una suite financiera completa** — única en español para latinos en Alemania
+- **Todo live en Vercel** → klar-app-tawny.vercel.app
