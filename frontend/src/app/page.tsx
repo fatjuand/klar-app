@@ -78,7 +78,7 @@ export default function LandingPage() {
       </section>
 
       {/* Social Proof */}
-      <section className="py-16 px-6">
+      <section className="py-10 px-6">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-sm text-klar-gray-text mb-6">
             Creado por un migrante, para migrantes.
@@ -104,7 +104,7 @@ export default function LandingPage() {
       </section>
 
       {/* Features Section */}
-      <section className="py-16 px-6">
+      <section className="py-10 px-6">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl font-semibold text-center mb-10">
             ¿Qué hace Klar?
