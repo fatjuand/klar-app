@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
+import ExploreMore from '@/components/ExploreMore'
 import Link from 'next/link'
 
 interface Milestone {
@@ -182,6 +183,8 @@ export default function TimelinePage() {
             </div>
           </>
         )}
+
+        <ExploreMore currentPage="/timeline" className="mt-8" />
       </div>
     </main>
   )

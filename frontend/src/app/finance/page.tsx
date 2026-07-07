@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { getFinancePlan, type FinancePlan } from '@/services/api'
 import { SkeletonFinance } from '@/components/Skeleton'
 import MotivationCard from '@/components/MotivationCard'
+import ExploreMore from '@/components/ExploreMore'
 import Price from '@/components/Price'
 import Link from 'next/link'
 
@@ -158,6 +159,8 @@ export default function FinancePage() {
           </a>
           <p className="text-xs text-klar-gray-text mt-2">Personalizado según tu país, ciudad y duración de visa</p>
         </div>
+
+        <ExploreMore currentPage="/finance" className="mt-8" />
       </div>
     </main>
   )

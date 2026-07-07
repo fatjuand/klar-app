@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import AnabinLegend from '@/components/AnabinLegend'
+import ExploreMore from '@/components/ExploreMore'
 
 interface UniversityResult {
   name: string
@@ -136,6 +137,8 @@ export default function AnabinPage() {
             ¿Tienes foto de tu título? Valídalo con IA →
           </Link>
         </div>
+
+        <ExploreMore currentPage="/anabin" className="mt-8" />
       </div>
     </main>
   )

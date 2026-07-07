@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { getFaqs, searchFaqs, type Faq } from '@/services/api'
 import { SkeletonFaq } from '@/components/Skeleton'
+import ExploreMore from '@/components/ExploreMore'
 import Link from 'next/link'
 
 const CATEGORIES = [
@@ -113,6 +114,8 @@ export default function FaqPage() {
             ))}
           </div>
         )}
+
+        <ExploreMore currentPage="/faq" className="mt-8" />
       </div>
     </main>
   )

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import { loadReports, submitReport, type CitaReport } from '@/services/citas'
+import ExploreMore from '@/components/ExploreMore'
 import { useAuth } from '@/hooks/useAuth'
 import Link from 'next/link'
 
@@ -241,6 +242,8 @@ export default function CitasPage() {
             Próximamente: notificaciones push cuando alguien reporte citas en tu embajada.
           </p>
         </div>
+
+        <ExploreMore currentPage="/citas" className="mt-8" />
       </div>
     </main>
   )
