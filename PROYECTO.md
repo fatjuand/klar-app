@@ -812,3 +812,70 @@ cd44b71 feat: timeline with personalized countdown, milestones, and proactive al
 1. Push a main → auto-deploy en Vercel
 2. Resolver DNS soyklar.com (verificar Porkbun + Vercel domains)
 3. Compartir con testers
+
+---
+
+### Sesión 8 — Parte 2 (2026-07-06 ~21:30 - ~22:30)
+**Objetivo:** Fixes de QA adicionales reportados por CEO + novia
+
+**72. Validar diploma sin foto (búsqueda por nombre/siglas)**
+- Nueva Ruta B en `/validar-diploma`: campo de texto para buscar universidad sin necesitar foto
+- Default: búsqueda por nombre (más accesible)
+- Resultado con explicación clara: H+ = reconocida (+4 pts), H+/- = parcial, H- = no universitaria
+- Si no encuentra: explica que no significa inválido + link a Anabin oficial
+
+**73. ZAB explicada en toda la app**
+- "ZAB (= Oficina Central de Educación Extranjera — el organismo alemán que evalúa títulos no universitarios)"
+
+**74. KMK explicada en toda la app**
+- "KMK (= Conferencia de Ministros de Educación de Alemania)"
+- Actualizado en: roadmap, FAQ, validar-diploma, timeline API
+
+**75. The Dots (link muerto) → Behance Jobs**
+- the-dots.com/jobs ya no existe (solo app móvil)
+- Reemplazado por behance.net/joblist filtrado Alemania
+
+**76. Footer navegación en checklist**
+- Antes: página terminaba vacía después del último documento
+- Ahora: 4 cards de navegación (Hoja de ruta, Cuenta regresiva, Plan financiero, Validar título) + botón "↑ Volver arriba"
+
+**77. "Dinero prestado" → texto mejorado**
+- "Si dinero es prestado, calcula intereses..." → "Si financias este monto (crédito o apoyo familiar), ten en cuenta que estará congelado hasta tu llegada a Alemania"
+- Sin asumir ni juzgar la fuente del dinero
+
+**78. Ocio y restaurantes: €100 → €150 (feedback novia)**
+- €100 no era realista para vida social normal en Alemania
+- Ahora €150 con nota: "Si sales seguido, sube a €200-300. Si eres austero: €50-80"
+
+**79. Notas realistas en TODOS los gastos mensuales**
+- Cada concepto ahora tiene rango (mínimo austero → promedio → si te gusta vivir bien)
+- Explicaciones prácticas: Warmmiete vs Kaltmiete, Aldi vs Rewe, bicicleta vs Deutschlandticket
+
+**80. Consejos según holgura del presupuesto**
+- Calcula ratio ingreso/gastos automáticamente
+- ✅ Holgado (>1.5x): "Puedes vivir solo, ahorrar, invertir"
+- 👍 Ajustado (1.1-1.5x): "WG, cocina en casa, eventos gratis"
+- ⚠️ Muy ajustado (<1.1x): "Solo Aldi/Lidl, bicicleta, minijobs, ciudades más baratas"
+
+**81. Links de fuentes dinámicos por país en calculadora**
+- Apostillas: link correcto según país (Cancillería CO, SRE MX, Cartório BR, etc.)
+- Embajada: link a la embajada alemana del país del usuario
+- "Otro país": inputs manuales para vuelo y tasa de cambio
+
+**Estado al cierre sesión 8 completa:**
+- **8 commits** pusheados a main en esta sesión
+- **Vercel auto-deploy** activo — todos los cambios live en ~2 min
+- **App significativamente mejorada** en contenido, UX, y funcionalidad
+- **Feedback real incorporado** (CEO + novia = primeros testers)
+- **DNS soyklar.com:** aún pendiente de resolver
+
+**Commits de esta sesión:**
+1. `37df26d` — feat: sesion 8 - QA completa (cambio principal)
+2. `4c65498` — feat: validar-diploma con busqueda por nombre/siglas
+3. `c4b24e7` — fix: explicar que es ZAB
+4. `17f8bf1` — fix: explicar que es KMK
+5. `b9d6cd0` — fix: The Dots → Behance Jobs
+6. `e521eea` — fix: texto dinero prestado + footer checklist
+7. `d9d6af9` — fix: KMK en timeline API
+8. `35eff71` — fix: ocio €100 → €150
+9. `1ebae0a` — feat: notas realistas + consejos según holgura
