@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import Link from 'next/link'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 
@@ -29,7 +28,7 @@ function getExpenses(rent: number): number {
 
 export default function EscenariosPage() {
   const [userCountry] = useLocalStorage<string>('klar_user_country', '')
-  const [scenarios, setScenarios] = useState([
+  const [scenarios, setScenarios] = useLocalStorage('klar_scenarios', [
     { id: 1, name: 'Actual', salary: 50000, city: 'berlin' },
     { id: 2, name: 'Alternativa', salary: 55000, city: 'leipzig' },
   ])

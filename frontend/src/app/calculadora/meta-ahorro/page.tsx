@@ -145,6 +145,35 @@ export default function MetaAhorroPage() {
         <p className="text-xs text-klar-gray-text text-center mt-6">
           Estimación basada en Steuerklasse I (soltero). El cálculo real puede variar según deducciones.
         </p>
+
+        {/* Monthly progress visualization */}
+        <div className="mt-8 border border-klar-sand/30 rounded-klar p-5">
+          <p className="text-sm font-semibold text-klar-blue mb-4">📈 Tu progreso mes a mes</p>
+          <div className="space-y-2">
+            {Array.from({ length: Math.min(months, 24) }, (_, i) => {
+              const accumulated = monthlySavingsNeeded * (i + 1)
+              const percentage = Math.min(100, Math.round((accumulated / targetAmount) * 100))
+              return (
+                <div key={i} className="flex items-center gap-3">
+                  <span className="text-[10px] text-klar-gray-text w-12 text-right">Mes {i + 1}</span>
+                  <div className="flex-1 h-4 bg-klar-sand/30 rounded-full overflow-hidden">
+                    <div
+                      className={`h-4 rounded-full transition-all ${percentage >= 100 ? 'bg-success' : 'bg-klar-orange'}`}
+                      style={{ width: `${percentage}%` }}
+                    />
+                  </div>
+                  <span className="text-[10px] font-medium text-klar-blue w-20 text-right">
+                    €{accumulated.toLocaleString()}
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+          <div className="mt-3 flex justify-between text-xs text-klar-gray-text">
+            <span>€0</span>
+            <span className="font-medium text-success">Meta: €{targetAmount.toLocaleString()} ✓</span>
+          </div>
+        </div>
       </div>
     </main>
   )

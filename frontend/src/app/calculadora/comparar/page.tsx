@@ -5,16 +5,16 @@ import Link from 'next/link'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 
 const CITIES_DATA = [
-  { id: 'berlin', name: 'Berlín', rent: 800, food: 250, transport: 49, leisure: 150, avgSalaryIT: 60000, avgSalaryEng: 55000, avgSalaryGeneral: 45000, jobMarket: 'Muy alto', vibe: 'Internacional, startups, arte, vida nocturna' },
-  { id: 'munich', name: 'Múnich', rent: 1200, food: 280, transport: 49, leisure: 180, avgSalaryIT: 72000, avgSalaryEng: 65000, avgSalaryGeneral: 52000, jobMarket: 'Alto', vibe: 'Corporativo, BMW/Siemens, naturaleza, calidad premium' },
-  { id: 'frankfurt', name: 'Frankfurt', rent: 900, food: 260, transport: 49, leisure: 160, avgSalaryIT: 65000, avgSalaryEng: 60000, avgSalaryGeneral: 50000, jobMarket: 'Alto', vibe: 'Finanzas, bancos, muy internacional, compacta' },
-  { id: 'hamburg', name: 'Hamburgo', rent: 750, food: 240, transport: 49, leisure: 150, avgSalaryIT: 58000, avgSalaryEng: 52000, avgSalaryGeneral: 44000, jobMarket: 'Medio-Alto', vibe: 'Puerto, medios, publicidad, relajada' },
-  { id: 'cologne', name: 'Colonia', rent: 700, food: 240, transport: 49, leisure: 140, avgSalaryIT: 55000, avgSalaryEng: 50000, avgSalaryGeneral: 42000, jobMarket: 'Medio', vibe: 'Amigable, carnaval, medios, diversa' },
-  { id: 'stuttgart', name: 'Stuttgart', rent: 850, food: 250, transport: 49, leisure: 150, avgSalaryIT: 65000, avgSalaryEng: 62000, avgSalaryGeneral: 48000, jobMarket: 'Alto', vibe: 'Automotriz (Mercedes, Porsche), ingeniería' },
-  { id: 'dusseldorf', name: 'Düsseldorf', rent: 750, food: 245, transport: 49, leisure: 150, avgSalaryIT: 58000, avgSalaryEng: 53000, avgSalaryGeneral: 45000, jobMarket: 'Medio-Alto', vibe: 'Moda, publicidad, japonesa community' },
-  { id: 'leipzig', name: 'Leipzig', rent: 450, food: 220, transport: 49, leisure: 100, avgSalaryIT: 45000, avgSalaryEng: 42000, avgSalaryGeneral: 36000, jobMarket: 'Medio', vibe: 'Artística, barata, creciendo rápido, "el nuevo Berlín"' },
-  { id: 'dresden', name: 'Dresden', rent: 500, food: 220, transport: 49, leisure: 100, avgSalaryIT: 47000, avgSalaryEng: 44000, avgSalaryGeneral: 37000, jobMarket: 'Medio', vibe: 'Tech hub emergente, semiconductores, barata' },
-  { id: 'nuremberg', name: 'Núremberg', rent: 700, food: 240, transport: 49, leisure: 130, avgSalaryIT: 55000, avgSalaryEng: 52000, avgSalaryGeneral: 43000, jobMarket: 'Medio-Alto', vibe: 'Industria, Siemens, medieval, buena calidad de vida' },
+  { id: 'berlin', name: 'Berlín', rent: 800, food: 250, transport: 49, leisure: 150, avgSalaryIT: 60000, avgSalaryEng: 55000, avgSalaryGeneral: 45000, jobMarket: 'Muy alto', vibe: 'Internacional, startups, arte, vida nocturna', climate: '❄️ Frío (inviernos -5°C, veranos 25°C)', latinCommunity: '🟢 Grande (muchos grupos, eventos, restaurantes)', anmeldungWait: '2-4 semanas', auslanderWait: '3-6 meses', english: '🟢 Muy común en trabajo y vida diaria' },
+  { id: 'munich', name: 'Múnich', rent: 1200, food: 280, transport: 49, leisure: 180, avgSalaryIT: 72000, avgSalaryEng: 65000, avgSalaryGeneral: 52000, jobMarket: 'Alto', vibe: 'Corporativo, BMW/Siemens, naturaleza, calidad premium', climate: '❄️ Frío con nieve (Alpes cerca, veranos agradables)', latinCommunity: '🟡 Media (existe pero más dispersa)', anmeldungWait: '1-2 semanas', auslanderWait: '2-4 meses', english: '🟡 Común en empresas, menos en la calle' },
+  { id: 'frankfurt', name: 'Frankfurt', rent: 900, food: 260, transport: 49, leisure: 160, avgSalaryIT: 65000, avgSalaryEng: 60000, avgSalaryGeneral: 50000, jobMarket: 'Alto', vibe: 'Finanzas, bancos, muy internacional, compacta', climate: '🌤️ Templado (inviernos suaves, veranos cálidos)', latinCommunity: '🟡 Media (comunidad financiera latina)', anmeldungWait: '1-2 semanas', auslanderWait: '2-3 meses', english: '🟢 Muy común (ciudad financiera internacional)' },
+  { id: 'hamburg', name: 'Hamburgo', rent: 750, food: 240, transport: 49, leisure: 150, avgSalaryIT: 58000, avgSalaryEng: 52000, avgSalaryGeneral: 44000, jobMarket: 'Medio-Alto', vibe: 'Puerto, medios, publicidad, relajada', climate: '🌧️ Lluvioso y ventoso (cerca del mar del Norte)', latinCommunity: '🟡 Media', anmeldungWait: '1-3 semanas', auslanderWait: '2-4 meses', english: '🟡 Común en empresas internacionales' },
+  { id: 'cologne', name: 'Colonia', rent: 700, food: 240, transport: 49, leisure: 140, avgSalaryIT: 55000, avgSalaryEng: 50000, avgSalaryGeneral: 42000, jobMarket: 'Medio', vibe: 'Amigable, carnaval, medios, diversa', climate: '🌤️ Templado (inviernos suaves)', latinCommunity: '🟢 Grande (mucha vida latina, carnaval)', anmeldungWait: '1-2 semanas', auslanderWait: '2-3 meses', english: '🟡 Medio (más alemán que en Berlín)' },
+  { id: 'stuttgart', name: 'Stuttgart', rent: 850, food: 250, transport: 49, leisure: 150, avgSalaryIT: 65000, avgSalaryEng: 62000, avgSalaryGeneral: 48000, jobMarket: 'Alto', vibe: 'Automotriz (Mercedes, Porsche), ingeniería', climate: '🌤️ Templado (valle protegido)', latinCommunity: '🟡 Media (ingenieros latinos en automotriz)', anmeldungWait: '1-2 semanas', auslanderWait: '2-3 meses', english: '🟡 Común en empresas, alemán en la calle' },
+  { id: 'dusseldorf', name: 'Düsseldorf', rent: 750, food: 245, transport: 49, leisure: 150, avgSalaryIT: 58000, avgSalaryEng: 53000, avgSalaryGeneral: 45000, jobMarket: 'Medio-Alto', vibe: 'Moda, publicidad, japonesa community', climate: '🌤️ Templado (similar a Colonia)', latinCommunity: '🟡 Media', anmeldungWait: '1-2 semanas', auslanderWait: '2-3 meses', english: '🟡 Medio' },
+  { id: 'leipzig', name: 'Leipzig', rent: 450, food: 220, transport: 49, leisure: 100, avgSalaryIT: 45000, avgSalaryEng: 42000, avgSalaryGeneral: 36000, jobMarket: 'Medio', vibe: 'Artística, barata, creciendo rápido, "el nuevo Berlín"', climate: '❄️ Frío (inviernos similares a Berlín)', latinCommunity: '🔴 Pequeña (pero creciendo)', anmeldungWait: '1 semana', auslanderWait: '1-2 meses', english: '🔴 Poco común (necesitas alemán)' },
+  { id: 'dresden', name: 'Dresden', rent: 500, food: 220, transport: 49, leisure: 100, avgSalaryIT: 47000, avgSalaryEng: 44000, avgSalaryGeneral: 37000, jobMarket: 'Medio', vibe: 'Tech hub emergente, semiconductores, barata', climate: '❄️ Frío (inviernos con nieve)', latinCommunity: '🔴 Pequeña', anmeldungWait: '1 semana', auslanderWait: '1-2 meses', english: '🔴 Poco (ambiente más alemán)' },
+  { id: 'nuremberg', name: 'Núremberg', rent: 700, food: 240, transport: 49, leisure: 130, avgSalaryIT: 55000, avgSalaryEng: 52000, avgSalaryGeneral: 43000, jobMarket: 'Medio-Alto', vibe: 'Industria, Siemens, medieval, buena calidad de vida', climate: '🌤️ Templado-frío (Baviera norte)', latinCommunity: '🟡 Media (comunidad en crecimiento)', anmeldungWait: '1-2 semanas', auslanderWait: '2-3 meses', english: '🟡 Medio (Siemens contrata en inglés)' },
 ]
 
 const CURRENCY_DATA: Record<string, { symbol: string; rate: number; code: string }> = {
@@ -136,6 +136,21 @@ export default function CompararCiudadesPage() {
             <div className="p-3 text-klar-gray-text">{c1.vibe}</div>
             <div className="p-3 text-klar-gray-text">{c2.vibe}</div>
           </div>
+
+          {/* Extra factors */}
+          {[
+            { label: '🌡️ Clima', v1: c1.climate, v2: c2.climate },
+            { label: '🇨🇴 Comunidad latina', v1: c1.latinCommunity, v2: c2.latinCommunity },
+            { label: '🗣️ Inglés suficiente', v1: c1.english, v2: c2.english },
+            { label: '📋 Espera Anmeldung', v1: c1.anmeldungWait, v2: c2.anmeldungWait },
+            { label: '🏛️ Espera Ausländerbehörde', v1: c1.auslanderWait, v2: c2.auslanderWait },
+          ].map((row, i) => (
+            <div key={i} className="grid grid-cols-3 text-xs border-t border-klar-sand/20">
+              <div className="p-3 text-klar-blue font-medium">{row.label}</div>
+              <div className="p-3 text-klar-gray-text">{row.v1}</div>
+              <div className="p-3 text-klar-gray-text">{row.v2}</div>
+            </div>
+          ))}
         </div>
 
         {/* Verdict */}
