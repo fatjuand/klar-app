@@ -263,6 +263,9 @@ export default function RoadmapPage() {
                             </a>
                           ))}
                         </div>
+                        <p className="text-[10px] text-klar-gray-text mb-3 italic">
+                          Información referencial. Klar no tiene afiliación comercial con estos proveedores ni recibe comisiones. Verifica precios y condiciones directamente en sus sitios oficiales.
+                        </p>
 
                         {/* Country guides */}
                         <div className="space-y-2">
