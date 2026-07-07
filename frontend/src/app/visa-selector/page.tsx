@@ -244,13 +244,16 @@ export default function VisaSelectorPage() {
 
         {/* Options */}
         <div className="space-y-3">
-          {question.options.map((option) => (
+          {question.options.map((option, index) => (
             <button
               key={String(option.value)}
               onClick={() => handleAnswer(option.value)}
-              className="w-full text-left p-4 border border-klar-sand/50 rounded-klar hover:border-klar-orange hover:bg-orange-50 transition-colors"
+              className="w-full text-left p-4 border-2 border-klar-sand/40 rounded-klar hover:border-klar-orange hover:bg-klar-orange/5 transition-all group flex items-center gap-3"
             >
-              {option.label}
+              <span className="w-8 h-8 rounded-full bg-klar-gray-bg border border-klar-sand/50 flex items-center justify-center text-xs font-medium text-klar-blue group-hover:bg-klar-orange group-hover:text-white group-hover:border-klar-orange transition-colors flex-shrink-0">
+                {String.fromCharCode(65 + index)}
+              </span>
+              <span className="text-sm text-klar-blue group-hover:text-klar-blue font-medium">{option.label}</span>
             </button>
           ))}
         </div>
