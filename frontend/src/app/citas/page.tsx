@@ -66,6 +66,17 @@ export default function CitasPage() {
           La comunidad reporta cuando hay citas disponibles. Selecciona tu embajada.
         </p>
 
+        {/* Legal disclaimer */}
+        <div className="bg-critical/5 border border-critical/20 rounded-klar p-4 mb-6">
+          <p className="text-sm font-semibold text-critical mb-2">⚠️ Aviso Legal Importante</p>
+          <ul className="text-xs text-klar-gray-text space-y-1.5">
+            <li>• <strong>Comprar o vender citas de embajada es ILEGAL</strong> tanto en Colombia como en Alemania y puede resultar en sanciones penales y la negación permanente de la visa.</li>
+            <li>• Klar <strong>NO intermedia, vende ni ofrece citas</strong>. Esta sección es solo un tablero informativo donde la comunidad comparte cuándo detectó disponibilidad en los portales OFICIALES.</li>
+            <li>• Las citas solo se agendan en los portales oficiales de la embajada alemana. Nunca pagues a terceros.</li>
+            <li>• Si alguien te contacta ofreciendo citas a cambio de dinero, <strong>reporta inmediatamente</strong> a la embajada.</li>
+          </ul>
+        </div>
+
         {/* Embajada selector */}
         <div className="mb-6">
           <label htmlFor="embajada" className="block text-sm font-medium text-klar-blue mb-2">
