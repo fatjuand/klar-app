@@ -86,8 +86,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ url: session.url })
   } catch (error) {
     console.error('Stripe checkout error:', error)
+    const message = error instanceof Error ? error.message : 'Error desconocido'
     return NextResponse.json(
-      { error: 'Error al crear sesión de pago. Intenta de nuevo.' },
+      { error: `Error al crear sesión de pago: ${message}` },
       { status: 500 }
     )
   }

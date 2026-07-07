@@ -235,7 +235,7 @@ function PlanCard({ plan }: { plan: typeof PLANS[0] }) {
               if (data.url) {
                 window.location.href = data.url
               } else {
-                alert('Error al iniciar el pago. Intenta de nuevo.')
+                alert(data.error || 'Error al iniciar el pago. Intenta de nuevo.')
               }
             } catch {
               alert('Error de conexión. Intenta de nuevo.')
