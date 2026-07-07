@@ -76,6 +76,21 @@ export default function RoadmapPage() {
         {/* Motivation */}
         <MotivationCard context="roadmap" className="mb-6" />
 
+        {/* Legend */}
+        <details className="mb-6 text-xs">
+          <summary className="text-klar-gray-text cursor-pointer hover:text-klar-blue">
+            ℹ️ ¿Qué significan los íconos?
+          </summary>
+          <div className="mt-2 bg-klar-cream/50 border border-klar-sand/30 rounded-klar p-3 space-y-1.5">
+            <p><span className="inline-flex w-5 h-5 rounded-full border-2 border-success bg-success text-white items-center justify-center text-[10px] mr-2">✓</span> <strong>Completado</strong> — ya hiciste este paso</p>
+            <p><span className="inline-flex w-5 h-5 rounded-full border-2 border-gray-300 items-center justify-center text-[10px] mr-2">○</span> <strong>Pendiente</strong> — listo para marcar cuando lo hagas</p>
+            <p><span className="inline-flex w-5 h-5 rounded-full border-2 border-gray-200 bg-gray-50 items-center justify-center text-[10px] mr-2">🔒</span> <strong>Bloqueado</strong> — necesitas completar pasos previos primero</p>
+            <p><span className="text-warning mr-2">⚠️</span> <strong>Alerta importante</strong> — información crítica que no puedes ignorar</p>
+            <p><span className="text-critical mr-2">✗</span> <strong>Error común</strong> — algo que mucha gente hace mal</p>
+            <p><span className="text-success mr-2">•</span> <strong>Consejo</strong> — tip que te ahorra tiempo o dinero</p>
+          </div>
+        </details>
+
         {/* Steps */}
         <div className="space-y-3">
           {steps.map((step) => {

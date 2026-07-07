@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react'
 import Link from 'next/link'
+import AnabinLegend from '@/components/AnabinLegend'
 
 interface ValidationResult {
   success: boolean
@@ -349,6 +350,9 @@ export default function ValidarDiplomaPage() {
         {/* Close photo mode wrapper */}
         </>
         )}
+
+        {/* Legend */}
+        <AnabinLegend className="mt-8 mb-4" />
 
         {/* Disclaimer */}
         <p className="text-xs text-klar-gray-text text-center mt-8">

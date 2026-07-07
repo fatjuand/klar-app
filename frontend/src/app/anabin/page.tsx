@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import AnabinLegend from '@/components/AnabinLegend'
 
 interface UniversityResult {
   name: string
@@ -80,6 +81,9 @@ export default function AnabinPage() {
         <p className="text-xs text-klar-gray-text mb-8">
           Busca por nombre o siglas: &quot;UPB&quot;, &quot;UNAM&quot;, &quot;PUCP&quot;, &quot;UBA&quot;, &quot;Tec de Monterrey&quot;
         </p>
+
+        {/* Legend */}
+        <AnabinLegend className="mb-8" />
 
         {/* Results */}
         {error && (
