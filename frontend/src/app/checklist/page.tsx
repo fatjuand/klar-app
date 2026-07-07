@@ -11,6 +11,7 @@ export default function ChecklistPage() {
   const { checkedItems, toggleItem } = useChecklistProgress()
   const [activeTab, setActiveTab] = useState<'list_a' | 'list_b'>('list_a')
   const [loading, setLoading] = useState(true)
+  const [expandedItemId, setExpandedItemId] = useState<string | null>(null)
 
   useEffect(() => {
     async function loadChecklist() {
@@ -142,6 +143,8 @@ export default function ChecklistPage() {
               item={item}
               isChecked={checkedItems.has(item.id)}
               onToggle={() => toggleItem(item.id)}
+              isExpanded={expandedItemId === item.id}
+              onExpandToggle={() => setExpandedItemId(expandedItemId === item.id ? null : item.id)}
             />
           ))}
         </div>
@@ -217,12 +220,15 @@ function ChecklistItemCard({
   item,
   isChecked,
   onToggle,
+  isExpanded,
+  onExpandToggle,
 }: {
   item: ChecklistItem
   isChecked: boolean
   onToggle: () => void
+  isExpanded: boolean
+  onExpandToggle: () => void
 }) {
-  const [expanded, setExpanded] = useState(false)
 
   return (
     <div
@@ -268,13 +274,13 @@ function ChecklistItemCard({
 
           {/* Expand for validation criteria */}
           <button
-            onClick={() => setExpanded(!expanded)}
+            onClick={() => onExpandToggle()}
             className="text-xs text-klar-orange mt-2 hover:underline"
           >
-            {expanded ? 'Ocultar criterios ▲' : '¿Cómo verifico que está correcto? ▼'}
+            {isExpanded ? 'Ocultar criterios ▲' : '¿Cómo verifico que está correcto? ▼'}
           </button>
 
-          {expanded && item.validation_criteria && (
+          {isExpanded && item.validation_criteria && (
             <div className="mt-3 bg-klar-sand/30 p-3 rounded-lg space-y-3">
               <p className="text-xs font-semibold text-klar-blue mb-2">
                 Tu documento debe cumplir TODOS estos criterios:
