@@ -3,13 +3,21 @@ import Link from 'next/link'
 export default function LandingPage() {
   return (
     <main className="min-h-screen">
-      {/* Hero Section — fresh, clean, mint accents */}
+      {/* Hero Section — with Germany landscape photo */}
       <section className="flex flex-col items-center justify-center min-h-[70vh] md:min-h-[80vh] px-6 text-center relative overflow-hidden">
-        {/* Subtle mint gradient background */}
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-klar-mint/30 to-white -z-10" />
+        {/* Background image — peaceful German landscape (Unsplash, free commercial use) */}
+        <div className="absolute inset-0 -z-10">
+          <img
+            src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=1920&q=80&auto=format"
+            alt="Paisaje alemán — un pueblo junto al río con casas tradicionales"
+            className="w-full h-full object-cover"
+          />
+          {/* Overlay for readability */}
+          <div className="absolute inset-0 bg-gradient-to-b from-white/85 via-white/70 to-white/95" />
+        </div>
         
         <p className="text-sm font-medium text-klar-orange mb-4 tracking-wide uppercase">
-          Para latinos que migran a Alemania
+          Para latinos que van a Alemania
         </p>
         <h1 className="text-4xl md:text-6xl font-bold text-klar-blue mb-4">
           Klar
