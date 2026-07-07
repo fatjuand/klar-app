@@ -1183,3 +1183,52 @@ ac56b7d  feat: avatar + dropdown navbar
 3. El feedback en tiempo real por WhatsApp es extremadamente efectivo
 4. Implementar fixes inmediatamente mientras la tester prueba mantiene el momentum
 5. La novia como tester UX fue la mejor decisión — ojo no-técnico + honestidad brutal
+
+---
+
+### Sesión 10 — Parte 3: Distribución + Fixes Finales (2026-07-07 ~13:00 - ~15:00)
+
+**115. Botón Buscar disabled — fix final (gris neutro)**
+- `bg-klar-sand` (verde menta) se veía como botón activo → cambiado a `bg-gray-200 text-gray-400`
+- Ahora claramente "apagado" en ambas páginas (anabin + validar-diploma)
+
+**116. Stripe dynamic import — fix build de Vercel**
+- Los últimos 5 deploys fallaban porque `new Stripe('')` crasheaba en build time
+- Solución: `await import('stripe')` dinámico + `getStripe()` async
+- El build ya no necesita STRIPE_SECRET_KEY para compilar — solo en runtime
+
+**117. Visa selector — opciones más atractivas**
+- Antes: rectángulos planos con solo texto
+- Ahora: círculos con letras A/B/C/D + hover naranja + bordes más visibles + font-medium
+- Estilo quiz/test profesional
+
+**118. Landing — espacio en blanco reducido**
+- `py-16` → `py-8` entre secciones (Social Proof → Features)
+- Más compacto, menos scroll
+
+**119. Badges de fuentes verificadas en calculadora**
+- Calculadora principal: "Fuentes: Auswärtiges Amt, Numbeo, Glassdoor, Frankfurter API/BCE"
+- Comparar ciudades: "Fuentes: Numbeo, Glassdoor/StepStone, Destatis, Bundesagentur für Arbeit"
+
+**120. Alerta hitos → tareas (lenguaje claro + link)**
+- "Tienes 3 hitos vencidos" → "Tienes 3 tareas atrasadas: [nombres]. Revisa tu hoja de ruta"
+- Link "→ Ir a mi hoja de ruta" debajo de cada alerta warning
+
+**DISTRIBUCIÓN — Primer día real:**
+- ✅ Mensaje enviado a compañera de curso de alemán (20 años, trabaja, quiere migrar)
+- ✅ Mensaje enviado a Oz (colega ABAP) para que su hija pruebe
+- ✅ **Primer referenciado orgánico** — alguien compartió en grupo "LFRM 2003 - Seniors Club de Hombres" con mensaje "para quien quiera saber si aplica a camello en alemania"
+- ✅ Imagen OG funciona perfectamente en WhatsApp
+- ✅ Primera pregunta de mercado recibida: "¿aplica para grupo familiar?" (Camilo Aguirre) → demanda confirmada
+
+**Feature request validado por el mercado (día 1):**
+- **Plan Familiar / Reagrupación** — guiar al usuario principal + dependientes (pareja, hijos)
+- Modelo: Plan Familiar €39.99/mes (vs individual €24.99)
+- Prioridad: Fase 2 (después de validar con 50+ usuarios individuales)
+
+**Estado builds en Vercel:**
+- 5 deploys en Error (Stripe build crash) → Fix con dynamic import pusheado
+- Último deploy exitoso: `7a136fc` — versión live actual
+- Pendiente confirmar que el fix de dynamic import pasa el build
+
+**Total commits sesión 10 (todas las partes): ~28 commits**
