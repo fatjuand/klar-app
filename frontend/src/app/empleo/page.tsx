@@ -21,7 +21,7 @@ const PLATFORM_URLS: Record<string, string> = {
   'Jobware': 'https://www.jobware.de',
   'Arbeitsagentur': 'https://www.arbeitsagentur.de/jobsuche/',
   'Dribbble Jobs': 'https://dribbble.com/jobs?location=Germany',
-  'The Dots': 'https://the-dots.com/jobs',
+  'Behance Jobs': 'https://www.behance.net/joblist?country=DE',
   'Academics.de': 'https://www.academics.de/jobs',
   'Euraxess': 'https://euraxess.ec.europa.eu/jobs/search/country/germany',
   'ResearchGate Jobs': 'https://www.researchgate.net/jobs',
@@ -130,7 +130,7 @@ const SECTORS = [
     demandColor: 'text-info',
     languages: 'Inglés para startups, Alemán para agencias',
     salary: '€40.000 — €65.000',
-    platforms: ['LinkedIn', 'Dribbble Jobs', 'Berlin Startup Jobs', 'The Dots'],
+    platforms: ['LinkedIn', 'Dribbble Jobs', 'Berlin Startup Jobs', 'Behance Jobs'],
     tips: [
       'Berlín es el hub creativo — startups contratan en inglés',
       'Portfolio > título para la mayoría de posiciones',
