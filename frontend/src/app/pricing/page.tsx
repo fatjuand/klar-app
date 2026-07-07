@@ -63,6 +63,7 @@ const PLANS = [
       { text: 'Todo lo del plan Explorador — para siempre', included: true },
       { text: 'Comparador "lo que pide la embajada vs lo que tienes"', included: true },
       { text: 'Guía de documentos con ejemplos visuales reales', included: true },
+      { text: 'Guía de reagrupación familiar (traer pareja/hijos)', included: true },
       { text: 'Validador de documentos v2.0 (pasaporte, seguro, contratos)', included: true },
       { text: 'Acceso de por vida (sin suscripción, sin renovación)', included: true },
       { text: 'Todas las actualizaciones futuras incluidas', included: true },

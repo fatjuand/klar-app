@@ -434,6 +434,7 @@ function ResultView({ result, onRestart }: { result: VisaEvaluationResponse; onR
          answers.find(a => a.question_id === 'family_situation')!.answer !== 'solo' && (
           <div className="mt-6 bg-info/5 border border-info/20 rounded-klar p-5">
             <h3 className="text-sm font-semibold text-klar-blue mb-3">👨‍👩‍👧 Migrar con familia — Lo que necesitas saber</h3>
+            <div className="inline-block bg-klar-orange/10 text-klar-orange text-[10px] font-medium px-2 py-0.5 rounded-full mb-3">🚧 Plan Familiar completo — próximamente</div>
 
             {answers.find(a => a.question_id === 'family_situation')!.answer === 'later' ? (
               <div className="space-y-2 text-sm text-klar-gray-text">

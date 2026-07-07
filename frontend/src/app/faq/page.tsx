@@ -246,6 +246,9 @@ export default function FaqPage() {
               🎯 Descubrir mi visa ideal
             </Link>
           </div>
+          <div className="mt-4 pt-3 border-t border-klar-sand/30">
+            <p className="text-[11px] text-klar-mint-strong font-medium">🚧 Próximamente: Plan Familiar completo — roadmap paralelo para reagrupación, calculadora familiar, y checklist por dependiente.</p>
+          </div>
         </div>
 
         <ExploreMore currentPage="/faq" className="mt-8" />
