@@ -36,7 +36,7 @@ export async function GET(request: NextRequest) {
       description: 'Confirmar en Anabin que tu universidad tiene status H+',
       days_before: 90,
       is_critical: true,
-      tip: 'Si necesitas evaluación por KMK, puede tomar 2-4 semanas adicionales',
+      tip: 'Si necesitas evaluación por la KMK (= Conferencia de Ministros de Educación), puede tomar 2-4 semanas adicionales',
     },
     {
       id: 'idioma',
