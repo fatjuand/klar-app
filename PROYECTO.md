@@ -543,16 +543,120 @@ cd44b71 feat: timeline with personalized countdown, milestones, and proactive al
 - OPENAI_API_KEY: configurada en Vercel, pendiente validar que el trim resuelva
 
 **Pendientes inmediatos:**
-- [ ] Confirmar que el validador de diploma funciona (después del último deploy)
-- [ ] Si no funciona: borrar y re-crear la variable OPENAI_API_KEY en Vercel sin whitespace
-- [ ] Limpiar archivos temporales (do_commit.bat, push.bat)
-- [ ] Railway: decidir si abandonar o revisar dashboard
+- [x] ~~Confirmar que el validador de diploma funciona~~ ✅
+- [x] ~~Si no funciona: borrar y re-crear la variable OPENAI_API_KEY en Vercel~~ ✅ (estaba vacía)
+- [x] ~~Limpiar archivos temporales~~ ✅
+- [x] ~~Railway: decidir si abandonar o revisar dashboard~~ ✅ (auto-deploy desactivado)
 
 **Pendientes generales (heredados):**
-- [ ] Auth: arreglar (borrar usuario viejo, crear nuevo)
+- [x] ~~Auth: arreglar~~ ✅ (Supabase confirm email off + usuario nuevo)
 - [ ] Google OAuth (requiere tarjeta en Google Cloud)
 - [ ] Notificaciones push
 - [ ] Stripe para monetizar
-- [ ] Revisar todos los textos para eliminar inglés residual
-- [ ] Aplicar paleta cálida a todas las páginas internas
-- [ ] Documento de arquitectura para aprendizaje de Juan David
+- [x] ~~Revisar todos los textos para eliminar inglés residual~~ ✅
+- [x] ~~Aplicar paleta cálida a todas las páginas internas~~ ✅ (cambiada a verde menta)
+- [x] ~~Documento de arquitectura para aprendizaje de Juan David~~ ✅
+
+---
+
+### Sesión 7 (2026-07-06 ~14:00 - ~18:00)
+**Objetivo:** Resolver issues anabin/diploma + prioridades alta/media/baja + pricing + calculadora + plan de negocio
+
+**33. Fix validador de diploma (OPENAI_API_KEY)**
+- Problema: variable existía en Vercel pero valor estaba VACÍO
+- Diagnóstico: agregado campo `debug` temporal al response para ver estado de env var
+- Fix: re-crear la key en OpenAI → pegarla correctamente en Vercel → redeploy
+- Resultado: validador funciona con diploma Y acta de grado (TdeA → H+ ✅)
+
+**34. Buscador Anabin migrado a Vercel**
+- Creado `/api/anabin/search` y `/api/anabin/countries` como API routes de Next.js
+- Ya no depende de Railway — búsqueda instantánea desde datos locales
+- Manejo de errores visible al usuario (antes solo console.error)
+
+**35. Prioridad alta completada**
+- ✅ Auth reparado (Supabase confirm email desactivado + usuario viejo borrado)
+- ✅ Railway auto-deploy desactivado (no más emails de build failed)
+- ✅ Archivos basura eliminados del repo
+
+**36. Paleta verde menta**
+- Reemplazada paleta cálida (cream/sand) por verde menta fresco
+- Tailwind config: cream→blanco, gray-bg→menta ultra suave, sand→menta medio
+- Nuevos tokens: `mint`, `mint-strong`
+- Todas las páginas se benefician automáticamente vía variables Tailwind
+
+**37. Carga instantánea (offline mode automático)**
+- Problema: skeletons duraban ~6s porque intentaba llamar a Railway muerto
+- Fix: auto-detecta que Railway URL está muerta → OFFLINE_MODE=true automático
+- Resultado: páginas cargan instantáneo con datos de fallback
+
+**38. Inglés residual eliminado**
+- 13 archivos actualizados
+- Roadmap→Hoja de ruta, Checklist→Lista de documentos, Tips→Consejos
+- Timeline→Cronograma, Opportunity Card→Tarjeta de Oportunidad, Explorer→Explorador
+
+**39. Anabin expandido (+42 universidades)**
+- Chile: 12 universidades
+- Argentina: 15 universidades
+- Brasil: 15 universidades
+- Total: 93 universidades en 6 países (antes: 51 en 3 países)
+
+**40. Documento de arquitectura**
+- `ARQUITECTURA_KLAR.md` — stack, carpetas, flujos, conceptos, deploy, costos
+
+**41. Tareas CEO documentadas**
+- `TAREAS_CEO.md` — dominio, marca, legal, Stripe, Google OAuth, métricas
+
+**42. Botón compartir resultado + SEO**
+- Botón "📤 Compartir mi resultado" en selector de visa (WhatsApp/nativo)
+- `robots.txt` + Open Graph mejorado para previews en chats
+
+**43. Tip validador en selector de visa**
+- Pregunta 1 muestra tip: "¿No sabes si tu universidad está reconocida? Valida tu título →"
+
+**44. Costos actualizados**
+- Cuenta bloqueada base: €5,952 (6 meses) en vez de €11,904 (12 meses)
+- Costo estimado en visa selector: "desde €9,000"
+- Plan financiero actualizado con tips de experiencia real
+
+**45. Calculadora de gastos**
+- Nueva página `/calculadora`
+- 5 tipos de visa: Chancenkarte, Blue Card, Trabajo, Estudio, Freelance
+- 30 ciudades alemanas con costo de alojamiento
+- 20 países de origen con costo de vuelo
+- Montos editables por el usuario
+- Fuentes verificables con link + fecha de verificación
+- Conversión a moneda local (COP, MXN, PEN, ARS, BRL, etc.)
+- Botón compartir presupuesto
+
+**46. Empleo expandido (6 → 12 sectores)**
+- Nuevos: Educación, Logística, Gastronomía, Ciencias, Arquitectura, Derecho, Agricultura, Ventas
+- Referencias cruzadas al final: calculadora, anabin, visa selector, hoja de ruta
+
+**47. Pricing reestructurado**
+- Gratis: limitado (1 evaluación, FAQ parcial, calculadora básica)
+- Explorador €9.99/mes: todo sin límites (calculadora multi-visa, validador IA, Anabin completo)
+- Premium €29.99 único: todo de por vida + comparador + documentos v2.0
+
+**48. Dominio comprado**
+- soyklar.com — Porkbun, $11.08/año
+- Nameservers apuntados a Vercel (ns1.vercel-dns.com, ns2.vercel-dns.com)
+- Propagación DNS en proceso (~1-24h)
+
+**49. Plan de ejecución 5 años**
+- `PLAN_EJECUCION.md` — 5 fases con acciones, métricas, inversión
+- Programa de aliados (asesores) diseñado
+- Proyección financiera: conservador €376K / optimista €1.4M en 5 años
+
+**Estado al cierre sesión 7:**
+- **16 páginas en producción** (nueva: /calculadora)
+- **App 100% en español**, paleta verde menta, carga instantánea
+- **Dominio:** soyklar.com (propagando DNS)
+- **Auth:** ✅ funcionando
+- **Pricing:** reestructurado con valor real
+- **Producto:** LISTO para testers reales
+
+**Próximo paso:**
+1. Esperar propagación DNS de soyklar.com
+2. Mandar app a 3-5 testers (novia + colegas + alguien que quiera migrar)
+3. Preguntarles: "¿Pagarías €10/mes?"
+4. Si sí → implementar Stripe en la próxima sesión
