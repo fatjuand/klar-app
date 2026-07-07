@@ -144,6 +144,11 @@ export default function TimelinePage() {
                       <span className="mr-2">{alert.icon}</span>
                       {alert.message}
                     </p>
+                    {alert.type === 'warning' && (
+                      <Link href="/roadmap" className="text-xs text-klar-orange font-medium hover:underline mt-2 inline-block">
+                        → Ir a mi hoja de ruta
+                      </Link>
+                    )}
                   </div>
                 ))}
               </div>
@@ -158,7 +163,7 @@ export default function TimelinePage() {
 
             {/* Milestones */}
             <h2 className="text-lg font-semibold text-klar-blue mb-4">
-              Hitos antes de tu cita
+              Tareas antes de tu cita
             </h2>
             <div className="space-y-3">
               {timeline.milestones.map((milestone) => (

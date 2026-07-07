@@ -121,7 +121,8 @@ export async function GET(request: NextRequest) {
 
   const overdueMilestones = milestones.filter(m => m.is_overdue)
   if (overdueMilestones.length > 0 && daysRemaining > 0) {
-    alerts.push({ type: 'warning', icon: '📋', message: `Tienes ${overdueMilestones.length} hito${overdueMilestones.length > 1 ? 's' : ''} vencido${overdueMilestones.length > 1 ? 's' : ''}. Revísalos lo antes posible.` })
+    const overdueNames = overdueMilestones.map(m => m.task).join(', ')
+    alerts.push({ type: 'warning', icon: '📋', message: `Tienes ${overdueMilestones.length} tarea${overdueMilestones.length > 1 ? 's' : ''} atrasada${overdueMilestones.length > 1 ? 's' : ''}: ${overdueNames}. Revisa tu hoja de ruta para completarla${overdueMilestones.length > 1 ? 's' : ''}.` })
   }
 
   if (daysRemaining > 30 && daysRemaining <= 60) {
