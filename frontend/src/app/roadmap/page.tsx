@@ -5,6 +5,7 @@ import { getRoadmapSteps, type Step } from '@/services/api'
 import { useRoadmapProgress } from '@/hooks/useProgress'
 import { SkeletonRoadmap } from '@/components/Skeleton'
 import MotivationCard from '@/components/MotivationCard'
+import ExploreMore from '@/components/ExploreMore'
 import Link from 'next/link'
 
 export default function RoadmapPage() {
@@ -577,6 +578,11 @@ export default function RoadmapPage() {
               </Link>
             </div>
           </div>
+        )}
+
+        {/* Always show explore more at the bottom */}
+        {progress < 100 && (
+          <ExploreMore currentPage="/roadmap" className="mt-8" />
         )}
       </div>
     </main>
