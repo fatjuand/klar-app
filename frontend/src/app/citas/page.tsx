@@ -70,10 +70,11 @@ export default function CitasPage() {
         <div className="bg-critical/5 border border-critical/20 rounded-klar p-4 mb-6">
           <p className="text-sm font-semibold text-critical mb-2">⚠️ Aviso Legal Importante</p>
           <ul className="text-xs text-klar-gray-text space-y-1.5">
-            <li>• <strong>Comprar o vender citas de embajada es ILEGAL</strong> tanto en Colombia como en Alemania y puede resultar en sanciones penales y la negación permanente de la visa.</li>
-            <li>• Klar <strong>NO intermedia, vende ni ofrece citas</strong>. Esta sección es solo un tablero informativo donde la comunidad comparte cuándo detectó disponibilidad en los portales OFICIALES.</li>
-            <li>• Las citas solo se agendan en los portales oficiales de la embajada alemana. Nunca pagues a terceros.</li>
-            <li>• Si alguien te contacta ofreciendo citas a cambio de dinero, <strong>reporta inmediatamente</strong> a la embajada.</li>
+            <li>• <strong>Comprar o vender citas de embajada es ILEGAL.</strong> Constituye un delito en todos los países donde opera la embajada alemana y puede resultar en sanciones penales, multas y la negación permanente de tu visa.</li>
+            <li>• Klar <strong>NO intermedia, vende, ofrece ni garantiza citas</strong>. Esta sección es únicamente un tablero informativo donde la comunidad comparte cuándo detectó disponibilidad en los portales OFICIALES de las embajadas.</li>
+            <li>• Las citas solo se agendan directamente en los portales oficiales de la embajada alemana correspondiente. <strong>Nunca pagues a terceros por una cita.</strong></li>
+            <li>• Si alguien te contacta por esta plataforma o cualquier otro medio ofreciendo citas a cambio de dinero, <strong>repórtalo inmediatamente</strong> a la embajada y a las autoridades locales de tu país.</li>
+            <li>• Klar se reserva el derecho de eliminar cualquier contenido que promueva, sugiera o facilite la venta ilegal de citas.</li>
           </ul>
         </div>
 
