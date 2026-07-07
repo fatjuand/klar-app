@@ -143,6 +143,17 @@ const QUESTIONS = [
       { value: false, label: 'No' },
     ],
   },
+  {
+    id: 'family_situation',
+    text: '¿Viajas solo o con familia?',
+    description: 'Esto nos ayuda a darte información específica sobre tu situación.',
+    options: [
+      { value: 'solo', label: 'Viajo solo/a' },
+      { value: 'partner', label: 'Con mi pareja (sin hijos)' },
+      { value: 'family', label: 'Con pareja e hijos' },
+      { value: 'later', label: 'Solo yo primero, familia después' },
+    ],
+  },
 ]
 
 export default function VisaSelectorPage() {
@@ -417,6 +428,46 @@ function ResultView({ result, onRestart }: { result: VisaEvaluationResponse; onR
             📤 Compartir mi resultado
           </button>
         </div>
+
+        {/* Family info section */}
+        {answers.find(a => a.question_id === 'family_situation') &&
+         answers.find(a => a.question_id === 'family_situation')!.answer !== 'solo' && (
+          <div className="mt-6 bg-info/5 border border-info/20 rounded-klar p-5">
+            <h3 className="text-sm font-semibold text-klar-blue mb-3">👨‍👩‍👧 Migrar con familia — Lo que necesitas saber</h3>
+
+            {answers.find(a => a.question_id === 'family_situation')!.answer === 'later' ? (
+              <div className="space-y-2 text-sm text-klar-gray-text">
+                <p><strong>Reagrupación familiar (Familiennachzug):</strong> Primero migras tú, consigues empleo, y después solicitas que tu familia se una.</p>
+                <p className="font-medium text-klar-blue">Requisitos para traer a tu familia:</p>
+                <ul className="space-y-1 text-xs">
+                  <li>• Permiso de residencia válido (no Chancenkarte — necesitas visa de trabajo)</li>
+                  <li>• Vivienda adecuada (m² mínimos según tamaño de familia)</li>
+                  <li>• Ingresos suficientes sin ayuda del estado</li>
+                  <li>• Seguro médico que cubra a los dependientes</li>
+                  <li>• Tu cónyuge necesita certificado de alemán A1</li>
+                  <li>• Acta de matrimonio apostillada + traducción jurada</li>
+                </ul>
+                <p className="text-xs text-klar-mint-strong font-medium mt-2">💡 Tiempo estimado: 3-6 meses después de tener empleo estable en Alemania.</p>
+              </div>
+            ) : (
+              <div className="space-y-2 text-sm text-klar-gray-text">
+                <p><strong>Importante:</strong> Con la Chancenkarte NO puedes llevar familia directamente. Tu pareja necesita su propia visa o esperar a la reagrupación.</p>
+                <p className="font-medium text-klar-blue">Opciones para tu pareja:</p>
+                <ul className="space-y-1 text-xs">
+                  <li>• Aplicar a su propia Chancenkarte (si tiene 6+ puntos)</li>
+                  <li>• Visa de estudiante (si quiere estudiar en Alemania)</li>
+                  <li>• Reagrupación familiar (cuando tú tengas empleo + visa de trabajo)</li>
+                </ul>
+                {answers.find(a => a.question_id === 'family_situation')!.answer === 'family' && (
+                  <div className="mt-2 bg-warning/5 border border-warning/20 rounded-lg p-3">
+                    <p className="text-xs text-warning font-medium">⚠️ Con hijos: la reagrupación es más rápida pero necesitas demostrar vivienda adecuada + ingresos + seguro familiar. Planifica 6-9 meses adicionales.</p>
+                  </div>
+                )}
+                <p className="text-xs text-klar-mint-strong font-medium mt-2">💡 Recomendación: Empieza tú solo con Chancenkarte → consigue empleo → solicita reagrupación. Es la ruta más segura.</p>
+              </div>
+            )}
+          </div>
+        )}
       </div>
     </main>
   )

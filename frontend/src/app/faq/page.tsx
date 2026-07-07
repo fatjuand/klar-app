@@ -29,8 +29,8 @@ const STAGES = [
 // Map FAQ IDs to stages
 const STAGE_FAQS: Record<string, string[]> = {
   starting: ['faq_025', 'faq_026', 'faq_037', 'faq_005', 'faq_010', 'faq_027', 'faq_040', 'faq_033', 'faq_028'],
-  preparing: ['faq_006', 'faq_031', 'faq_032', 'faq_001', 'faq_004', 'faq_007', 'faq_017', 'faq_038'],
-  waiting: ['faq_003', 'faq_002', 'faq_029', 'faq_030', 'faq_014', 'faq_015'],
+  preparing: ['faq_006', 'faq_031', 'faq_032', 'faq_001', 'faq_004', 'faq_007', 'faq_017', 'faq_038', 'faq_041'],
+  waiting: ['faq_003', 'faq_002', 'faq_029', 'faq_030', 'faq_014', 'faq_015', 'faq_042'],
   arrived: ['faq_008', 'faq_034', 'faq_035', 'faq_036', 'faq_009', 'faq_013', 'faq_039'],
 }
 

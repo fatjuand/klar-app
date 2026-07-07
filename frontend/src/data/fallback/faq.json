@@ -1,5 +1,5 @@
 {
-  "total": 40,
+  "total": 42,
   "faqs": [
     {
       "id": "faq_001",
@@ -320,6 +320,22 @@
       "category": "vida_diaria",
       "tips": ["No idealices: el primer año es difícil (soledad, clima, idioma, burocracia)", "El sacrificio vale si tienes un plan claro y estás dispuesto a adaptarte", "Habla con latinos que ya están allá — sus experiencias son la mejor brújula", "No tienes que quedarte para siempre — mucha gente va 2-3 años y vuelve con experiencia internacional"],
       "common_error": "Pensar que Alemania es la solución mágica a todos tus problemas. Es un intercambio: ganas unas cosas, pierdes otras."
+    },
+    {
+      "id": "faq_041",
+      "question": "¿Cómo funciona la reagrupación familiar?",
+      "answer": "Primero migras tú con tu visa (Chancenkarte, Blue Card, o trabajo). Una vez tengas empleo estable y visa de trabajo, solicitas reagrupación familiar (Familiennachzug). Tu familia recibe visa para unirse a ti en Alemania.",
+      "category": "pareja",
+      "tips": ["Requisitos: vivienda adecuada + ingresos suficientes + seguro familiar", "Tu cónyuge necesita certificado de alemán A1 ANTES de venir", "Para hijos menores de 16: no necesitan demostrar idioma", "Tiempo del proceso: 3-6 meses desde la solicitud", "Puedes empezar el trámite desde que tengas el contrato de trabajo firmado"],
+      "common_error": "Intentar traer a la familia con Chancenkarte. La reagrupación requiere visa de TRABAJO, no de búsqueda."
+    },
+    {
+      "id": "faq_042",
+      "question": "¿Cuánto cuesta migrar con familia vs solo?",
+      "answer": "Costos adicionales por familiar: cuenta bloqueada (€5.952 por 6 meses adicionales por persona dependiente — no siempre requerida para reagrupación), seguro médico familiar (~€200-400/mes), vivienda más grande (€200-500 más de renta). Presupuesto realista: +€800-1.200/mes por persona adicional.",
+      "category": "finanzas",
+      "tips": ["La cuenta bloqueada es solo para el solicitante principal en muchos casos", "El seguro médico familiar es más barato que individual × cada uno", "Busca ciudades medianas — la renta familiar en Múnich es prohibitiva", "Kindergeld (= asignación familiar del gobierno): ~€250/mes por hijo — ayuda significativa"],
+      "common_error": "No calcular que necesitas vivienda más grande ANTES de solicitar reagrupación. El espacio mínimo es requisito."
     }
   ]
 }
