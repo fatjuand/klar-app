@@ -126,6 +126,8 @@ export default function CalculadoraPage() {
   const [hasInsurance, setHasInsurance] = useState(false)
   const [customFlight, setCustomFlight] = useState<number>(900)
   const [customRate, setCustomRate] = useState<number>(1.1)
+  const [customMonthly, setCustomMonthly] = useState<Record<string, number>>({})
+  const [editingMonthlyId, setEditingMonthlyId] = useState<string | null>(null)
   const [result, setResult] = useState<CalcItem[] | null>(null)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [grossSalary, setGrossSalary] = useState<number>(0)
@@ -612,27 +614,64 @@ export default function CalculadoraPage() {
                 {(() => {
                   const selectedCity = CITIES.find(c => c.id === city)!
                   const rent = selectedCity.rent
-                  const monthlyItems = [
-                    { label: '🏠 Alquiler (habitación o WG)', amount: rent, note: `Varía por barrio. WG = piso compartido (Wohngemeinschaft). Si prefieres vivir solo, suma 30-50% más (~€${Math.round(rent * 1.4)}).` },
-                    { label: '🔌 Servicios (luz, agua, internet, calefacción)', amount: Math.round(rent * 0.2), note: `A veces incluido en el alquiler (Warmmiete = alquiler "caliente" con servicios). Si no está incluido (Kaltmiete = alquiler "frío"), suma ~€${Math.round(rent * 0.2)}. Pregunta SIEMPRE si es Warm o Kalt.` },
-                    { label: '🛒 Comida y supermercado', amount: 250, note: 'Aldi y Lidl son los más baratos (€150-200/mes si cocinas siempre). Rewe y Edeka son más caros. Si compras orgánico o comes fuera seguido: €300-400.' },
-                    { label: '🚇 Transporte (Deutschlandticket)', amount: 49, note: 'Transporte público ilimitado en TODA Alemania por €49/mes. Si solo necesitas tu ciudad, puede haber tickets locales más baratos (~€30-40). Si usas bicicleta: €0.' },
-                    { label: '🏥 Seguro médico público', amount: grossSalary > 0 ? 0 : 110, note: grossSalary > 0 ? 'Ya incluido en los descuentos de tu salario (~€300-400, tu empleador paga la mitad).' : 'Si estás buscando trabajo sin empleo. Con empleo se descuenta del salario automáticamente. Seguro privado puede ser más barato si eres joven y sano (~€80-150).' },
-                    { label: '📱 Celular (SIM prepago)', amount: 15, note: 'Aldi Talk (€8/mes, 3GB), Lidl Connect, O2. Si necesitas más datos: €15-25/mes. No necesitas contrato — prepago funciona perfecto.' },
-                    { label: '🍕 Ocio y restaurantes', amount: 150, note: 'Promedio conservador. Una comida afuera: €12-25. Cerveza en bar: €4-6. Cine: €12. Si sales seguido, sube a €200-300. Si eres austero y cocinas siempre: €50-80.' },
-                    { label: '🧴 Productos personales y hogar', amount: 50, note: 'dm y Rossmann son las droguerías baratas. Productos de limpieza, shampoo, papel, etc. Si eres minimalista: €30. Si te gusta cuidarte: €70-100.' },
-                    { label: '📺 Rundfunkbeitrag (impuesto de TV/radio)', amount: 18, note: 'Obligatorio por ley para toda persona con domicilio en Alemania. Se paga aunque no tengas TV ni radio. No hay forma de evitarlo. Son exactamente €18.36/mes.' },
+                  const defaultMonthlyItems = [
+                    { id: 'rent', label: '🏠 Alquiler (habitación o WG)', defaultAmount: rent, note: `Varía por barrio. WG = piso compartido (Wohngemeinschaft). Si prefieres vivir solo, suma 30-50% más (~€${Math.round(rent * 1.4)}).` },
+                    { id: 'utilities', label: '🔌 Servicios (luz, agua, internet, calefacción)', defaultAmount: Math.round(rent * 0.2), note: `A veces incluido en el alquiler (Warmmiete = alquiler "caliente" con servicios). Si no está incluido (Kaltmiete = alquiler "frío"), suma ~€${Math.round(rent * 0.2)}. Pregunta SIEMPRE si es Warm o Kalt.` },
+                    { id: 'food', label: '🛒 Comida y supermercado', defaultAmount: 250, note: 'Aldi y Lidl son los más baratos (€150-200/mes si cocinas siempre). Rewe y Edeka son más caros. Si compras orgánico o comes fuera seguido: €300-400.' },
+                    { id: 'transport', label: '🚇 Transporte (Deutschlandticket)', defaultAmount: 49, note: 'Transporte público ilimitado en TODA Alemania por €49/mes. Si solo necesitas tu ciudad, puede haber tickets locales más baratos (~€30-40). Si usas bicicleta: €0.' },
+                    { id: 'health', label: '🏥 Seguro médico público', defaultAmount: grossSalary > 0 ? 0 : 110, note: grossSalary > 0 ? 'Ya incluido en los descuentos de tu salario (~€300-400, tu empleador paga la mitad).' : 'Si estás buscando trabajo sin empleo. Con empleo se descuenta del salario automáticamente. Seguro privado puede ser más barato si eres joven y sano (~€80-150).' },
+                    { id: 'phone', label: '📱 Celular (SIM prepago)', defaultAmount: 15, note: 'Aldi Talk (€8/mes, 3GB), Lidl Connect, O2. Si necesitas más datos: €15-25/mes. No necesitas contrato — prepago funciona perfecto.' },
+                    { id: 'leisure', label: '🍕 Ocio y restaurantes', defaultAmount: 150, note: 'Promedio conservador. Una comida afuera: €12-25. Cerveza en bar: €4-6. Cine: €12. Si sales seguido, sube a €200-300. Si eres austero y cocinas siempre: €50-80.' },
+                    { id: 'personal', label: '🧴 Productos personales y hogar', defaultAmount: 50, note: 'dm y Rossmann son las droguerías baratas. Productos de limpieza, shampoo, papel, etc. Si eres minimalista: €30. Si te gusta cuidarte: €70-100.' },
+                    { id: 'tv_tax', label: '📺 Rundfunkbeitrag (impuesto de TV/radio)', defaultAmount: 18, note: 'Obligatorio por ley para toda persona con domicilio en Alemania. Se paga aunque no tengas TV ni radio. No hay forma de evitarlo. Son exactamente €18.36/mes.' },
                   ]
+
+                  // Use custom amounts if user has edited them, otherwise defaults
+                  const monthlyItems = defaultMonthlyItems.map(item => ({
+                    ...item,
+                    amount: customMonthly[item.id] ?? item.defaultAmount,
+                  }))
+
                   const monthlyTotal = monthlyItems.reduce((sum, i) => sum + i.amount, 0)
                   return (
                     <>
-                      {monthlyItems.map((item, i) => (
-                        <div key={i} className="flex items-start justify-between gap-2">
+                      <p className="text-[11px] text-klar-orange font-medium mb-2">✏️ Toca cualquier monto para ajustarlo a tu realidad</p>
+                      {monthlyItems.map((item) => (
+                        <div key={item.id} className="flex items-start justify-between gap-2">
                           <div className="flex-1">
                             <p className="text-sm text-klar-blue">{item.label}</p>
                             <p className="text-[11px] text-klar-gray-text">{item.note}</p>
                           </div>
-                          <p className="text-sm font-medium text-klar-blue flex-shrink-0">€{item.amount}</p>
+                          <div className="flex-shrink-0 text-right">
+                            {editingMonthlyId === item.id ? (
+                              <input
+                                type="number"
+                                defaultValue={item.amount}
+                                autoFocus
+                                onBlur={(e) => {
+                                  const val = Number(e.target.value)
+                                  setCustomMonthly(prev => ({ ...prev, [item.id]: val >= 0 ? val : item.defaultAmount }))
+                                  setEditingMonthlyId(null)
+                                }}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter') {
+                                    const val = Number((e.target as HTMLInputElement).value)
+                                    setCustomMonthly(prev => ({ ...prev, [item.id]: val >= 0 ? val : item.defaultAmount }))
+                                    setEditingMonthlyId(null)
+                                  }
+                                }}
+                                className="w-20 text-right text-sm font-bold border border-klar-orange rounded px-2 py-1 focus:outline-none"
+                              />
+                            ) : (
+                              <button
+                                onClick={() => setEditingMonthlyId(item.id)}
+                                className="text-sm font-medium text-klar-blue hover:text-klar-orange cursor-pointer"
+                                title="Click para editar"
+                              >
+                                €{item.amount} <span className="text-[10px] text-klar-gray-text">✏️</span>
+                              </button>
+                            )}
+                          </div>
                         </div>
                       ))}
                       <div className="border-t border-klar-sand/50 pt-3 flex justify-between">
