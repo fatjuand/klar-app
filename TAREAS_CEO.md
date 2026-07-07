@@ -12,12 +12,13 @@
 | **Idioma** | 100% español |
 | **Carga** | Instantánea (offline mode) |
 | **Auth** | ✅ Funcionando (email + password) |
-| **Dominio** | ✅ soyklar.com (propagando DNS) |
+| **Dominio** | ✅ soyklar.com (live, SSL activo) |
 | **Costo mensual** | $0 (excepto centavos por OpenAI) |
 | **Deploy** | Automático (push = live en 2 min) |
 
 ### URLs
-- **Producción:** https://www.soyklar.com (propagando) / https://klar-app-tawny.vercel.app (activo)
+- **Producción:** https://www.soyklar.com ✅ (live, SSL activo)
+- **Alternativa:** https://klar-app-tawny.vercel.app (siempre funciona)
 - **Repo:** github.com/fatjuand/klar-app (privado)
 - **Auth:** Supabase (nbiamddgjbyqufganotn.supabase.co)
 - **Analytics:** Vercel Dashboard
@@ -60,13 +61,14 @@ Estas son tareas administrativas, legales y de negocio que NO se resuelven con c
 
 ## 🔴 Urgentes (hacer antes de lanzar públicamente)
 
-### 1. ~~Comprar dominio~~
+### 1. ~~Comprar dominio + DNS~~
 - **Estado:** ✅ COMPLETADO
 - **Dominio:** soyklar.com
-- **Registrador:** Porkbun
-- **Precio:** $11.08 USD/año
-- **DNS:** Apuntando a Vercel (ns1.vercel-dns.com, ns2.vercel-dns.com)
-- **Propagación:** En proceso (~1-48h)
+- **Registrador:** Porkbun (https://porkbun.com/account/domainsSpeedy)
+- **Precio:** $11.08 USD/año (expira 2027-07-06)
+- **DNS:** A record → 76.76.21.21 + CNAME www → cname.vercel-dns.com
+- **SSL:** ✅ Generado por Vercel automáticamente
+- **URL live:** https://www.soyklar.com ✅
 
 ### 2. Registrar marca "Klar" en Colombia (SIC)
 - **Qué:** Solicitar registro de marca mixta (nombre + logo cuando lo tengas) en la Superintendencia de Industria y Comercio
@@ -153,10 +155,11 @@ Estas son tareas administrativas, legales y de negocio que NO se resuelven con c
 
 > **El producto está LISTO. La prioridad #1 ahora es DISTRIBUCIÓN:**
 > 1. ✅ App funcional (15 páginas, auth, diploma IA)
-> 2. ✅ Dominio comprado (soyklar.com)
-> 3. ⬜ Compartir en 2-3 grupos de WhatsApp ← **SIGUIENTE PASO**
-> 4. ⬜ Medir si la gente lo usa (Vercel Analytics)
-> 5. ⬜ Si hay tracción → implementar Stripe
+> 2. ✅ Dominio live (https://www.soyklar.com)
+> 3. ✅ Stripe test funcional
+> 4. ⬜ Compartir en 2-3 grupos de WhatsApp ← **SIGUIENTE PASO**
+> 5. ⬜ Medir si la gente lo usa (Vercel Analytics)
+> 6. ⬜ Si hay tracción → activar Stripe live
 >
 > **No desarrolles más features hasta validar demanda.** El código está listo. Ahora toca vender.
 

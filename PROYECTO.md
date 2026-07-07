@@ -1004,3 +1004,43 @@ cd44b71 feat: timeline with personalized countdown, milestones, and proactive al
 - 🟡 DNS: pendiente
 - 🟡 SEO: 40% (código listo, GSC pendiente verificar)
 - 🔴 Distribución: 5%
+
+---
+
+### Sesión 10 (2026-07-07 ~10:00 - ~11:00)
+**Objetivo:** Resolver DNS soyklar.com + actualizar OG image con colores de marca
+
+**93. DNS soyklar.com — RESUELTO ✅**
+- Problema: nameservers apuntaban a Vercel pero Porkbun tenía registros de parking (uixie.porkbun.com)
+- Solución:
+  1. Recuperar nameservers de Porkbun (click "Yes, update my domain")
+  2. Borrar todos los registros de parking (7 registros basura)
+  3. Crear A record: `soyklar.com` → `76.76.21.21`
+  4. Crear CNAME: `www.soyklar.com` → `cname.vercel-dns.com`
+  5. En Vercel: dominios ya estaban configurados, SSL generó automáticamente
+  6. DNS local del ISP colombiano no propagaba → cambiar DNS de Windows a Google (8.8.8.8 / 8.8.4.4)
+- **Resultado:** https://www.soyklar.com carga correctamente ✅
+
+**94. Imagen OG actualizada con colores de marca**
+- Problema: `opengraph-image.tsx` y `twitter-image.tsx` usaban paleta vieja (#1B2B5E, #F27127)
+- Solución: actualizar a colores reales de Klar:
+  - Fondo: gradiente navy `#1A2744 → #2D4A7C`
+  - Logo K: naranja `#E85D20`
+  - Subtítulo: verde menta `#B8E4D8`
+  - Dot + dominio: `#5BBFA0` + `#E6F7F2`
+  - Barra superior decorativa menta→naranja
+- `layout.tsx`: agregadas propiedades `images` en openGraph y twitter metadata
+
+**95. Steering rule: links siempre**
+- Creado `.kiro/steering/12-communication-rules.md`
+- Regla: siempre incluir URL completa cuando se le diga al CEO que vaya a un sitio
+
+**Commit:** `6c2eca8` — fix: OG image con colores de marca (navy/menta/naranja) + DNS soyklar.com resuelto
+**Push:** main → origin/main ✅ (Vercel auto-deploy)
+
+**Estado actualizado:**
+- 🟢 Producto: 97% ✅
+- 🟢 Monetización: 80% (Stripe test funcional)
+- 🟢 DNS: ✅ RESUELTO — https://www.soyklar.com live
+- 🟡 SEO: 40% (código listo, GSC pendiente verificar)
+- 🔴 Distribución: 5%
