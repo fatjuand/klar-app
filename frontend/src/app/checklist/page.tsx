@@ -81,8 +81,8 @@ export default function ChecklistPage() {
           </p>
         </div>
 
-        {/* Progress */}
-        <div className="mb-6">
+        {/* Progress — sticky */}
+        <div className="sticky top-16 z-10 bg-white pb-3 pt-2 -mx-6 px-6 border-b border-klar-sand/20">
           <div className="flex justify-between text-sm mb-2">
             <span className="text-klar-gray-text">{totalChecked} de {totalItems} documentos</span>
             <span className="font-medium text-klar-blue">
