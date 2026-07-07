@@ -613,15 +613,15 @@ export default function CalculadoraPage() {
                   const selectedCity = CITIES.find(c => c.id === city)!
                   const rent = selectedCity.rent
                   const monthlyItems = [
-                    { label: '🏠 Alquiler (habitación o WG)', amount: rent, note: 'Varía por barrio. WG = piso compartido (Wohngemeinschaft).' },
-                    { label: '🔌 Servicios (luz, agua, internet, calefacción)', amount: Math.round(rent * 0.2), note: 'A veces incluido en el alquiler (Warmmiete). Si no, suma ~20% extra.' },
-                    { label: '🛒 Comida y supermercado', amount: 250, note: 'Aldi, Lidl, Rewe. Cocinar en casa es muy económico en Alemania.' },
-                    { label: '🚇 Transporte (Deutschlandticket)', amount: 49, note: 'El Deutschlandticket te da transporte público ilimitado en toda Alemania.' },
-                    { label: '🏥 Seguro médico público', amount: grossSalary > 0 ? 0 : 110, note: grossSalary > 0 ? 'Ya incluido en los descuentos de tu salario.' : 'Si estás buscando trabajo. Con empleo, se descuenta del salario.' },
-                    { label: '📱 Celular (SIM prepago)', amount: 15, note: 'Aldi Talk, Lidl Connect, o O2 — planes desde €8/mes.' },
-                    { label: '🍕 Ocio y restaurantes', amount: 150, note: 'Promedio conservador. Una comida afuera: €12-25. Cerveza en bar: €4-6. Cine: €12. Si sales seguido, sube a €200-300.' },
-                    { label: '🧴 Productos personales y hogar', amount: 50, note: 'Droguería (dm, Rossmann), productos de limpieza, etc.' },
-                    { label: '📺 Rundfunkbeitrag (impuesto de TV/radio)', amount: 18, note: 'Obligatorio para toda persona con domicilio en Alemania. Se paga aunque no tengas TV.' },
+                    { label: '🏠 Alquiler (habitación o WG)', amount: rent, note: `Varía por barrio. WG = piso compartido (Wohngemeinschaft). Si prefieres vivir solo, suma 30-50% más (~€${Math.round(rent * 1.4)}).` },
+                    { label: '🔌 Servicios (luz, agua, internet, calefacción)', amount: Math.round(rent * 0.2), note: `A veces incluido en el alquiler (Warmmiete = alquiler "caliente" con servicios). Si no está incluido (Kaltmiete = alquiler "frío"), suma ~€${Math.round(rent * 0.2)}. Pregunta SIEMPRE si es Warm o Kalt.` },
+                    { label: '🛒 Comida y supermercado', amount: 250, note: 'Aldi y Lidl son los más baratos (€150-200/mes si cocinas siempre). Rewe y Edeka son más caros. Si compras orgánico o comes fuera seguido: €300-400.' },
+                    { label: '🚇 Transporte (Deutschlandticket)', amount: 49, note: 'Transporte público ilimitado en TODA Alemania por €49/mes. Si solo necesitas tu ciudad, puede haber tickets locales más baratos (~€30-40). Si usas bicicleta: €0.' },
+                    { label: '🏥 Seguro médico público', amount: grossSalary > 0 ? 0 : 110, note: grossSalary > 0 ? 'Ya incluido en los descuentos de tu salario (~€300-400, tu empleador paga la mitad).' : 'Si estás buscando trabajo sin empleo. Con empleo se descuenta del salario automáticamente. Seguro privado puede ser más barato si eres joven y sano (~€80-150).' },
+                    { label: '📱 Celular (SIM prepago)', amount: 15, note: 'Aldi Talk (€8/mes, 3GB), Lidl Connect, O2. Si necesitas más datos: €15-25/mes. No necesitas contrato — prepago funciona perfecto.' },
+                    { label: '🍕 Ocio y restaurantes', amount: 150, note: 'Promedio conservador. Una comida afuera: €12-25. Cerveza en bar: €4-6. Cine: €12. Si sales seguido, sube a €200-300. Si eres austero y cocinas siempre: €50-80.' },
+                    { label: '🧴 Productos personales y hogar', amount: 50, note: 'dm y Rossmann son las droguerías baratas. Productos de limpieza, shampoo, papel, etc. Si eres minimalista: €30. Si te gusta cuidarte: €70-100.' },
+                    { label: '📺 Rundfunkbeitrag (impuesto de TV/radio)', amount: 18, note: 'Obligatorio por ley para toda persona con domicilio en Alemania. Se paga aunque no tengas TV ni radio. No hay forma de evitarlo. Son exactamente €18.36/mes.' },
                   ]
                   const monthlyTotal = monthlyItems.reduce((sum, i) => sum + i.amount, 0)
                   return (
@@ -731,6 +731,50 @@ export default function CalculadoraPage() {
                             : `Te faltarían ~€${monthlyTotal - 992}/mes adicionales (buscar ingreso o reducir gastos).`}
                         </p>
                       )}
+
+                      {/* Budget tips based on tightness */}
+                      <div className="border-t border-klar-sand/50 pt-3 mt-3">
+                        <p className="text-xs font-semibold text-klar-blue mb-2">💡 Consejos según tu presupuesto:</p>
+                        {(() => {
+                          const budget = grossSalary > 0 ? estimateNetSalary(grossSalary) : 992
+                          const ratio = budget / monthlyTotal
+
+                          if (ratio >= 1.5) {
+                            return (
+                              <div className="space-y-1 text-xs text-klar-gray-text">
+                                <p className="text-success font-medium">✅ Presupuesto holgado — puedes vivir cómodo.</p>
+                                <p>• Puedes considerar vivir solo en vez de WG (suma ~€{Math.round(rent * 0.4)} más al mes)</p>
+                                <p>• Margen para ahorrar y enviar dinero a tu familia</p>
+                                <p>• Puedes elegir supermercados de mejor calidad (Rewe, Edeka) sin preocuparte</p>
+                                <p>• Considera invertir el excedente (ETFs, cuenta de ahorro alemana)</p>
+                              </div>
+                            )
+                          } else if (ratio >= 1.1) {
+                            return (
+                              <div className="space-y-1 text-xs text-klar-gray-text">
+                                <p className="text-info font-medium">👍 Presupuesto ajustado pero viable — cuida los gastos variables.</p>
+                                <p>• WG (piso compartido) es tu mejor opción para alquiler</p>
+                                <p>• Cocina en casa la mayoría de días (Aldi/Lidl = €150-200/mes)</p>
+                                <p>• El Deutschlandticket (€49) es mejor inversión que transporte individual</p>
+                                <p>• Limita comer afuera a 1-2 veces por semana</p>
+                                <p>• Busca eventos gratis: museos con entrada libre, parques, meetups</p>
+                              </div>
+                            )
+                          } else {
+                            return (
+                              <div className="space-y-1 text-xs text-klar-gray-text">
+                                <p className="text-warning font-medium">⚠️ Presupuesto muy ajustado — necesitas optimizar al máximo.</p>
+                                <p>• WG compartido es obligatorio (busca en WG-Gesucht, no Airbnb)</p>
+                                <p>• Solo Aldi y Lidl. Cocina SIEMPRE. Un plato cuesta €2-4 si cocinas vs €12-20 afuera</p>
+                                <p>• Usa bicicleta en vez de transporte público cuando puedas</p>
+                                <p>• Ropa: tiendas de segunda mano (Humana, Oxfam) o Vinted</p>
+                                <p>• Busca minijobs (€520/mes, permitidos con Chancenkarte) para complementar</p>
+                                <p>• Ciudades más baratas: Leipzig, Dresden, Erfurt tienen mejor relación costo/oportunidad</p>
+                              </div>
+                            )
+                          }
+                        })()}
+                      </div>
                     </>
                   )
                 })()}
