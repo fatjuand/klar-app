@@ -128,18 +128,20 @@ export default function RoadmapPage() {
               ? Array.isArray(step.depends_on) ? step.depends_on : [step.depends_on]
               : []
             const depsComplete = deps.every(depId => completedSteps.has(depId))
-            const isBlocked = deps.length > 0 && !depsComplete && !isCompleted
+            const isBlocked = deps.length > 0 && !depsComplete
 
             return (
               <div
                 key={step.id}
                 ref={(el) => { if (el) stepsRef.current.set(step.id, el) }}
                 className={`border rounded-klar transition-all ${
-                  isCompleted
+                  isCompleted && !isBlocked
                     ? 'border-success/30 bg-success/5'
-                    : isBlocked
-                      ? 'border-klar-sand/30 opacity-75'
-                      : 'border-klar-sand/50 hover:border-klar-orange/50'
+                    : isCompleted && isBlocked
+                      ? 'border-warning/30 bg-warning/5'
+                      : isBlocked
+                        ? 'border-klar-sand/30 opacity-75'
+                        : 'border-klar-sand/50 hover:border-klar-orange/50'
                 }`}
               >
                 {/* Step header */}
@@ -148,21 +150,23 @@ export default function RoadmapPage() {
                   <button
                     onClick={(e) => {
                       e.stopPropagation()
-                      if (isBlocked) return
+                      if (isBlocked && !isCompleted) return
                       toggleComplete(step.id)
                     }}
-                    disabled={isBlocked}
-                    title={isBlocked ? `Completa primero: paso${deps.length > 1 ? 's' : ''} ${deps.join(', ')}` : undefined}
+                    disabled={isBlocked && !isCompleted}
+                    title={isBlocked && !isCompleted ? `Completa primero: paso${deps.length > 1 ? 's' : ''} ${deps.join(', ')}` : isBlocked && isCompleted ? 'Paso anterior pendiente — toca para desmarcar' : undefined}
                     className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-colors ${
-                      isCompleted
+                      isCompleted && !isBlocked
                         ? 'border-success bg-success text-white'
-                        : isBlocked
-                          ? 'border-gray-200 bg-gray-50 cursor-not-allowed'
-                          : 'border-gray-300 hover:border-klar-orange'
+                        : isCompleted && isBlocked
+                          ? 'border-warning bg-warning text-white'
+                          : isBlocked
+                            ? 'border-gray-200 bg-gray-50 cursor-not-allowed'
+                            : 'border-gray-300 hover:border-klar-orange'
                     }`}
                   >
                     {isCompleted && <span className="text-xs">✓</span>}
-                    {isBlocked && <span className="text-[10px] text-gray-300">🔒</span>}
+                    {isBlocked && !isCompleted && <span className="text-[10px] text-gray-300">🔒</span>}
                   </button>
 
                   {/* Title — entire row is clickable to expand */}
@@ -171,13 +175,15 @@ export default function RoadmapPage() {
                     className="flex-1 text-left flex items-center justify-between"
                   >
                     <div>
-                      <p className={`font-medium ${isCompleted ? 'text-success line-through opacity-70' : isBlocked ? 'text-klar-gray-text' : 'text-klar-blue'}`}>
+                      <p className={`font-medium ${isCompleted && !isBlocked ? 'text-success line-through opacity-70' : isCompleted && isBlocked ? 'text-warning line-through' : isBlocked ? 'text-klar-gray-text' : 'text-klar-blue'}`}>
                         {step.id}. {step.title}
                       </p>
                       <p className="text-xs text-klar-gray-text mt-0.5">
-                        {isBlocked
+                        {isBlocked && !isCompleted
                           ? `⏳ Requiere paso${deps.length > 1 ? 's' : ''} ${deps.join(', ')}`
-                          : `~${step.estimated_days} días`
+                          : isBlocked && isCompleted
+                            ? `⚠️ Completa primero paso${deps.length > 1 ? 's' : ''} ${deps.join(', ')}`
+                            : `~${step.estimated_days} días`
                         }
                       </p>
                     </div>
