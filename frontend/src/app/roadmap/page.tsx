@@ -581,9 +581,7 @@ export default function RoadmapPage() {
         )}
 
         {/* Always show explore more at the bottom */}
-        {progress < 100 && (
-          <ExploreMore currentPage="/roadmap" className="mt-8" />
-        )}
+        <ExploreMore currentPage="/roadmap" className="mt-8" />
       </div>
     </main>
   )
