@@ -51,15 +51,20 @@ export async function GET(request: NextRequest) {
     return nameLower.includes(queryLower) || cityLower.includes(queryLower) || aliasMatch
   })
 
-  // Fuzzy fallback: match by individual words (in name or aliases)
+  // Fuzzy fallback: match by individual words (must match a full word in name or alias)
   if (results.length === 0) {
     const queryWords = queryLower.split(/\s+/).filter(w => w.length > 2)
     results = filtered.filter(uni => {
       const nameLower = uni.name.toLowerCase()
+      const nameWords = nameLower.split(/\s+/)
       const aliases = (uni as any).aliases as string[] | undefined
-      const nameMatch = queryWords.some(word => nameLower.includes(word))
+
+      // Each query word must match the START of a word in name or be contained in an alias
+      const nameMatch = queryWords.some(word =>
+        nameWords.some(nw => nw.startsWith(word) || word.startsWith(nw))
+      )
       const aliasMatch = aliases?.some(
-        alias => queryWords.some(word => alias.toLowerCase().includes(word))
+        alias => queryWords.some(word => alias.toLowerCase().startsWith(word) || word.startsWith(alias.toLowerCase()))
       ) ?? false
       return nameMatch || aliasMatch
     })

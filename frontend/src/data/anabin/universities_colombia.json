@@ -212,6 +212,30 @@
       "status": "H-",
       "status_label": "No reconocida como universitaria",
       "notes": "El SENA es formación técnica/tecnológica, no universitaria. Para la Chancenkarte puede contar como 'vocational qualification' (+3 pts) pero requiere evaluación por la ZAB (= Oficina Central de Educación Extranjera — el organismo alemán que evalúa títulos no universitarios)."
+    },
+    {
+      "name": "Institución Universitaria Pascual Bravo",
+      "aliases": ["Pascual Bravo", "IUPB"],
+      "city": "Medellín",
+      "status": "H+/-",
+      "status_label": "Parcialmente reconocida",
+      "notes": "Institución universitaria tecnológica. Algunos programas pueden requerir evaluación adicional por la ZAB. Verificar en Anabin por programa específico."
+    },
+    {
+      "name": "Instituto Tecnológico Metropolitano",
+      "aliases": ["ITM"],
+      "city": "Medellín",
+      "status": "H+/-",
+      "status_label": "Parcialmente reconocida",
+      "notes": "Institución universitaria. Verificar programa específico en Anabin."
+    },
+    {
+      "name": "Politécnico Colombiano Jaime Isaza Cadavid",
+      "aliases": ["Politécnico", "Jaime Isaza", "PCJIC"],
+      "city": "Medellín",
+      "status": "H+/-",
+      "status_label": "Parcialmente reconocida",
+      "notes": "Institución universitaria. Verificar programa específico en Anabin."
     }
   ]
 }
