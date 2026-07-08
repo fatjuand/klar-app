@@ -147,59 +147,74 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Features Section — Full Power Showcase */}
-      <section className="py-16 px-6 bg-klar-gray-bg">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-semibold text-center mb-3">
+      {/* Features Section — Visual showcase with dark background */}
+      <section className="relative py-16 px-6 overflow-hidden">
+        {/* Dark background matching hero */}
+        <div className="absolute inset-0 bg-gradient-to-br from-klar-blue via-klar-blue/95 to-klar-blue/90" />
+
+        <div className="relative z-10 max-w-5xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold text-center text-white mb-3">
             No es un blog. Es una plataforma completa.
           </h2>
-          <p className="text-sm text-klar-gray-text text-center mb-12 max-w-lg mx-auto">
-            20+ herramientas en un solo lugar. Todo lo que necesitas desde el día que decides migrar hasta tu primer mes en Alemania.
+          <p className="text-sm text-white/60 text-center mb-12 max-w-lg mx-auto">
+            20+ herramientas interactivas. Todo en español. Desde el día que decides migrar hasta tu primer mes en Alemania.
           </p>
 
-          {/* Big number stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+          {/* Scrolling tools showcase */}
+          <div className="relative mb-12">
+            <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide -mx-6 px-6">
+              {[
+                { icon: '🧭', title: 'Selector de Visa', desc: '8 preguntas → tu visa ideal' },
+                { icon: '💬', title: 'Chat IA 24/7', desc: 'Pregunta lo que quieras' },
+                { icon: '🎓', title: 'Validador Diploma', desc: 'IA verifica tu título' },
+                { icon: '⚖️', title: 'Comparar Ciudades', desc: 'Side by side: gastos, salarios' },
+                { icon: '🧮', title: '5 Calculadoras', desc: 'Gastos, neto, remesas, ahorro' },
+                { icon: '🗺️', title: 'Hoja de Ruta', desc: '12 pasos con progreso' },
+                { icon: '🔍', title: '¿Qué te falta?', desc: 'Gap analysis personalizado' },
+                { icon: '📅', title: 'Cuenta Regresiva', desc: 'Alertas por semana' },
+                { icon: '✅', title: 'Checklist', desc: 'Lista A + Lista B embajada' },
+                { icon: '💼', title: 'Guía Empleo', desc: '12 sectores + CV alemán' },
+                { icon: '✈️', title: 'Guía Llegada', desc: 'Anmeldung, banco, seguro' },
+                { icon: '🏆', title: 'Logros', desc: 'Gamification + progreso' },
+              ].map((tool, i) => (
+                <div key={i} className="flex-shrink-0 w-44 snap-start bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 hover:bg-white/15 transition-colors">
+                  <span className="text-3xl">{tool.icon}</span>
+                  <p className="text-white font-medium text-sm mt-3">{tool.title}</p>
+                  <p className="text-white/50 text-xs mt-1">{tool.desc}</p>
+                </div>
+              ))}
+            </div>
+            {/* Scroll hint gradient */}
+            <div className="absolute right-0 top-0 bottom-4 w-16 bg-gradient-to-l from-klar-blue to-transparent pointer-events-none" />
+          </div>
+
+          {/* Stats row */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="text-center">
-              <p className="text-3xl font-bold text-klar-orange">20+</p>
-              <p className="text-xs text-klar-gray-text mt-1">Herramientas</p>
+              <p className="text-3xl md:text-4xl font-bold text-white">20+</p>
+              <p className="text-xs text-white/50 mt-1">Herramientas</p>
             </div>
             <div className="text-center">
-              <p className="text-3xl font-bold text-klar-orange">93</p>
-              <p className="text-xs text-klar-gray-text mt-1">Universidades en Anabin</p>
+              <p className="text-3xl md:text-4xl font-bold text-white">93</p>
+              <p className="text-xs text-white/50 mt-1">Universidades</p>
             </div>
             <div className="text-center">
-              <p className="text-3xl font-bold text-klar-orange">6</p>
-              <p className="text-xs text-klar-gray-text mt-1">Países de origen</p>
+              <p className="text-3xl md:text-4xl font-bold text-klar-mint-strong">6</p>
+              <p className="text-xs text-white/50 mt-1">Países de origen</p>
             </div>
             <div className="text-center">
-              <p className="text-3xl font-bold text-klar-orange">30</p>
-              <p className="text-xs text-klar-gray-text mt-1">Ciudades alemanas</p>
+              <p className="text-3xl md:text-4xl font-bold text-klar-mint-strong">30</p>
+              <p className="text-xs text-white/50 mt-1">Ciudades alemanas</p>
             </div>
           </div>
 
-          {/* Feature grid — 3 columns */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <FeatureCard icon="🧭" title="Selector de Visa" description="8 preguntas → te dice exactamente qué visa te aplica y cuántos puntos tienes" />
-            <FeatureCard icon="💬" title="Chat IA 24/7" description="Pregúntale lo que quieras sobre migración — responde como un amigo que ya pasó por esto" />
-            <FeatureCard icon="🎓" title="Validador de Diploma" description="Sube foto de tu título y la IA verifica si está reconocido en Alemania (Anabin)" />
-            <FeatureCard icon="⚖️" title="Comparador de Ciudades" description="Berlín vs. Múnich vs. Frankfurt — salarios, gastos, clima, comunidad latina" />
-            <FeatureCard icon="🧮" title="5 Calculadoras" description="Gastos, salario neto, meta de ahorro, remesas y escenarios de vida" />
-            <FeatureCard icon="🗺️" title="Hoja de Ruta 12 pasos" description="Cada paso en orden, con dependencias, tips y errores comunes por evitar" />
-            <FeatureCard icon="🔍" title="¿Qué te falta?" description="Marca lo que tienes → te dice qué falta, cuánto tarda y por dónde empezar" />
-            <FeatureCard icon="📅" title="Cuenta Regresiva" description="Pon tu fecha de cita y recibe alertas de qué hacer cada semana" />
-            <FeatureCard icon="✅" title="Checklist Embajada" description="Lista A + Lista B con 'así SÍ' y 'así NO' para cada documento" />
-            <FeatureCard icon="💼" title="Guía de Empleo" description="12 sectores, plataformas con links, salarios por ciudad, formato CV alemán" />
-            <FeatureCard icon="✈️" title="Guía de Llegada" description="Anmeldung, banco, seguro, Tax ID — los primeros 14 días explicados" />
-            <FeatureCard icon="🏆" title="Logros y Progreso" description="Dashboard gamificado — desbloquea achievements mientras avanzas" />
-          </div>
-
-          {/* CTA to tools page */}
+          {/* CTA */}
           <div className="text-center mt-10">
             <Link
               href="/herramientas"
-              className="inline-block text-sm text-klar-orange font-medium hover:underline"
+              className="inline-block border border-white/30 text-white font-medium px-6 py-3 rounded-full text-sm hover:bg-white/10 transition-colors"
             >
-              Ver todas las herramientas →
+              Explorar todas las herramientas →
             </Link>
           </div>
         </div>
