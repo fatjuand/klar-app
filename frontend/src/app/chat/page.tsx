@@ -144,7 +144,7 @@ export default function ChatPage() {
             <button
               type="submit"
               disabled={!input.trim() || loading}
-              className="px-5 py-3 bg-klar-orange text-white rounded-full text-sm font-medium hover:bg-orange-600 disabled:opacity-50 disabled:hover:bg-klar-orange transition-colors"
+              className="px-5 py-3 bg-klar-orange text-white rounded-full text-sm font-medium hover:bg-blue-700 disabled:opacity-50 disabled:hover:bg-klar-orange transition-colors"
             >
               Enviar
             </button>

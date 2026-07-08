@@ -149,7 +149,7 @@ export default function FinancePage() {
         <div className="mt-6 text-center">
           <a
             href="/calculadora"
-            className="inline-block bg-klar-orange text-white font-semibold px-6 py-3 rounded-klar hover:bg-orange-600 transition-colors"
+            className="inline-block bg-klar-orange text-white font-semibold px-6 py-3 rounded-klar hover:bg-blue-700 transition-colors"
           >
             🧮 Calcular MI presupuesto exacto →
           </a>

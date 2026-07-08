@@ -117,7 +117,7 @@ export default function CitasPage() {
                 href={embajadaInfo.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-klar-orange text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-orange-600 transition-colors"
+                className="bg-klar-orange text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
               >
                 Ir al portal →
               </a>

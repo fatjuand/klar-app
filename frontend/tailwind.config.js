@@ -6,12 +6,12 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Klar brand colors — fresh mint + navy + orange accents
+        // Klar brand colors — electric blue + mint + navy
         klar: {
           blue: '#1A2744',         // Primary — deep navy (headers, text)
           'blue-light': '#2D4A7C', // Lighter navy for hovers
-          orange: '#E85D20',       // CTA only — buttons, action links
-          'orange-light': '#FF7A3D', // Lighter orange for hover
+          orange: '#2563EB',       // CTA — electric blue (buttons, action links)
+          'orange-light': '#3B82F6', // Lighter electric blue for hover
           cream: '#FFFFFF',        // Clean white background
           'gray-bg': '#F0FAF7',    // Mint ultra-soft background
           'gray-text': '#5A5A5A',  // Secondary text (neutral)

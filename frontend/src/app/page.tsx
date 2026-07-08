@@ -31,7 +31,7 @@ export default function LandingPage() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
             <Link
               href="/visa-selector"
-              className="bg-klar-orange text-white font-semibold px-8 py-4 rounded-full text-base hover:bg-orange-500 hover:scale-105 transition-all shadow-lg"
+              className="bg-klar-orange text-white font-semibold px-8 py-4 rounded-full text-base hover:bg-blue-600 hover:scale-105 transition-all shadow-lg"
             >
               Descubrir mi visa ideal — Gratis
             </Link>
@@ -245,7 +245,7 @@ export default function LandingPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/visa-selector"
-              className="inline-block bg-klar-orange text-white font-semibold px-8 py-4 rounded-lg text-lg hover:bg-orange-600 transition-colors"
+              className="inline-block bg-klar-orange text-white font-semibold px-8 py-4 rounded-lg text-lg hover:bg-blue-700 transition-colors"
             >
               Empezar gratis
             </Link>

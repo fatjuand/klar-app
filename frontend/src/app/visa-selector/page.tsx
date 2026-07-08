@@ -390,7 +390,7 @@ function ResultView({ result, answers, onRestart }: { result: VisaEvaluationResp
           {isEligible ? (
             <a
               href="/roadmap"
-              className="block w-full bg-klar-orange text-white font-semibold px-6 py-4 rounded-lg text-center hover:bg-orange-600 transition-colors"
+              className="block w-full bg-klar-orange text-white font-semibold px-6 py-4 rounded-lg text-center hover:bg-blue-700 transition-colors"
             >
               Ver mi hoja de ruta completa →
             </a>

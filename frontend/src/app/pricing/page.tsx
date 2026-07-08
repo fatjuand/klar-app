@@ -173,7 +173,7 @@ export default function PricingPage() {
         <div className="text-center mt-12">
           <Link
             href="/visa-selector"
-            className="inline-block bg-klar-orange text-white font-semibold px-8 py-4 rounded-lg text-lg hover:bg-orange-600 transition-colors"
+            className="inline-block bg-klar-orange text-white font-semibold px-8 py-4 rounded-lg text-lg hover:bg-blue-700 transition-colors"
           >
             Empezar gratis — sin tarjeta
           </Link>
@@ -244,7 +244,7 @@ function PlanCard({ plan }: { plan: typeof PLANS[0] }) {
           }}
           className={`block w-full text-center font-medium py-3 rounded-lg transition-colors cursor-pointer ${
             plan.highlighted
-              ? 'bg-klar-orange text-white hover:bg-orange-600'
+              ? 'bg-klar-orange text-white hover:bg-blue-700'
               : 'bg-klar-sand/30 text-klar-blue hover:bg-klar-sand/50'
           }`}
         >
@@ -255,7 +255,7 @@ function PlanCard({ plan }: { plan: typeof PLANS[0] }) {
           href={plan.ctaHref}
           className={`block w-full text-center font-medium py-3 rounded-lg transition-colors ${
             plan.highlighted
-              ? 'bg-klar-orange text-white hover:bg-orange-600'
+              ? 'bg-klar-orange text-white hover:bg-blue-700'
               : 'bg-klar-sand/30 text-klar-blue hover:bg-klar-sand/50'
           }`}
         >

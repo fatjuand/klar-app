@@ -67,7 +67,7 @@ export default function Navbar() {
             ) : (
               <Link
                 href="/auth"
-                className="px-4 py-1.5 bg-klar-orange text-white text-sm font-medium rounded-lg hover:bg-orange-600 transition-colors"
+                className="px-4 py-1.5 bg-klar-orange text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors"
               >
                 Entrar
               </Link>

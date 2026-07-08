@@ -89,7 +89,7 @@ export default function SobrePage() {
         <div className="mt-12 text-center">
           <Link
             href="/visa-selector"
-            className="inline-block bg-klar-orange text-white font-semibold px-8 py-4 rounded-lg hover:bg-orange-600 transition-colors"
+            className="inline-block bg-klar-orange text-white font-semibold px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors"
           >
             Descubrir mi visa ideal — Gratis
           </Link>

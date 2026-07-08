@@ -594,7 +594,7 @@ export default function CalculadoraPage() {
           {/* Calculate button */}
           <button
             onClick={calculate}
-            className="w-full bg-klar-orange text-white font-semibold py-4 rounded-klar hover:bg-orange-600 transition-colors text-lg"
+            className="w-full bg-klar-orange text-white font-semibold py-4 rounded-klar hover:bg-blue-700 transition-colors text-lg"
           >
             Calcular mi presupuesto
           </button>

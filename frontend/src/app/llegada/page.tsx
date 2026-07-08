@@ -238,7 +238,7 @@ export default function LlegadaPage() {
           <p className="text-sm text-klar-gray-text mb-3">¿Aún no llegaste? Primero completa tu proceso de visa:</p>
           <Link
             href="/roadmap"
-            className="inline-block bg-klar-orange text-white font-medium px-6 py-3 rounded-lg hover:bg-orange-600 transition-colors"
+            className="inline-block bg-klar-orange text-white font-medium px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"
           >
             ← Ir a mi Hoja de Ruta
           </Link>

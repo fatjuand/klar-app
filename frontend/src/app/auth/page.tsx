@@ -130,7 +130,7 @@ export default function AuthPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-klar-orange text-white font-semibold px-4 py-3 rounded-klar hover:bg-orange-600 transition-colors disabled:opacity-50"
+            className="w-full bg-klar-orange text-white font-semibold px-4 py-3 rounded-klar hover:bg-blue-700 transition-colors disabled:opacity-50"
           >
             {loading ? 'Cargando...' : mode === 'login' ? 'Iniciar sesión' : 'Crear cuenta'}
           </button>

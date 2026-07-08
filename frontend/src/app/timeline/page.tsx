@@ -91,7 +91,7 @@ export default function TimelinePage() {
             <button
               type="submit"
               disabled={!inputDate || loading}
-              className="bg-klar-orange text-white font-medium px-6 py-3 rounded-klar hover:bg-orange-600 transition-colors disabled:opacity-50"
+              className="bg-klar-orange text-white font-medium px-6 py-3 rounded-klar hover:bg-blue-700 transition-colors disabled:opacity-50"
             >
               {loading ? '...' : 'Ver mi plan'}
             </button>
