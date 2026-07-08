@@ -20,12 +20,15 @@ export default function AnabinPage() {
   const [searched, setSearched] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [aiResult, setAiResult] = useState<string | null>(null)
+  const [aiLoading, setAiLoading] = useState(false)
 
   const handleSearch = async () => {
     if (query.length < 2) return
     setLoading(true)
     setSearched(true)
     setError(null)
+    setAiResult(null)
 
     try {
       const res = await fetch(`/api/anabin/search?q=${encodeURIComponent(query)}`)
@@ -39,6 +42,32 @@ export default function AnabinPage() {
       setError('No se pudo conectar. Verifica tu conexión e intenta de nuevo.')
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleAiSearch = async () => {
+    setAiLoading(true)
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          messages: [{
+            role: 'user',
+            content: `¿La universidad "${query}" está reconocida en Anabin (base de datos alemana de reconocimiento de títulos)? Dame: 1) Si está en Anabin o no, 2) Su status probable (H+, H+/-, H-), 3) En qué ciudad/país está, 4) Si sus títulos son válidos para la Chancenkarte. Si no tienes información certera, dilo claramente.`
+          }]
+        }),
+      })
+      const data = await res.json()
+      if (data.reply) {
+        setAiResult(data.reply)
+      } else {
+        setAiResult('No pude obtener información. Verifica en anabin.kmk.org directamente.')
+      }
+    } catch {
+      setAiResult('Error de conexión. Intenta de nuevo.')
+    } finally {
+      setAiLoading(false)
     }
   }
 
@@ -98,19 +127,49 @@ export default function AnabinPage() {
             {results.length === 0 ? (
               <div className="border border-klar-sand/50 rounded-klar p-6 text-center">
                 <p className="text-klar-gray-text mb-3">
-                  No encontramos &quot;{query}&quot; en nuestra base de datos.
+                  No encontramos &quot;{query}&quot; en nuestra base de datos local.
                 </p>
-                <p className="text-sm text-klar-gray-text">
-                  Esto NO significa que no esté reconocida. Puedes verificar directamente en:
-                </p>
-                <a
-                  href="https://anabin.kmk.org"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block mt-3 text-klar-orange font-medium text-sm hover:underline"
-                >
-                  anabin.kmk.org (sitio oficial) →
-                </a>
+
+                {/* AI fallback */}
+                {!aiResult && (
+                  <div className="mt-4">
+                    <p className="text-sm text-klar-gray-text mb-3">
+                      ¿Quieres que nuestra IA busque información sobre esta universidad?
+                    </p>
+                    <button
+                      onClick={handleAiSearch}
+                      disabled={aiLoading}
+                      className="bg-klar-orange text-white font-medium px-6 py-2.5 rounded-lg hover:bg-blue-700 disabled:opacity-50 transition-colors text-sm"
+                    >
+                      {aiLoading ? 'Buscando con IA...' : '🤖 Buscar con Inteligencia Artificial'}
+                    </button>
+                  </div>
+                )}
+
+                {/* AI result */}
+                {aiResult && (
+                  <div className="mt-4 text-left bg-klar-mint/50 border border-klar-sand/30 rounded-klar p-4">
+                    <p className="text-xs font-medium text-klar-blue uppercase mb-2">🤖 Respuesta de Klar IA</p>
+                    <p className="text-sm text-klar-gray-text whitespace-pre-wrap leading-relaxed">{aiResult}</p>
+                    <p className="text-[10px] text-klar-gray-text mt-3 italic">
+                      ⚠️ Esta información es orientativa. Verifica siempre en anabin.kmk.org antes de tomar decisiones.
+                    </p>
+                  </div>
+                )}
+
+                <div className="mt-4 pt-4 border-t border-klar-sand/30">
+                  <p className="text-xs text-klar-gray-text">
+                    También puedes verificar directamente en la fuente oficial:
+                  </p>
+                  <a
+                    href="https://anabin.kmk.org"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block mt-2 text-klar-orange font-medium text-sm hover:underline"
+                  >
+                    anabin.kmk.org (sitio oficial) →
+                  </a>
+                </div>
               </div>
             ) : (
               <div className="space-y-4">
