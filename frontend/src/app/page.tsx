@@ -25,7 +25,7 @@ export default function LandingPage() {
             Tu camino a Alemania, sin sorpresas.
           </h1>
           <p className="text-lg text-white/80 mb-8 max-w-xl mx-auto">
-            20+ herramientas, IA integrada, guías por país. Todo lo que necesitas desde el día que decides migrar hasta tu primer mes allá.
+            20+ herramientas, IA integrada, guías por país. Todo lo que necesitas para planificar, migrar y construir tu vida en Alemania.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
@@ -157,7 +157,7 @@ export default function LandingPage() {
             No es un blog. Es una plataforma completa.
           </h2>
           <p className="text-sm text-white/60 text-center mb-12 max-w-lg mx-auto">
-            20+ herramientas interactivas. Todo en español. Desde el día que decides migrar hasta tu primer mes en Alemania.
+            20+ herramientas interactivas. Todo en español. Para planificar tu migración, resolver trámites y crecer profesionalmente en Alemania.
           </p>
 
           {/* Scrolling tools showcase */}
