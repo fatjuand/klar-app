@@ -6,14 +6,15 @@ import { useState } from 'react'
 import { useAuth } from '@/hooks/useAuth'
 
 const NAV_ITEMS = [
+  { href: '/herramientas', label: '🛠️ Todo' },
   { href: '/visa-selector', label: 'Visa' },
   { href: '/roadmap', label: 'Mi Ruta' },
-  { href: '/timeline', label: 'Fechas' },
+  { href: '/gap-analysis', label: '¿Qué falta?' },
+  { href: '/calculadora', label: 'Calculadoras' },
   { href: '/checklist', label: 'Documentos' },
-  { href: '/finance', label: 'Finanzas' },
-  { href: '/empleo', label: 'Empleo' },
-  { href: '/citas', label: 'Citas' },
-  { href: '/faq', label: 'Preguntas' },
+  { href: '/llegada', label: 'Ya llegué' },
+  { href: '/chat', label: '💬 Chat' },
+  { href: '/logros', label: '🏆' },
 ]
 
 export default function Navbar() {
@@ -24,8 +25,9 @@ export default function Navbar() {
   return (
     <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-klar-sand/30">
       <div className="max-w-4xl mx-auto flex items-center justify-between px-6 py-3">
-        <Link href="/" className="text-xl font-bold text-klar-blue">
-          Klar
+        <Link href="/" className="flex items-center gap-2">
+          <img src="/logo-icon.svg" alt="Klar" className="h-8 w-8" />
+          <span className="text-xl font-bold text-klar-blue hidden sm:inline">Klar</span>
         </Link>
 
         {/* Desktop nav */}

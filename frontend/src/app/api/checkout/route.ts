@@ -42,8 +42,10 @@ export async function POST(request: NextRequest) {
 
     let session
 
+    const stripe = await getStripe()
+
     if (selectedPlan.mode === 'subscription') {
-      session = (await getStripe()).checkout.sessions.create({
+      session = await stripe.checkout.sessions.create({
         mode: 'subscription',
         payment_method_types: ['card'],
         customer_email: userEmail || undefined,
@@ -66,7 +68,7 @@ export async function POST(request: NextRequest) {
         metadata: { plan },
       })
     } else {
-      session = (await getStripe()).checkout.sessions.create({
+      session = await stripe.checkout.sessions.create({
         mode: 'payment',
         payment_method_types: ['card'],
         customer_email: userEmail || undefined,

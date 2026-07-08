@@ -197,6 +197,30 @@ export default function RoadmapPage() {
                   <div className="px-4 pb-4 border-t border-klar-sand/30 pt-3">
                     <p className="text-sm text-klar-gray-text mb-4">{step.description}</p>
 
+                    {/* Explicit mark button inside expanded content */}
+                    {!(isBlocked && !isCompleted) && (
+                      <button
+                        onClick={() => toggleComplete(step.id)}
+                        className={`mb-4 w-full py-2.5 px-4 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2 ${
+                          isCompleted
+                            ? 'bg-success/10 border border-success/30 text-success hover:bg-success/20'
+                            : 'bg-klar-orange/10 border border-klar-orange/30 text-klar-orange hover:bg-klar-orange/20'
+                        }`}
+                      >
+                        {isCompleted ? (
+                          <>
+                            <span>✓</span>
+                            <span>Revisado — toca para desmarcar</span>
+                          </>
+                        ) : (
+                          <>
+                            <span>○</span>
+                            <span>Marcar como revisado</span>
+                          </>
+                        )}
+                      </button>
+                    )}
+
                     {/* Sub-items checklist */}
                     {step.sub_items && step.sub_items.length > 0 && (
                       <div className="mb-4 bg-klar-cream/50 border border-klar-sand/30 rounded-lg p-3">

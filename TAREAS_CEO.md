@@ -307,7 +307,112 @@ Estas son tareas administrativas, legales y de negocio que NO se resuelven con c
 
 ---
 
-*Última actualización: 2026-07-07*
+## 🔴🔴 LEGALIZACIÓN — URGENTE ANTES DE COBRAR (feedback Jonathan, 8 julio 2026)
+
+> **"El copy tienes que hacerlo legal sino no sirve de nada"** — Jonathan Albert
+> 
+> Sin esto, Stripe puede cerrarte la cuenta y un usuario puede demandarte a ti personalmente.
+
+### 17. Registrar empresa en Cámara de Comercio ← PRIMER PASO
+- **Qué:** Registrar SAS unipersonal (o Persona Natural con actividad económica)
+- **Recomendación:** SAS unipersonal si vas a facturar internacionalmente (Stripe)
+- **Dónde:** Cámara de Comercio de Medellín — https://www.camaramedellin.com.co/crear-empresa
+- **Costo:** ~$300.000 - $500.000 COP (constitución + matrícula mercantil)
+- **Tiempo:** 1-3 días hábiles
+- **Necesitas:** Cédula, RUT (se genera en la misma Cámara), documento de constitución
+- **Resultado:** NIT empresarial + matrícula mercantil → puedes facturar legalmente
+- **IMPORTANTE:** Sin esto NO puedes activar Stripe en modo live en Colombia
+- **Estado:** ⬜ PENDIENTE — HACER ESTA SEMANA
+
+### 18. Obtener RUT de la empresa
+- **Qué:** Registro Único Tributario ante la DIAN
+- **Dónde:** Se genera automáticamente con el registro en Cámara de Comercio (o en https://www.dian.gov.co)
+- **Para qué:** Facturar legalmente, declarar impuestos, abrir cuenta bancaria empresarial
+- **Estado:** ⬜ PENDIENTE (sale con el paso 17)
+
+### 19. Abrir cuenta bancaria empresarial
+- **Qué:** Cuenta corriente a nombre de la SAS
+- **Dónde:** Bancolombia, Davivienda, o banco digital (RappiPay Business, Bold)
+- **Para qué:** Stripe necesita depositar los pagos en una cuenta empresarial
+- **Requisitos:** NIT + certificado de existencia de Cámara de Comercio + RUT
+- **Estado:** ⬜ PENDIENTE
+
+### 20. Activar Stripe en modo live
+- **Qué:** Pasar de test keys a live keys para cobrar de verdad
+- **Dónde:** https://dashboard.stripe.com/account/onboarding
+- **Requisitos:** Entidad legal, cuenta bancaria, documento de identidad
+- **Estado:** ⬜ PENDIENTE (depende de pasos 17-19)
+
+### 21. Revisar textos legales con abogado (opcional pero recomendado)
+- **Qué:** Un abogado colombiano revise los 3 documentos que Kiro creó:
+  - `/terminos` — Términos y Condiciones
+  - `/privacidad` — Política de Privacidad (GDPR + Ley 1581)
+  - `/impressum` — Aviso legal alemán
+- **Dónde:** Cualquier abogado de derecho comercial/digital. Options:
+  - Plataformas: https://www.legalario.com o https://www.iubenda.com (generadores)
+  - Abogado freelance en Medellín (~$200.000 - $500.000 COP por revisión)
+- **MÍNIMO:** Si no quieres abogado, al menos actualiza el Impressum con la razón social real cuando la tengas
+- **Estado:** ⬜ PENDIENTE
+
+### 22. Crear email empresarial hola@soyklar.com
+- **Qué:** Email real que funcione (actualmente es placeholder en los documentos legales)
+- **Opciones:**
+  - Zoho Mail gratis: https://www.zoho.com/mail/zohomail-pricing.html (1 usuario gratis con dominio propio)
+  - Google Workspace: $6 USD/mes — https://workspace.google.com
+  - Porkbun email forwarding: gratis si solo necesitas recibir (forwards a tu Gmail)
+- **Configuración:** Agregar registros MX en Porkbun para soyklar.com
+- **Estado:** ⬜ PENDIENTE
+
+### Orden de ejecución:
+```
+1. Ir a Cámara de Comercio → SAS + NIT + RUT (1-3 días)
+2. Abrir cuenta bancaria empresarial (3-7 días)  
+3. Configurar email hola@soyklar.com (30 min)
+4. Activar Stripe live con datos empresariales (1 hora)
+5. Actualizar Impressum con razón social real (5 min — Kiro lo hace)
+6. (Opcional) Revisar con abogado los 3 documentos legales
+```
+
+> **Inversión total estimada:** ~$800.000 COP (~$200 USD) + 1 semana de trámites
+> **Retorno:** Poder cobrar legalmente, protección personal, credibilidad ante usuarios
+
+### 23. Crear cuentas de redes sociales y correo (feedback Jonathan)
+- **Correo:** Crear soyklar@gmail.com (para redes sociales y contacto inicial)
+  - Dónde: https://accounts.google.com/signup
+  - Tip: Después cuando tengas dominio configurado, puedes usar hola@soyklar.com como email principal
+- **Instagram:** Crear @soyklar
+  - Dónde: https://www.instagram.com
+  - Usar el correo soyklar@gmail.com
+  - Bio: "Tu camino a Alemania, sin sorpresas. 🇨🇴🇲🇽🇵🇪→🇩🇪 | Guía paso a paso para latinos"
+  - Link en bio: https://www.soyklar.com
+- **TikTok:** Crear @soyklar
+  - Dónde: https://www.tiktok.com/signup
+  - Contenido: videos cortos tipo "3 cosas que nadie te dice de la Chancenkarte", "Error #1 en la embajada"
+- **Facebook:** Crear página "Klar — Tu camino a Alemania"
+  - Dónde: https://www.facebook.com/pages/create
+  - Para los grupos de Facebook de colombianos/latinos en Alemania
+- **Por qué importa:** Las redes son el canal de distribución gratuito más poderoso. Sin presencia ahí, nadie te encuentra.
+- **Orden:** Gmail → Instagram → TikTok → Facebook (de más a menos importante para tu público)
+- **Estado:** ⬜ PENDIENTE — hacer hoy (15 min total)
+
+### 24. Logo profesional para Klar
+- **Qué:** Definir logo definitivo con la novia (ella es ilustradora/tatuadora) o con IA generativa
+- **Lo que ya hay:** Kiro creó un isotipo SVG provisional (K con flechas en círculo navy+naranja) — funciona pero es placeholder
+- **Hablar con la novia:** Pedirle ideas/bocetos. Ella conoce la dirección visual que quiere para Klar
+- **Opciones si lo hacen con IA:**
+  - Ideogram.ai (gratis, bueno con texto en logos) — https://ideogram.ai
+  - Looka ($20 una vez, te da SVG + variantes) — https://looka.com
+- **Entregables necesarios:**
+  - Logo completo (isotipo + "Klar" texto)
+  - Isotipo solo (para favicon, app icon, avatar)
+  - Versión blanca (para fondos oscuros)
+  - Formatos: SVG + PNG 512px + PNG 192px + favicon 32px
+- **Una vez listo:** Decirle a Kiro y él lo integra en navbar, landing, favicon, OG image, PWA icons
+- **Estado:** ⬜ PENDIENTE — hablar con la novia esta semana
+
+---
+
+*Última actualización: 2026-07-08*
 
 ---
 

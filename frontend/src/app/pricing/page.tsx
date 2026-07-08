@@ -156,7 +156,7 @@ export default function PricingPage() {
             />
             <FaqItem
               question="¿El plan Premium es pago único de verdad?"
-              answer="Sí. Pagas €29.99 una vez y tienes acceso de por vida. Sin renovaciones, sin suscripción. Incluye todas las actualizaciones futuras."
+              answer="Sí. Pagas €69.99 una vez y tienes acceso de por vida. Sin renovaciones, sin suscripción. Incluye todas las actualizaciones futuras."
             />
             <FaqItem
               question="¿Puedo cambiar de plan?"

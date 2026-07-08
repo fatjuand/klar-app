@@ -201,7 +201,7 @@ export default function VisaSelectorPage() {
 
   // Show result
   if (result) {
-    return <ResultView result={result} onRestart={() => { setResult(null); setCurrentStep(0); setAnswers([]) }} />
+    return <ResultView result={result} answers={answers} onRestart={() => { setResult(null); setCurrentStep(0); setAnswers([]) }} />
   }
 
   // Show loading
@@ -283,7 +283,7 @@ export default function VisaSelectorPage() {
   )
 }
 
-function ResultView({ result, onRestart }: { result: VisaEvaluationResponse; onRestart: () => void }) {
+function ResultView({ result, answers, onRestart }: { result: VisaEvaluationResponse; answers: VisaQuestionAnswer[]; onRestart: () => void }) {
   const { primary, alternatives, total_points } = result
   const isEligible = primary.is_eligible
   const pointsNeeded = primary.min_score_required - total_points
@@ -427,6 +427,16 @@ function ResultView({ result, onRestart }: { result: VisaEvaluationResponse; onR
           >
             📤 Compartir mi resultado
           </button>
+
+          {/* Official cross-reference */}
+          <a
+            href="https://www.make-it-in-germany.com/en/visa-residence/quick-check"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block w-full text-center text-xs text-klar-gray-text hover:text-klar-blue py-2 mt-2"
+          >
+            🏛️ Verificar con la fuente oficial del gobierno alemán (Make it in Germany — Quick Check)
+          </a>
         </div>
 
         {/* Family info section */}

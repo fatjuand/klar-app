@@ -8,7 +8,10 @@ export const metadata: Metadata = {
   description: 'Guía migratoria paso a paso para Alemania. Clara, verificada, sin sorpresas. Selector de visa, roadmap, checklists, plan financiero.',
   keywords: ['migrar Alemania', 'Chancenkarte', 'visa Alemania', 'cuenta bloqueada', 'migración', 'expat'],
   icons: {
-    icon: '/favicon.ico',
+    icon: [
+      { url: '/favicon.ico', sizes: '32x32' },
+      { url: '/logo-icon.svg', type: 'image/svg+xml' },
+    ],
     apple: '/apple-touch-icon.png',
   },
   manifest: '/manifest.json',
@@ -66,14 +69,14 @@ export default function RootLayout({
                 "@type": "Offer",
                 "price": "0",
                 "priceCurrency": "EUR",
-                "description": "Plan gratis disponible. Planes pagos desde €14.99/mes."
+                "description": "Plan gratis disponible. Planes pagos desde €24.99/mes."
               },
               "author": {
                 "@type": "Person",
                 "name": "Juan David Betancur"
               },
               "inLanguage": "es",
-              "keywords": "Chancenkarte, visa Alemania, migración Alemania, cuenta bloqueada, Sperrkonto, costo de vida Alemania, salario neto Alemania, remesas, colombianos en Alemania, latinos en Alemania"
+              "keywords": "Chancenkarte, visa Alemania, migración Alemania, cuenta bloqueada, Sperrkonto, costo de vida Alemania, salario neto Alemania, remesas, latinos en Alemania, colombianos en Alemania, mexicanos en Alemania, peruanos en Alemania"
             })
           }}
         />
