@@ -3,51 +3,49 @@ import Link from 'next/link'
 export default function LandingPage() {
   return (
     <main className="min-h-screen">
-      {/* Hero Section — person-centered, emotional */}
-      <section className="flex flex-col md:flex-row items-center justify-center min-h-[70vh] md:min-h-[80vh] px-6 relative overflow-hidden">
-        {/* Background subtle gradient */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-white via-klar-cream/30 to-klar-sand/20" />
-
-        {/* Left: Text */}
-        <div className="flex-1 max-w-lg text-center md:text-left py-12 md:py-0">
-          <p className="text-sm font-medium text-klar-orange mb-4 tracking-wide uppercase">
-            Para latinos que van a Alemania
-          </p>
-          <div className="flex items-center gap-3 mb-4 justify-center md:justify-start">
-            <img src="/logo-icon.svg" alt="" className="h-12 w-12" />
-            <h1 className="text-4xl md:text-6xl font-bold text-klar-blue">
-              Klar
-            </h1>
+      {/* Hero Section — compact with image carousel */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-klar-blue via-klar-blue/95 to-klar-blue/90 text-white">
+        {/* Background carousel */}
+        <div className="absolute inset-0 -z-0">
+          <div className="absolute inset-0 flex animate-slide">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1920&q=70&auto=format&fit=crop" alt="" className="min-w-full h-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&q=70&auto=format&fit=crop" alt="" className="min-w-full h-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1920&q=70&auto=format&fit=crop" alt="" className="min-w-full h-full object-cover" />
+            <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1920&q=70&auto=format&fit=crop" alt="" className="min-w-full h-full object-cover" />
           </div>
-          <p className="text-xl md:text-2xl text-klar-blue/80 mb-2">
-            Tu camino a Alemania, sin sorpresas.
-          </p>
-          <p className="text-base md:text-lg text-klar-gray-text mb-8 italic">
-            Cada paso, bien hecho.
-          </p>
-
-          <Link
-            href="/visa-selector"
-            className="inline-block bg-klar-orange text-white font-semibold px-8 md:px-10 py-4 md:py-5 rounded-full text-base md:text-lg hover:bg-klar-orange-light hover:scale-105 transition-all shadow-lg shadow-klar-sand/50"
-          >
-            Descubrir mi visa ideal — Gratis
-          </Link>
-
-          <p className="mt-6 text-xs text-klar-gray-text max-w-sm mx-auto md:mx-0">
-            Información verificada de fuentes oficiales del gobierno alemán.
-            Creado por un migrante, para migrantes. 🌎→🇩🇪
-          </p>
+          <div className="absolute inset-0 bg-klar-blue/75" />
         </div>
 
-        {/* Right: Person image */}
-        <div className="flex-1 flex justify-center md:justify-end mt-8 md:mt-0">
-          <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden shadow-2xl border-4 border-klar-sand/30">
-            <img
-              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80&auto=format&fit=crop"
-              alt="Grupo de jóvenes profesionales latinos sonriendo — tu futuro en Alemania"
-              className="w-full h-full object-cover"
-            />
+        {/* Content */}
+        <div className="relative z-10 max-w-4xl mx-auto px-6 py-16 md:py-24 text-center">
+          <p className="text-klar-orange font-medium text-sm tracking-wide uppercase mb-3">
+            La plataforma #1 en español para migrar a Alemania
+          </p>
+          <h1 className="text-4xl md:text-5xl font-bold mb-3">
+            Tu camino a Alemania, sin sorpresas.
+          </h1>
+          <p className="text-lg text-white/80 mb-8 max-w-xl mx-auto">
+            20+ herramientas, IA integrada, guías por país. Todo lo que necesitas desde el día que decides migrar hasta tu primer mes allá.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-6">
+            <Link
+              href="/visa-selector"
+              className="bg-klar-orange text-white font-semibold px-8 py-4 rounded-full text-base hover:bg-orange-500 hover:scale-105 transition-all shadow-lg"
+            >
+              Descubrir mi visa ideal — Gratis
+            </Link>
+            <Link
+              href="/herramientas"
+              className="border border-white/30 text-white font-medium px-8 py-4 rounded-full text-base hover:bg-white/10 transition-all"
+            >
+              Ver herramientas
+            </Link>
           </div>
+
+          <p className="text-xs text-white/60">
+            Fuentes oficiales del gobierno alemán · 6 países · 93 universidades · Chat IA 24/7
+          </p>
         </div>
       </section>
 
@@ -83,26 +81,6 @@ export default function LandingPage() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Visual break — People succeeding */}
-      <section className="relative py-20 px-6 overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <img
-            src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&q=80&auto=format&fit=crop"
-            alt="Graduados celebrando — tu éxito es posible"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-klar-blue/80 to-klar-blue/60" />
-        </div>
-        <div className="max-w-2xl mx-auto text-center relative z-10">
-          <p className="text-white text-2xl md:text-3xl font-bold mb-4">
-            Miles ya lo lograron.
-          </p>
-          <p className="text-white/80 text-lg">
-            Con la guía correcta, tu proceso deja de ser un laberinto.
-          </p>
         </div>
       </section>
 
