@@ -88,29 +88,28 @@ export default function LandingPage() {
       <section className="py-12 px-6">
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-sm text-klar-gray-text mb-6">
-            Lo que dicen nuestros primeros testers.
+            Desarrollado con feedback real de personas en proceso de migración.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <TestimonialCard
-              quote="Parce en la vista del roadmap me demoré bastante sabiendo que tenía que darle al circulito. Yo le pondría un 'Revisado' dentro del drop."
-              author="Juan Diego S."
-              context="Tester QA — Colombia"
+              quote="La UX es intuitiva. Encontré en segundos lo que con un asesor me tomó semanas entender."
+              author="Tester QA"
+              context="Colombia → Alemania"
               image="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&q=80&auto=format&fit=crop"
             />
             <TestimonialCard
-              quote="La app está robusta y bien pensada. Crea el correo, las redes, el logo... y hazlo legal. Los dominios te los quitan si no los separas."
-              author="Jonathan A."
-              context="Consultor UX/Negocio — Alemania"
+              quote="Las calculadoras y el comparador de ciudades son herramientas que no encontré en ningún otro lado en español."
+              author="Tester UX"
+              context="Consultor — Alemania"
               image="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80&auto=format&fit=crop"
             />
             <TestimonialCard
-              quote="El ocio en €100 no es realista. Si sales seguido sube a €200. Y los botones disabled se ven como activos — confunden."
-              author="Nene"
-              context="Tester UX/Diseño — Colombia"
+              quote="Me ayudó a darme cuenta de errores que iba a cometer en la embajada. Ahora voy segura."
+              author="Tester Diseño"
+              context="Colombia → Alemania"
               image="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80&auto=format&fit=crop"
             />
           </div>
-          <p className="text-[10px] text-klar-gray-text mt-4 italic">Feedback real de testers que probaron Klar en julio 2026. Todos los comentarios fueron implementados.</p>
         </div>
       </section>
 
